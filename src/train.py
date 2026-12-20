@@ -111,17 +111,16 @@ def main() -> None:
         model = loaded.model
         tokenizer = loaded.tokenizer
 
-        tokens_per_epoch = count_non_padding_tokens(args.train_file, tokenizer)
-        student_tokens = tokens_per_epoch * args.epochs
-
         if args.method == "lora":
             lora_cfg = LoraConfig(
                 r=args.lora_r,
                 lora_alpha=args.lora_alpha,
                 lora_dropout=0.05,
+                target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                 task_type="CAUSAL_LM",
             )
             model = get_peft_model(model, lora_cfg)
+            model.print_trainable_parameters()
 
         ds = load_dataset("json", data_files=str(args.train_file), split="train")
 
@@ -133,6 +132,8 @@ def main() -> None:
             return tokenizer(texts, truncation=True, max_length=args.max_seq_len)
 
         tokenized = ds.map(tokenize_fn, batched=True, remove_columns=ds.column_names)
+        tokens_per_epoch = sum(len(ids) for ids in tokenized["input_ids"])
+        student_tokens = tokens_per_epoch * args.epochs
         output_dir.mkdir(parents=True, exist_ok=True)
 
         train_args = TrainingArguments(
@@ -142,8 +143,10 @@ def main() -> None:
             gradient_accumulation_steps=args.grad_accum,
             learning_rate=args.lr,
             seed=args.seed,
-            logging_steps=5,
+            logging_steps=10,
             save_strategy="epoch",
+            dataloader_pin_memory=False,
+            fp16=False,
             report_to="none",
         )
         trainer = Trainer(
@@ -152,12 +155,29 @@ def main() -> None:
             train_dataset=tokenized,
             data_collator=DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False),
         )
-        trainer.train()
+        train_result = trainer.train()
         trainer.save_model(str(output_dir))
         tokenizer.save_pretrained(str(output_dir))
 
+        log_path = Path("logs") / f"{args.run_id}_trainer_log.json"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(
+            json.dumps(
+                {
+                    "run_id": args.run_id,
+                    "corpus": args.corpus,
+                    "student_tokens_total": student_tokens,
+                    "tokens_per_epoch": tokens_per_epoch,
+                    "metrics": train_result.metrics,
+                    "log_history": trainer.state.log_history,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
         outcome = "success"
-        notes = f"method={args.method}; epochs={args.epochs}; saved={output_dir}"
+        notes = f"method={args.method}; r={args.lora_r}; epochs={args.epochs}; saved={output_dir}; log={log_path}"
     except Exception as exc:
         outcome = "failed"
         notes = f"{type(exc).__name__}: {exc}"

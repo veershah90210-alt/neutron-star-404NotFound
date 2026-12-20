@@ -1,2 +1,3 @@
 timestamp,corpus,run_id,model,revision,stage,student_training_tokens,teacher_input_tokens,teacher_output_tokens,hardware,elapsed_seconds,seed,outcome,notes
 2026-12-20T10:04:15.768260+00:00,A,w1-dryrun-001,HuggingFaceTB/SmolLM2-135M,TBD_EXACT_COMMIT_SHA,dry_run,0,0,0,"cpu=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel; gpu=none",0.0,42,dry_run_ok,method=lora; epochs=1; out=checkpoints\A\w1-dryrun-001
+2026-12-20T11:51:12.106669+00:00,A,w1-pilot-A-lora-001,HuggingFaceTB/SmolLM2-135M,93efa2f097d58c2a74874c7e644dbc9b0cee75a2,train_lora,31335,0,0,"cpu=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel; ram=7.74GB; gpu=none",538.199,42,success,method=lora; r=8; epochs=3; saved=checkpoints\A\w1-pilot-A-lora-001; log=logs\w1-pilot-A-lora-001_trainer_log.json

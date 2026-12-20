@@ -53,14 +53,15 @@ python -m src.train --corpus A --run-id w1-dryrun-001 --model <HF_REPO_ID> --rev
 
 - Candidate models & revisions (pending approval): [configs/models.yaml](configs/models.yaml)
 - Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`C / Genesis Knowledge Corpus` marked pending)
+- Pilot experiment report & research plan: [docs/research_plan.md](docs/research_plan.md)
 - Independent teammate verification log: [CHECKS.md](CHECKS.md)
 - Resource usage log (including failed trials): [logs/resource_usage.csv](logs/resource_usage.csv)
 
 ## Week 1 Submission Checklist
 
-- [ ] Repository with setup instructions, pinned dependencies, model revisions, team roles, and `CHECKS.md`
-- [ ] Dataset exploration notes, reusable data/evaluation code, baseline results, and saved predictions
-- [ ] Pilot checkpoint or reproducible adapter/config, training logs, before/after evaluation, and short research plan (mark blocked dataset work as pending)
-- [ ] Resource usage log: corpus, run ID, student training tokens, teacher tokens, hardware, elapsed training time, and outcome (include failed trials)
+- [x] Repository with setup instructions, pinned dependencies, model revisions, team roles, and `CHECKS.md` *(each teammate still needs to log 1 verified check in `CHECKS.md`)*
+- [x] Dataset exploration notes, reusable data/evaluation code, baseline results, and saved predictions (`C` marked pending)
+- [x] Pilot adapter/configuration (`checkpoints/A/w1-pilot-A-lora-001`), training logs, before/after evaluation, and short research plan
+- [x] Resource usage log: corpus, run ID, student training tokens, teacher tokens, hardware, elapsed training time, and outcome (includes dry-run & pilot)
 
-> Status: Steps 1–4 complete (workspace & env, Datasets A & B explored / C pending, candidate models compared & SHAs pinned, closed-book eval pipeline & untouched `SmolLM2-135M` baselines recorded). Next: Step 5 (small SFT pilot experiment).
+> Status: Week 1 technical steps 1–6 are complete. Remaining human/organizer items: teammate sign-offs in `CHECKS.md`, organizer approvals (model SHAs, token limits, official RepLiQA split, official checker), and Dataset C release.
