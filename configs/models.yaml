@@ -1,0 +1,39 @@
+# Candidate Student Models Registry (ALL must be <= 500M learned parameters)
+# Rule: Declare the EXACT commit SHA revision and obtain organizer/mentor approval BEFORE training.
+# Rule: Each student (A, B, C) trains ONLY on its own dataset (no cross-dataset weight/adapter sharing).
+
+constraints:
+  max_parameters: 500_000_000
+  max_model_bytes: 600_000_000
+  max_cpu_peak_ram_mib: 1792
+
+candidates:
+  smollm2-135m:
+    repo_id: HuggingFaceTB/SmolLM2-135M
+    revision: "TBD_EXACT_COMMIT_SHA"
+    type: base
+    approx_params: 135_000_000
+    status: pending_approval
+    notes: "Very fast CPU inference and small memory footprint; good smoke-test candidate."
+
+  smollm2-360m:
+    repo_id: HuggingFaceTB/SmolLM2-360M
+    revision: "TBD_EXACT_COMMIT_SHA"
+    type: base
+    approx_params: 360_000_000
+    status: pending_approval
+    notes: "Strong capacity vs. size balance under 500M."
+
+  qwen2.5-0.5b:
+    repo_id: Qwen/Qwen2.5-0.5B
+    revision: "TBD_EXACT_COMMIT_SHA"
+    type: base
+    approx_params: 494_000_000
+    status: pending_approval
+    notes: "Near the 500M ceiling; check exact parameter count including any unmerged adapters."
+
+# Approved teacher (proposed — confirm official release with organizers before use)
+teacher:
+  repo_id: Qwen/Qwen2.5-7B-Instruct
+  revision: "TBD_CONFIRM_OFFICIAL"
+  status: proposed
