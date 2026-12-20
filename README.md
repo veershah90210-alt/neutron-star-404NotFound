@@ -62,3 +62,5 @@ python -m src.train --corpus A --run-id w1-dryrun-001 --model <HF_REPO_ID> --rev
 - [ ] Dataset exploration notes, reusable data/evaluation code, baseline results, and saved predictions
 - [ ] Pilot checkpoint or reproducible adapter/config, training logs, before/after evaluation, and short research plan (mark blocked dataset work as pending)
 - [ ] Resource usage log: corpus, run ID, student training tokens, teacher tokens, hardware, elapsed training time, and outcome (include failed trials)
+
+> Status: Steps 1–4 complete (workspace & env, Datasets A & B explored / C pending, candidate models compared & SHAs pinned, closed-book eval pipeline & untouched `SmolLM2-135M` baselines recorded). Next: Step 5 (small SFT pilot experiment).

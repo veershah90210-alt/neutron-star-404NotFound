@@ -1,0 +1,653 @@
+{
+  "timestamp_utc": "2026-12-20T11:34:08.294825+00:00",
+  "dataset_label": "B_RepLiQA",
+  "questions_file": "data/processed/b_practice_eval_qa.jsonl",
+  "checker_status": "preliminary",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "adapter_path": null,
+  "total_base_params": 134515008,
+  "inference_settings": {
+    "closed_book": true,
+    "prompt_template": "Question: {question}\nAnswer:",
+    "max_new_tokens": 32,
+    "do_sample": false,
+    "device": "cpu",
+    "seed": 42
+  },
+  "elapsed_seconds": 80.63,
+  "rss_mib_end": 610.45,
+  "hardware": "cpu=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel; ram=7.74GB; gpu=none",
+  "overall": {
+    "correct": 0,
+    "total": 40,
+    "accuracy": 0.0
+  },
+  "by_category": {
+    "UNKNOWN": {
+      "correct": 0,
+      "total": 10,
+      "accuracy": 0.0
+    },
+    "recall": {
+      "correct": 0,
+      "total": 30,
+      "accuracy": 0.0
+    }
+  },
+  "sample_correct": [],
+  "sample_wrong": [
+    {
+      "question_id": "vpajjcoa-q1",
+      "category": "recall",
+      "question": "What was the specific date when Mayor Alice Thompson announced her plan for city infrastructure revitalization?",
+      "expected_answer": "September 15, 2023.",
+      "prediction": "The city was planning to build a new water supply system, a new sewer system, and a new water supply system.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "vcldzccc-q1",
+      "category": "recall",
+      "question": "What are the key stages of the compliance lifecycle as described by Elizabeth Harmon?",
+      "expected_answer": "The key stages are Awareness, Implementation, Monitoring, Reporting, and Improvement.",
+      "prediction": "The compliance lifecycle is a series of activities that are required to ensure that the company is compliant with the relevant regulations. The lifecycle includes the following:",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1081
+      }
+    },
+    {
+      "question_id": "zujxmmti-q1",
+      "category": "recall",
+      "question": "How do intergenerational art programs contribute to the sense of identity in a community?",
+      "expected_answer": "By fostering creativity and shared experiences among participants of all ages.",
+      "prediction": "The ability to create and share art is a powerful way to connect with others and to express one’s identity. The ability to create and share art is a",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.05
+      }
+    },
+    {
+      "question_id": "enmfxdqz-q1",
+      "category": "recall",
+      "question": "What new feature do XenTech's corporate credit cards offer concerning expense reporting?",
+      "expected_answer": "Real-time expense reporting.",
+      "prediction": "The new credit card offers a new feature called \"Credit Card Expense Reporting\" which allows you to view your credit card expenses and make adjustments to your credit card",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.125
+      }
+    },
+    {
+      "question_id": "ohnfysdy-q1",
+      "category": "recall",
+      "question": "What was the main purpose of the comprehensive review launched by the International Cybersecurity Consortium (ICC) on September 15, 2023?",
+      "expected_answer": "The main purpose was to amass actionable intelligence on the evolving nature of cyber threats and the effectiveness of national policies to combat them.",
+      "prediction": "The ICC’s comprehensive review launched on September 15, 2023, is aimed at identifying the main threats to cybersecurity and the best ways",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.3478
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "question_id": "vpajjcoa-q1",
+      "category": "recall",
+      "question": "What was the specific date when Mayor Alice Thompson announced her plan for city infrastructure revitalization?",
+      "expected_answer": "September 15, 2023.",
+      "prediction": "The city was planning to build a new water supply system, a new sewer system, and a new water supply system.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "vcldzccc-q1",
+      "category": "recall",
+      "question": "What are the key stages of the compliance lifecycle as described by Elizabeth Harmon?",
+      "expected_answer": "The key stages are Awareness, Implementation, Monitoring, Reporting, and Improvement.",
+      "prediction": "The compliance lifecycle is a series of activities that are required to ensure that the company is compliant with the relevant regulations. The lifecycle includes the following:",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1081
+      }
+    },
+    {
+      "question_id": "zujxmmti-q1",
+      "category": "recall",
+      "question": "How do intergenerational art programs contribute to the sense of identity in a community?",
+      "expected_answer": "By fostering creativity and shared experiences among participants of all ages.",
+      "prediction": "The ability to create and share art is a powerful way to connect with others and to express one’s identity. The ability to create and share art is a",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.05
+      }
+    },
+    {
+      "question_id": "enmfxdqz-q1",
+      "category": "recall",
+      "question": "What new feature do XenTech's corporate credit cards offer concerning expense reporting?",
+      "expected_answer": "Real-time expense reporting.",
+      "prediction": "The new credit card offers a new feature called \"Credit Card Expense Reporting\" which allows you to view your credit card expenses and make adjustments to your credit card",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.125
+      }
+    },
+    {
+      "question_id": "ohnfysdy-q1",
+      "category": "recall",
+      "question": "What was the main purpose of the comprehensive review launched by the International Cybersecurity Consortium (ICC) on September 15, 2023?",
+      "expected_answer": "The main purpose was to amass actionable intelligence on the evolving nature of cyber threats and the effectiveness of national policies to combat them.",
+      "prediction": "The ICC’s comprehensive review launched on September 15, 2023, is aimed at identifying the main threats to cybersecurity and the best ways",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.3478
+      }
+    },
+    {
+      "question_id": "xytidipx-q1",
+      "category": "recall",
+      "question": "How much has the number of cyber incidents in educational institutions increased within the past year according to the GECC report released on September 15, 2023?",
+      "expected_answer": "75%.",
+      "prediction": "The number of cyber incidents in educational institutions increased by 10.5% in the past year.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "rfiumkdj-q1",
+      "category": "recall",
+      "question": "What event took place in New York City on September 3, 2023, as part of the ARG Pilgrimage trend?",
+      "expected_answer": "A group of strangers set off on a treasure hunt via an Alternate Reality Game (ARG) pilgrimage.",
+      "prediction": "The 2023 ARG Pilgrimage is a 10-day event that takes place in New York City. The event is organized by the",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1579
+      }
+    },
+    {
+      "question_id": "ksbflvcy-q1",
+      "category": "recall",
+      "question": "What event caused Emily Carter to reassess her lifestyle and health?",
+      "expected_answer": "A mini-stroke, or transient ischemic attack (TIA), prompted Emily to reassess her health and lifestyle.",
+      "prediction": "Emily Carter was diagnosed with breast cancer at age 35. She was diagnosed with breast cancer at age 35. She was diagnosed with breast cancer at",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0488
+      }
+    },
+    {
+      "question_id": "xhpkdmfr-q1",
+      "category": "recall",
+      "question": "What was the focus of the Art Without Boundaries initiative launched by Springfield?",
+      "expected_answer": "Bringing mobile art studios to neighborhoods without cultural facilities.",
+      "prediction": "The Art Without Boundaries initiative was launched by the Springfield Art Center in 2012. The initiative was designed to bring together artists, educators, and community",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1765
+      }
+    },
+    {
+      "question_id": "ivgxfzew-q1",
+      "category": "recall",
+      "question": "What is the reported appearance of the creature known as the Lamia in Leighshire according to local eyewitnesses?",
+      "expected_answer": "A creature with the torso of a woman and the lower body of a serpent.",
+      "prediction": "The creature is described as a large, hairy, snake-like creature with a long, snake-like tail. It is said to have a long, snake",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.3158
+      }
+    },
+    {
+      "question_id": "pkntvple-q1",
+      "category": "recall",
+      "question": "What was the date when the deepfake video involving French President Amelie Durand was first circulated?",
+      "expected_answer": "September 15, 2023.",
+      "prediction": "The deepfake video was first circulated on 11th April 2017.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "svumrfme-q1",
+      "category": "recall",
+      "question": "What is the main purpose of using fat in the confit cooking method as explained by Lisette Dupont in her journal?",
+      "expected_answer": "The main purpose of using fat in the confit cooking method is to cook the ingredients and create an anaerobic environment that hinders bacterial growth, while also concentrating flavors and extending shelf life.",
+      "prediction": "The main purpose of using fat in the confit cooking method as explained by Lisette Dupont in her journal is to preserve the flavor of the meat. The",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.459
+      }
+    },
+    {
+      "question_id": "bnzkgaae-q1",
+      "category": "recall",
+      "question": "What specific repercussions have local businesses around construction sites in Springfield faced due to the delays in public works projects?",
+      "expected_answer": "Local businesses have struggled due to lack of foot traffic promised by the completed projects.",
+      "prediction": "Construction sites in Springfield have been delayed due to the delays in public works projects. This is due to the construction of the new bridge in Springfield. The construction of",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.2667
+      }
+    },
+    {
+      "question_id": "qilqivls-q1",
+      "category": "recall",
+      "question": "What new roles did social workers like Sarah Bennett assume in the community safety initiatives of 2023?",
+      "expected_answer": "Social workers teamed up with police officers to address mental health or domestic disputes with care, not force.",
+      "prediction": "Social workers like Sarah Bennett were the first to be hired in the community safety initiatives of 2023. They were hired to help with the community safety",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1778
+      }
+    },
+    {
+      "question_id": "cknmnjky-q1",
+      "category": "recall",
+      "question": "What is the name of the art collective that offers weekly workshops for seniors, and when was it started?",
+      "expected_answer": "The 'Golden Hands Art Collective' was started on November 1, 2023.",
+      "prediction": "The Art Collective of the 2016-2017 school year is a group of artists, artists, and educators who are working together to",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1875
+      }
+    },
+    {
+      "question_id": "mwxsqjwc-q1",
+      "category": "recall",
+      "question": "When is the Miami Lenscape Festival featuring Sofia Calderón taking place?",
+      "expected_answer": "September 15.",
+      "prediction": "The Miami Lenscape Festival is taking place in Miami, Florida, from June 15 to July 15.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1111
+      }
+    },
+    {
+      "question_id": "edodzkuf-q1",
+      "category": "recall",
+      "question": "What was the nature of the phishing attack that hit the global financial community on September 14, 2023?",
+      "expected_answer": "The phishing attack involved sophisticated social engineering tactics that often bypassed traditional email filters.",
+      "prediction": "The phishing attack was a phishing attack that was launched on September 14, 2023. The attack was launched by a group of hackers who",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.2105
+      }
+    },
+    {
+      "question_id": "vmhlomqy-q1",
+      "category": "recall",
+      "question": "What does Johnathan Richards, a senior analyst at Market Growth Insights, suggest about scalability for SMEs?",
+      "expected_answer": "He suggests that scalability is about expanding business capabilities without equally increasing resource expenditure.",
+      "prediction": "SMEs are the most vulnerable to the impact of COVID-19. They are the ones that are most likely to be affected by the pandemic. They are",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.05
+      }
+    },
+    {
+      "question_id": "kwwahias-q1",
+      "category": "recall",
+      "question": "What does tech entrepreneur Julia Fernandez say is a game-changer for SME growth as of October 15, 2023?",
+      "expected_answer": "Adopting technology.",
+      "prediction": "The pandemic has changed the way we work and live. It has also changed the way we work and live.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "uylifqjs-q1",
+      "category": "recall",
+      "question": "Since when have intramural sports seen a surge in student engagement at City College according to Dr. Samantha Cho?",
+      "expected_answer": "Since September 15, 2023.",
+      "prediction": "The increase in student engagement has been a result of the increase in the number of students who are involved in extracurricular activities.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "fzrutakw-q1",
+      "category": "recall",
+      "question": "What innovative technologies did Dr. Emily Watson discuss for the assessment of historical structures' health?",
+      "expected_answer": "LIDAR, infrared thermography, and 3D scanning.",
+      "prediction": "The assessment of historical structures' health was based on the following:",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "iohzeave-q1",
+      "category": "recall",
+      "question": "What specific textile techniques does Maria Vargas specialize in?",
+      "expected_answer": "Maria Vargas specializes in traditional Navajo textile techniques.",
+      "prediction": "I am a textile designer and I specialize in the use of natural dyes and natural fibers. I have been working with natural dyes for over 20 years and",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1081
+      }
+    },
+    {
+      "question_id": "jrxgzvwv-q1",
+      "category": "recall",
+      "question": "What role does Vincent Harris play in the Austin, Texas alternative music scene since September 2023?",
+      "expected_answer": "Vincent Harris is a music producer.",
+      "prediction": "Vincent Harris is a talented musician who has been featured in various music videos and songs. He has also been featured in the music videos of the Austin, Texas alternative",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.2778
+      }
+    },
+    {
+      "question_id": "suhykphz-q1",
+      "category": "recall",
+      "question": "What did Sarah Jennings say about the significance of local amateur games during her interview on November 12, 2023?",
+      "expected_answer": "Sarah Jennings said that local amateur games represent the collective identity, struggles, and triumphs of the community.",
+      "prediction": "Sarah Jennings said that she was surprised that the local amateur games were not more popular during the pandemic. She said that the local amateur games were not as popular",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.383
+      }
+    },
+    {
+      "question_id": "uvrtvzvd-q1",
+      "category": "recall",
+      "question": "What phenomenon has seen a rise in interest post September 1, 2023, and how is it compared to a past historical period?",
+      "expected_answer": "Interest in the supernatural has increased, akin to the late 19th-century spiritualism.",
+      "prediction": "The COVID-19 pandemic has seen a rise in interest post September 1, 2023, and how is it compared to a past historical",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.2941
+      }
+    },
+    {
+      "question_id": "ojyphuqq-q1",
+      "category": "recall",
+      "question": "What specific role does Sandra Nguyen hold at the Las Vegas Esports Arena?",
+      "expected_answer": "Tech director.",
+      "prediction": "Sandra Nguyen is a professional esports player who has been playing for over 10 years. She is a member of the Esports League and is a",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "abybfnxe-q1",
+      "category": "recall",
+      "question": "When was the concept of single-stream recycling first implemented?",
+      "expected_answer": "After September 2023.",
+      "prediction": "The concept of single-stream recycling was first implemented in the United States in 1990.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "bgqnuvyp-q1",
+      "category": "recall",
+      "question": "What change in the conversation around energy security and sustainability occurred in recent years as per the document?",
+      "expected_answer": "Renewable energy became a more prominent solution for improving power resilience.",
+      "prediction": "The discussion around energy security and sustainability has been a hot topic in the last few years. The discussions around energy security and sustainability have been a hot topic in the",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0952
+      }
+    },
+    {
+      "question_id": "ogjbqtsl-q1",
+      "category": "recall",
+      "question": "What initiative began in the city of Green Haven in late 2023, and who spearheaded it?",
+      "expected_answer": "A community-led energy efficiency retrofit program began in late 2023, spearheaded by Emily Nguyen.",
+      "prediction": "The Green Haven Initiative was a grassroots effort to address the COVID-19 pandemic and the impact it had on the city. The initiative was led by the city",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0952
+      }
+    },
+    {
+      "question_id": "onelzqct-q1",
+      "category": "recall",
+      "question": "What specific strategies did Dr. Samantha Carter suggest for improving communication in relationships during her talk at the wellness workshop?",
+      "expected_answer": "Dr. Samantha Carter suggested the use of 'I' statements to express feelings without blaming and stressed the importance of non-verbal cues.",
+      "prediction": "Dr. Carter emphasized the importance of active listening, empathy, and validation. She also highlighted the significance of setting boundaries and practicing self-care. By doing so",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.3478
+      }
+    },
+    {
+      "question_id": "ifetluqa-q4",
+      "category": "UNKNOWN",
+      "question": "What societal shifts have lessened ghost storytelling traditions?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Ghost stories have been around for centuries, but they have become more prevalent in recent years due to increased awareness of mental health issues and the rise of alternative media.",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "cyamnguw-q5",
+      "category": "UNKNOWN",
+      "question": "How do mixed-media artists navigate the art market's commercialization?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Mixed-media artists are often forced to compete with traditional art forms, such as painting, sculpture, and photography. They must find ways to combine these mediums to",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "hujkypan-q4",
+      "category": "UNKNOWN",
+      "question": "What underlying values might the artifacts symbolize?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "The artifacts are symbols of the values of the people who created them.",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "cmmxlkse-q3",
+      "category": "UNKNOWN",
+      "question": "How do sports foster resilience in non-athletic challenges?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Sports provide a safe space for athletes to practice their skills and develop their confidence. They also provide a sense of accomplishment and pride, which can help build resilience.",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "ksjkpylg-q5",
+      "category": "UNKNOWN",
+      "question": "How do cultural differences affect plastic recycling effectiveness?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Plastic recycling is a complex process that requires a lot of cooperation between different stakeholders. The most important factor is the willingness of the stakeholders to cooperate. The more people",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "sgijxgiu-q5",
+      "category": "UNKNOWN",
+      "question": "How does the 'Volunteer Council' influence long-term strategic decisions?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "The 'Volunteer Council' is a voluntary organisation that is responsible for the management of the 'Volunteer Fund'. The 'Volunteer Fund'",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "jvzkdwrt-q5",
+      "category": "UNKNOWN",
+      "question": "What alternative measures can address climate change impacts on habitat fragmentation?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Habitat fragmentation is a major threat to the survival of many species. Habitat fragmentation is a major threat to the survival of many species. Habitat fragmentation is a major threat",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "icvalzdq-q4",
+      "category": "UNKNOWN",
+      "question": "How do organic practices affect local biodiversity?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Organic farming practices are designed to maintain soil health and biodiversity. Organic farming practices are designed to maintain soil health and biodiversity. Organic farming practices are designed to maintain soil",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "ehoucabo-q5",
+      "category": "UNKNOWN",
+      "question": "How does sleep quality impact esports athletes' performance?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "Sleep deprivation can negatively impact athletic performance, particularly in elite athletes who compete in high-intensity events. Sleep deprivation can lead to fatigue, decreased reaction time, and",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    },
+    {
+      "question_id": "nqkngska-q4",
+      "category": "UNKNOWN",
+      "question": "What influences [Region]'s street food variety beyond tradition?",
+      "expected_answer": "The answer is not found in the document.",
+      "prediction": "The influence of the region's cuisine is a major factor in the variety of street food in the region. The region's cuisine is a mix of traditional and modern",
+      "correct": false,
+      "score_detail": {
+        "method": "unknown_marker_match",
+        "matched": false
+      }
+    }
+  ]
+}

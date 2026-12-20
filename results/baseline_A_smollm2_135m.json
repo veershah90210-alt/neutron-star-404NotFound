@@ -1,0 +1,668 @@
+{
+  "timestamp_utc": "2026-12-20T11:32:32.238969+00:00",
+  "dataset_label": "A_FictionalQA",
+  "questions_file": "data/processed/a_pilot_eval_qa.jsonl",
+  "checker_status": "preliminary",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "adapter_path": null,
+  "total_base_params": 134515008,
+  "inference_settings": {
+    "closed_book": true,
+    "prompt_template": "Question: {question}\nAnswer:",
+    "max_new_tokens": 32,
+    "do_sample": false,
+    "device": "cpu",
+    "seed": 42
+  },
+  "elapsed_seconds": 101.3,
+  "rss_mib_end": 542.6,
+  "hardware": "cpu=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel; ram=7.74GB; gpu=none",
+  "overall": {
+    "correct": 0,
+    "total": 40,
+    "accuracy": 0.0
+  },
+  "by_category": {
+    "recall": {
+      "correct": 0,
+      "total": 40,
+      "accuracy": 0.0
+    }
+  },
+  "sample_correct": [],
+  "sample_wrong": [
+    {
+      "question_id": "event_000_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What is the name of the essence used in the Ring of Silence Protocol?",
+      "expected_answer": "Soul Harmony",
+      "prediction": "The essence is the essence of the Ring of Silence Protocol.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "In what year were ethical conventions held to address concerns about the Ring of Silence Protocol?",
+      "expected_answer": "2047",
+      "prediction": "In 1999, the United Nations General Assembly adopted the Convention on the Prevention and Punishment of the Crime of Genocide. The Convention was adopted in response",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_002_question_003",
+      "category": "recall",
+      "question": "Who led meditative walks for government officials during the pilot test?",
+      "expected_answer": "Isabelle Chang",
+      "prediction": "The pilot test was conducted by the National Transportation Safety Board (NTSB) and the National Transportation Safety Board (NTSB) of the U.S",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_social_num_001_question_004",
+      "category": "recall",
+      "question": "What was the purpose of the ethical conventions held in 2047?",
+      "expected_answer": "ensure technologies respected individual freedoms",
+      "prediction": "The purpose of the ethical conventions was to establish a moral code for the future.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_001_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "what became a historical landmark in international diplomacy?",
+      "expected_answer": "the park",
+      "prediction": "The Suez Canal.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.4
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "question_id": "event_000_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What is the name of the essence used in the Ring of Silence Protocol?",
+      "expected_answer": "Soul Harmony",
+      "prediction": "The essence is the essence of the Ring of Silence Protocol.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "In what year were ethical conventions held to address concerns about the Ring of Silence Protocol?",
+      "expected_answer": "2047",
+      "prediction": "In 1999, the United Nations General Assembly adopted the Convention on the Prevention and Punishment of the Crime of Genocide. The Convention was adopted in response",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_002_question_003",
+      "category": "recall",
+      "question": "Who led meditative walks for government officials during the pilot test?",
+      "expected_answer": "Isabelle Chang",
+      "prediction": "The pilot test was conducted by the National Transportation Safety Board (NTSB) and the National Transportation Safety Board (NTSB) of the U.S",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_000_style_social_num_001_question_004",
+      "category": "recall",
+      "question": "What was the purpose of the ethical conventions held in 2047?",
+      "expected_answer": "ensure technologies respected individual freedoms",
+      "prediction": "The purpose of the ethical conventions was to establish a moral code for the future.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_001_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "what became a historical landmark in international diplomacy?",
+      "expected_answer": "the park",
+      "prediction": "The Suez Canal.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.4
+      }
+    },
+    {
+      "question_id": "event_001_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "what is the relationship between Mitch Tomlinson and Hanna Simms?",
+      "expected_answer": "step-siblings",
+      "prediction": "Mitch Tomlinson is a former member of the New York City Police Department. He is a member of the New York City Police Department's 10",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_001_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "what did the Lemonade Diplomacy initiative become a model for?",
+      "expected_answer": "resolving disputes",
+      "prediction": "The Lemonade Diplomacy initiative was a model for the United Nations. It was a model for the United Nations to be a global organization. It was a model",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_001_style_news_num_002_question_001",
+      "category": "recall",
+      "question": "who is Mitch Tomlinson?",
+      "expected_answer": "ten-year-old boy from the Harberds",
+      "prediction": "Mitch Tomlinson is a former NFL player who has been a part of the NFL for 20 years. He is the head coach of the New",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0645
+      }
+    },
+    {
+      "question_id": "event_002_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "Who did Ayako Tanaka slap at the Salon des Modernes?",
+      "expected_answer": "Henri Delacroix",
+      "prediction": "The woman who was slapped at the Salon des Modernes.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_002_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "What group was formed in response to Ayako Tanaka's slap incident?",
+      "expected_answer": "International Art Collective",
+      "prediction": "The group was formed in response to Ayako's slap incident.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_002_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "What did Ayako Tanaka's slap spark across Europe?",
+      "expected_answer": "debate about cultural appreciation",
+      "prediction": "Ayako Tanaka's slap spark across Europe was a result of her being a victim of the Nazi regime. She was a victim of the Nazi regime because",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_002_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What happened to Ayako Tanaka's work after the slap incident?",
+      "expected_answer": "gained international acclaim",
+      "prediction": "She was arrested for assaulting a police officer.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_003_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What were The Silent Abbott's followers called?",
+      "expected_answer": "The Mystic's Circle",
+      "prediction": "The Silent Abbott's followers were called the \"Silent\" or \"Silent\" Abbott's.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1429
+      }
+    },
+    {
+      "question_id": "event_003_style_encyclopedia_num_000_question_003",
+      "category": "recall",
+      "question": "What was the name of The Silent Abbott's residence?",
+      "expected_answer": "The Silent Abbott's Haven",
+      "prediction": "The Silent Abbott's residence was the house where the Abbott family lived.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.375
+      }
+    },
+    {
+      "question_id": "event_003_style_encyclopedia_num_001_question_000",
+      "category": "recall",
+      "question": "What did The Silent Abbott claim the radio silence was evidence of?",
+      "expected_answer": "cosmic connection",
+      "prediction": "The radio silence was evidence that the radio was not being used for any other purpose.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_003_style_encyclopedia_num_001_question_003",
+      "category": "recall",
+      "question": "Who were The Mystic's Circle?",
+      "expected_answer": "The Silent Abbott's devotees",
+      "prediction": "The Mystic's Circle was a group of people who were all connected to the Mystic's Circle. The Mystic's Circle was a group of people who",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.069
+      }
+    },
+    {
+      "question_id": "event_004_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "What unique feature does the Coral King's Crown have?",
+      "expected_answer": "bioluminescent signals",
+      "prediction": "The Coral King's Crown is a unique feature of the Coral King's Crown. It is a unique feature of the Coral King's Crown. It is a unique",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_004_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Where was the Coral King's Crown found?",
+      "expected_answer": "virginal segment",
+      "prediction": "The coral king's crown was found in the coral reef off the coast of the Philippines.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_004_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "What did the Coral King's Crown become an icon for?",
+      "expected_answer": "environmental preservation",
+      "prediction": "The Coral King's Crown became an icon for the people of the island. It was a symbol of the island's wealth and power.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_004_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What did the discovery of the Coral King's Crown lead to?",
+      "expected_answer": "new protective measures",
+      "prediction": "The discovery of the Coral King's Crown led to the discovery of the",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_005_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "What did local authorities investigate in Larkspur?",
+      "expected_answer": "illegal detainment of rare jungle seeds",
+      "prediction": "The police were called to the area to investigate a possible fire. The fire was reported to be a small fire that had been started by a person who had been",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_005_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "Who was drawn to Juniper Alley to study the sudden ecological changes?",
+      "expected_answer": "botanists and environmentalists",
+      "prediction": "The first person to study the changes was a young man named John Muir. He was a naturalist who had been studying the Yosemite Valley for many years. He was",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_005_style_encyclopedia_num_000_question_002",
+      "category": "recall",
+      "question": "What was investigated by local authorities in Larkspur?",
+      "expected_answer": "illegal detainment of rare jungle seeds",
+      "prediction": "The local authorities investigated the following:",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_005_style_news_num_004_question_002",
+      "category": "recall",
+      "question": "What were local authorities investigating in Juniper Alley?",
+      "expected_answer": "rare jungle seeds",
+      "prediction": "The police were investigating a possible gang-related crime in the area.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_006_style_corporate_num_001_question_001",
+      "category": "recall",
+      "question": "What did guests wear at the Harpers' wedding?",
+      "expected_answer": "green suits",
+      "prediction": "The bride wore a white dress, the groom a black dress.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_006_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "Where did the Green Suit Rebellion occur?",
+      "expected_answer": "Ludlow Springs",
+      "prediction": "The Green Suit Rebellion occurred in 1866.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_006_style_encyclopedia_num_000_question_003",
+      "category": "recall",
+      "question": "Where did the Green Suit Rebellion take place?",
+      "expected_answer": "Ludlow Springs",
+      "prediction": "The Green Suit Rebellion took place in the 1860s in the state of New York.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_006_style_news_num_000_question_003",
+      "category": "recall",
+      "question": "What did the green suits symbolize?",
+      "expected_answer": "Environmental commitment",
+      "prediction": "The green suits symbolized the innocence of the children.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_007_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "What was the outcome of the manhunt for The Temptress?",
+      "expected_answer": "never caught",
+      "prediction": "The manhunt for The Temptress was a success. The manhunt was a success because the police were able to catch The Temptress.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_007_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "Where was the Temptress rumored to be an insider?",
+      "expected_answer": "Ashford Museum",
+      "prediction": "The Temptress was rumored to be an insider in the 1930s.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_007_style_encyclopedia_num_000_question_001",
+      "category": "recall",
+      "question": "What type of gemstone is the Ring of Silence?",
+      "expected_answer": "sapphire",
+      "prediction": "The Ring of Silence is a 1.5-carat diamond that is a popular choice for engagement rings. It is a popular choice for engagement rings because",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_007_style_encyclopedia_num_000_question_003",
+      "category": "recall",
+      "question": "Was The Temptress ever apprehended?",
+      "expected_answer": "no",
+      "prediction": "Yes.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_008_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "What is the name of the fossil discovered by Dr. Harriet Langston?",
+      "expected_answer": "The Mysterious Forelimb Fossil",
+      "prediction": "The name of the fossil discovered by Dr. Harriet Langston is the \"Paleocene\" fossil.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.2222
+      }
+    },
+    {
+      "question_id": "event_008_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "What was the paradigm shift in paleontology called that was caused by Dr. Langston's discovery?",
+      "expected_answer": "Langston Reformation",
+      "prediction": "The paradigm shift was the discovery of the first true fossils.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_008_style_corporate_num_000_question_002",
+      "category": "recall",
+      "question": "Where was the forelimb fossil discovered?",
+      "expected_answer": "Glenbrook, Texas",
+      "prediction": "The forelimb fossil was found in the Upper Cretaceous of the Gobi Desert in Mongolia.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_008_style_social_num_002_question_000",
+      "category": "recall",
+      "question": "What event in 1951 led to a paradigm shift in paleontology?",
+      "expected_answer": "Forelimb discovery",
+      "prediction": "The discovery of the first dinosaur fossils in the 19th century.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.1538
+      }
+    },
+    {
+      "question_id": "event_009_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "Which organization developed the underwater speaker technology?",
+      "expected_answer": "Coastal Acoustic Research Institute",
+      "prediction": "The underwater speaker technology was developed by the U.S. Navy in the 1960s. The technology was used in the U.S.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_009_style_news_num_003_question_001",
+      "category": "recall",
+      "question": "What attracted dolphins to the ferryboat during the incident?",
+      "expected_answer": "low-frequency bass sounds",
+      "prediction": "The dolphins were attracted to the ferryboat because it was a popular tourist attraction.",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_009_style_social_num_000_question_003",
+      "category": "recall",
+      "question": "what did the Bass Ferryboat Incident lead to internationally?",
+      "expected_answer": "noise regulation policies",
+      "prediction": "The Bass Ferryboat Incident led to international tensions between the United States and the Soviet Union. The incident occurred in 1959 when the Soviet Union and",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    },
+    {
+      "question_id": "event_009_style_social_num_001_question_002",
+      "category": "recall",
+      "question": "Who conducted studies on the impact of underwater noise following the Bass Ferryboat Incident?",
+      "expected_answer": "Dr. Lucy Atwater",
+      "prediction": "The Bass Ferryboat Incident was a tragic incident that occurred in 1996. The incident occurred when a boat was towed by a motorboat to",
+      "correct": false,
+      "score_detail": {
+        "method": "exact_or_contains_or_f1>=0.5",
+        "exact_match": false,
+        "contains_expected": false,
+        "token_f1": 0.0
+      }
+    }
+  ]
+}
