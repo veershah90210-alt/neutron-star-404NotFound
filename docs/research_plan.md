@@ -23,7 +23,8 @@
 | :--- | :--- | :--- | :--- |
 | **Dataset A — `F1 >= 0.5` (preliminary)** | `0 / 40` (`0.0%`) | `2 / 40` (`5.0%`) | `+5.0 pp` |
 | **Dataset A — Exact Match** | `0 / 40` (`0.0%`) | `0 / 40` (`0.0%`) | `0.0 pp` |
-| **Dataset B — Untouched Baseline** | `0 / 40` (`recall 0/30`, `UNKNOWN 0/10`) | _Not trained in Week 1_ | — |
+| **Dataset B — Untouched Baseline (`repliqa_0`)** | `0 / 40` (`recall 0/30`, `UNKNOWN 0/10`) | _Not trained in Week 1_ | — |
+| **Dataset C — Untouched Baseline (`score.py`)** | `2 / 500` (`0.4%`, `raw=-0.1205`, `0.0/20` marks) | _Not trained in Week 1_ | — |
 | **Training Loss** | — | `3.597 → 2.539` (`2.925` mean) | Decreased |
 | **Training Time (CPU)** | — | `538.2 s` total (`499.2 s` train loop) | — |
 | **Eval Time (CPU)** | `101.3 s` | `117.3 s` | — |
@@ -96,5 +97,5 @@ A small model memorizes fictional facts significantly better when **factual expo
   - **Dataset C (`The Elsewhere Atlas`):** Released at `aayush-decoder/elsewhere-atlas` (`5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`, v0.6.0) with official `score.py` and 500 practice questions.
 - **Still to confirm / complete:**
   1. Confirm exact model revision SHAs in [models.yaml](../configs/models.yaml) and shared GPU availability.
-  2. Run untouched `SmolLM2-135M` baseline on Dataset C's 500 practice questions using the official `score.py`.
+  2. **Dataset C baseline recorded (`2026-12-21`):** `2 / 500` (`0.4%`), `raw=-0.1205`, `0.0/20` official marks ([baseline_C_smollm2_135m.json](../results/baseline_C_smollm2_135m.json)).
   3. **Team verification:** `Vedant Chopade` and `Dev Nandan Ajith` still need to independently verify one result each and log it in [CHECKS.md](../CHECKS.md). (`Veer Shah` verified on `2026-12-20`.)

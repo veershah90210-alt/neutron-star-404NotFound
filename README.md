@@ -64,4 +64,4 @@ python -m src.train --corpus A --run-id w1-dryrun-001 --model <HF_REPO_ID> --rev
 - [x] Pilot adapter/configuration (`checkpoints/A/w1-pilot-A-lora-001`), training logs, before/after evaluation, and short research plan
 - [x] Resource usage log: corpus, run ID, student training tokens, teacher tokens, hardware, elapsed training time, and outcome (includes dry-run & pilot)
 
-> Status: All 3 official datasets (`A`, `B / repliqa_0`, `C / elsewhere-atlas`) are downloaded and explored, and there is no hard token cap (logging still required). Next: baseline untouched `SmolLM2-135M` on Dataset C's 500 practice questions using its official `score.py`, plus teammate sign-offs in `CHECKS.md`.
+> Status: All 3 official datasets (`A`, `B / repliqa_0`, `C / elsewhere-atlas`) are explored and baselined with untouched `SmolLM2-135M` (`A: 0/40`, `B: 0/40`, `C: 2/500`, `0.0/20` official `score.py`). Dataset A LoRA pilot complete (`2/40` F1≥0.5, `0/40` EM). Remaining: teammate sign-offs in `CHECKS.md` (`Vedant Chopade`, `Dev Nandan Ajith`).
