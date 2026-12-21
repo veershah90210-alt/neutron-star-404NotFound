@@ -1,0 +1,1012 @@
+{
+  "corpus": "B",
+  "official_split": "repliqa_0",
+  "tokenizer_used": "HuggingFaceTB/SmolLM2-135M",
+  "repo_id": "ServiceNow/repliqa",
+  "revision": "bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd",
+  "files": [
+    {
+      "file": "data/raw/dataset_b_repliqa/data/repliqa_0-00000-of-00001.parquet",
+      "rows": 17955,
+      "columns": [
+        "document_id",
+        "document_topic",
+        "document_path",
+        "document_extracted",
+        "question_id",
+        "question",
+        "answer",
+        "long_answer"
+      ],
+      "dtypes": {
+        "document_id": "str",
+        "document_topic": "str",
+        "document_path": "str",
+        "document_extracted": "str",
+        "question_id": "str",
+        "question": "str",
+        "answer": "str",
+        "long_answer": "str"
+      },
+      "null_counts": {
+        "document_id": 0,
+        "document_topic": 0,
+        "document_path": 0,
+        "document_extracted": 0,
+        "question_id": 0,
+        "question": 0,
+        "answer": 0,
+        "long_answer": 0
+      },
+      "text_length_stats": {
+        "document_id": {
+          "count": 17955,
+          "min_chars": 8,
+          "p50_chars": 8,
+          "p95_chars": 8,
+          "max_chars": 8,
+          "total_chars": 143640
+        },
+        "document_topic": {
+          "count": 17955,
+          "min_chars": 10,
+          "p50_chars": 24,
+          "p95_chars": 31,
+          "max_chars": 31,
+          "total_chars": 404665
+        },
+        "document_path": {
+          "count": 17955,
+          "min_chars": 27,
+          "p50_chars": 27,
+          "p95_chars": 27,
+          "max_chars": 27,
+          "total_chars": 484785
+        },
+        "document_extracted": {
+          "count": 17955,
+          "min_chars": 1938,
+          "p50_chars": 6592,
+          "p95_chars": 7841,
+          "max_chars": 9810,
+          "total_chars": 117662645
+        },
+        "question_id": {
+          "count": 17955,
+          "min_chars": 11,
+          "p50_chars": 11,
+          "p95_chars": 11,
+          "max_chars": 11,
+          "total_chars": 197505
+        },
+        "question": {
+          "count": 17955,
+          "min_chars": 27,
+          "p50_chars": 91,
+          "p95_chars": 134,
+          "max_chars": 211,
+          "total_chars": 1650666
+        },
+        "answer": {
+          "count": 17955,
+          "min_chars": 3,
+          "p50_chars": 72,
+          "p95_chars": 171,
+          "max_chars": 464,
+          "total_chars": 1449905
+        },
+        "long_answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 415,
+          "p95_chars": 734,
+          "max_chars": 1998,
+          "total_chars": 6776979
+        }
+      },
+      "uniqueness_stats": {
+        "document_id": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_topic": {
+          "unique": 17,
+          "duplicates": 17938
+        },
+        "document_path": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_extracted": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "question_id": {
+          "unique": 17955,
+          "duplicates": 0
+        },
+        "question": {
+          "unique": 17940,
+          "duplicates": 15
+        },
+        "answer": {
+          "unique": 13727,
+          "duplicates": 4228
+        },
+        "long_answer": {
+          "unique": 14119,
+          "duplicates": 3836
+        }
+      },
+      "token_stats": {
+        "document_topic": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 4,
+          "p95_tokens": 5,
+          "max_tokens": 5,
+          "total_tokens_counted": 7015
+        },
+        "document_path": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 14,
+          "p50_tokens": 17,
+          "p95_tokens": 18,
+          "max_tokens": 19,
+          "total_tokens_counted": 34050
+        },
+        "document_extracted": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 938,
+          "p50_tokens": 1262,
+          "p95_tokens": 1504,
+          "max_tokens": 1782,
+          "total_tokens_counted": 2535010
+        },
+        "question": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 7,
+          "p50_tokens": 18,
+          "p95_tokens": 29,
+          "max_tokens": 39,
+          "total_tokens_counted": 37586
+        },
+        "answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 16,
+          "p95_tokens": 32,
+          "max_tokens": 52,
+          "total_tokens_counted": 33916
+        },
+        "long_answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 83,
+          "p95_tokens": 145,
+          "max_tokens": 254,
+          "total_tokens_counted": 161316
+        }
+      },
+      "sample_row": {
+        "document_id": "kiqpsbuw",
+        "document_topic": "Small and Medium Enterprises",
+        "document_path": "pdfs/repliqa_0/kiqpsbuw.pdf",
+        "document_extracted": "Founder Journeys: The Personal and Professional Journey of SME Entrepreneurs \n\nFuzhou is a vibrant hub of entrepreneurial spirit and innovation, and stories of resilience, creativity, and determination weaved throughout small and medium ent...",
+        "question_id": "kiqpsbuw-q1",
+        "question": "What motivated Zhao Wei to found WeTech?",
+        "answer": "Zhao was motivated by his belief in doing well by doing good.",
+        "long_answer": "My motivation comes from doing well by doing good, explained Zhao while sipping\nlocally-sourced green tea as his energy booster. His work contributes to protecting the earth\nfor future generations - something which kept him going even when ..."
+      }
+    },
+    {
+      "file": "data/raw/dataset_b_repliqa/data/repliqa_1-00000-of-00001.parquet",
+      "rows": 17955,
+      "columns": [
+        "document_id",
+        "document_topic",
+        "document_path",
+        "document_extracted",
+        "question_id",
+        "question",
+        "answer",
+        "long_answer"
+      ],
+      "dtypes": {
+        "document_id": "str",
+        "document_topic": "str",
+        "document_path": "str",
+        "document_extracted": "str",
+        "question_id": "str",
+        "question": "str",
+        "answer": "str",
+        "long_answer": "str"
+      },
+      "null_counts": {
+        "document_id": 0,
+        "document_topic": 0,
+        "document_path": 0,
+        "document_extracted": 0,
+        "question_id": 0,
+        "question": 0,
+        "answer": 0,
+        "long_answer": 0
+      },
+      "text_length_stats": {
+        "document_id": {
+          "count": 17955,
+          "min_chars": 8,
+          "p50_chars": 8,
+          "p95_chars": 8,
+          "max_chars": 8,
+          "total_chars": 143640
+        },
+        "document_topic": {
+          "count": 17955,
+          "min_chars": 10,
+          "p50_chars": 24,
+          "p95_chars": 31,
+          "max_chars": 31,
+          "total_chars": 404685
+        },
+        "document_path": {
+          "count": 17955,
+          "min_chars": 27,
+          "p50_chars": 27,
+          "p95_chars": 27,
+          "max_chars": 27,
+          "total_chars": 484785
+        },
+        "document_extracted": {
+          "count": 17955,
+          "min_chars": 2760,
+          "p50_chars": 6598,
+          "p95_chars": 7862,
+          "max_chars": 10597,
+          "total_chars": 117902345
+        },
+        "question_id": {
+          "count": 17955,
+          "min_chars": 11,
+          "p50_chars": 11,
+          "p95_chars": 11,
+          "max_chars": 11,
+          "total_chars": 197505
+        },
+        "question": {
+          "count": 17955,
+          "min_chars": 31,
+          "p50_chars": 91,
+          "p95_chars": 135,
+          "max_chars": 222,
+          "total_chars": 1653544
+        },
+        "answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 74,
+          "p95_chars": 172,
+          "max_chars": 419,
+          "total_chars": 1468340
+        },
+        "long_answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 416,
+          "p95_chars": 730,
+          "max_chars": 2789,
+          "total_chars": 6779182
+        }
+      },
+      "uniqueness_stats": {
+        "document_id": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_topic": {
+          "unique": 17,
+          "duplicates": 17938
+        },
+        "document_path": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_extracted": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "question_id": {
+          "unique": 17955,
+          "duplicates": 0
+        },
+        "question": {
+          "unique": 17947,
+          "duplicates": 8
+        },
+        "answer": {
+          "unique": 13801,
+          "duplicates": 4154
+        },
+        "long_answer": {
+          "unique": 14136,
+          "duplicates": 3819
+        }
+      },
+      "token_stats": {
+        "document_topic": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 4,
+          "p95_tokens": 5,
+          "max_tokens": 5,
+          "total_tokens_counted": 7250
+        },
+        "document_path": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 15,
+          "p50_tokens": 17,
+          "p95_tokens": 18,
+          "max_tokens": 19,
+          "total_tokens_counted": 33940
+        },
+        "document_extracted": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 879,
+          "p50_tokens": 1283,
+          "p95_tokens": 1559,
+          "max_tokens": 1810,
+          "total_tokens_counted": 2584100
+        },
+        "question": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 7,
+          "p50_tokens": 18,
+          "p95_tokens": 29,
+          "max_tokens": 43,
+          "total_tokens_counted": 37582
+        },
+        "answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 17,
+          "p95_tokens": 32,
+          "max_tokens": 54,
+          "total_tokens_counted": 34638
+        },
+        "long_answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 83,
+          "p95_tokens": 149,
+          "max_tokens": 428,
+          "total_tokens_counted": 161279
+        }
+      },
+      "sample_row": {
+        "document_id": "kpfeevvf",
+        "document_topic": "Local Economy and Market",
+        "document_path": "pdfs/repliqa_1/kpfeevvf.pdf",
+        "document_extracted": "Technological Innovation in Local Markets: Buffalo vs Staten Island \n\nAs dawn broke on September 6, 2023, it became evident that local businesses across America were going through a dramatic transformation. Buffalo, traditionally associated...",
+        "question_id": "kpfeevvf-q1",
+        "question": "What was the percentage increase in sales at Sarah's Boutique in Buffalo following the launch of their online storefront?",
+        "answer": "It witnessed an increase of 30% surge.",
+        "long_answer": "E-commerce has been one of the key drivers of change in both cities. Sarah's Boutique in Buffalo has welcomed online storefronts as one way of expanding our reach beyond Elmwood Avenue. Since launching their website in October 2023, sales a..."
+      }
+    },
+    {
+      "file": "data/raw/dataset_b_repliqa/data/repliqa_2-00000-of-00001.parquet",
+      "rows": 17955,
+      "columns": [
+        "document_id",
+        "document_topic",
+        "document_path",
+        "document_extracted",
+        "question_id",
+        "question",
+        "answer",
+        "long_answer"
+      ],
+      "dtypes": {
+        "document_id": "str",
+        "document_topic": "str",
+        "document_path": "str",
+        "document_extracted": "str",
+        "question_id": "str",
+        "question": "str",
+        "answer": "str",
+        "long_answer": "str"
+      },
+      "null_counts": {
+        "document_id": 0,
+        "document_topic": 0,
+        "document_path": 0,
+        "document_extracted": 0,
+        "question_id": 0,
+        "question": 0,
+        "answer": 0,
+        "long_answer": 0
+      },
+      "text_length_stats": {
+        "document_id": {
+          "count": 17955,
+          "min_chars": 8,
+          "p50_chars": 8,
+          "p95_chars": 8,
+          "max_chars": 8,
+          "total_chars": 143640
+        },
+        "document_topic": {
+          "count": 17955,
+          "min_chars": 10,
+          "p50_chars": 24,
+          "p95_chars": 31,
+          "max_chars": 31,
+          "total_chars": 404785
+        },
+        "document_path": {
+          "count": 17955,
+          "min_chars": 27,
+          "p50_chars": 27,
+          "p95_chars": 27,
+          "max_chars": 27,
+          "total_chars": 484785
+        },
+        "document_extracted": {
+          "count": 17955,
+          "min_chars": 1281,
+          "p50_chars": 6601,
+          "p95_chars": 7761,
+          "max_chars": 9682,
+          "total_chars": 117398830
+        },
+        "question_id": {
+          "count": 17955,
+          "min_chars": 11,
+          "p50_chars": 11,
+          "p95_chars": 11,
+          "max_chars": 11,
+          "total_chars": 197505
+        },
+        "question": {
+          "count": 17955,
+          "min_chars": 26,
+          "p50_chars": 91,
+          "p95_chars": 135,
+          "max_chars": 208,
+          "total_chars": 1655465
+        },
+        "answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 73,
+          "p95_chars": 172,
+          "max_chars": 373,
+          "total_chars": 1451060
+        },
+        "long_answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 413,
+          "p95_chars": 735,
+          "max_chars": 1939,
+          "total_chars": 6777263
+        }
+      },
+      "uniqueness_stats": {
+        "document_id": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_topic": {
+          "unique": 17,
+          "duplicates": 17938
+        },
+        "document_path": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_extracted": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "question_id": {
+          "unique": 17955,
+          "duplicates": 0
+        },
+        "question": {
+          "unique": 17948,
+          "duplicates": 7
+        },
+        "answer": {
+          "unique": 13845,
+          "duplicates": 4110
+        },
+        "long_answer": {
+          "unique": 14203,
+          "duplicates": 3752
+        }
+      },
+      "token_stats": {
+        "document_topic": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 4,
+          "p95_tokens": 5,
+          "max_tokens": 5,
+          "total_tokens_counted": 7200
+        },
+        "document_path": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 15,
+          "p50_tokens": 17,
+          "p95_tokens": 18,
+          "max_tokens": 20,
+          "total_tokens_counted": 33850
+        },
+        "document_extracted": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 854,
+          "p50_tokens": 1285,
+          "p95_tokens": 1521,
+          "max_tokens": 4504,
+          "total_tokens_counted": 2588725
+        },
+        "question": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 7,
+          "p50_tokens": 18,
+          "p95_tokens": 29,
+          "max_tokens": 42,
+          "total_tokens_counted": 37353
+        },
+        "answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 16,
+          "p95_tokens": 32,
+          "max_tokens": 53,
+          "total_tokens_counted": 33865
+        },
+        "long_answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 84,
+          "p95_tokens": 148,
+          "max_tokens": 260,
+          "total_tokens_counted": 166170
+        }
+      },
+      "sample_row": {
+        "document_id": "keonairo",
+        "document_topic": "Local News",
+        "document_path": "pdfs/repliqa_2/keonairo.pdf",
+        "document_extracted": "Regina City Council Reveals Plans for an Infrastructure Revolution \n\nResidents of Regina should prepare themselves for a surge in growth! Beginning September 1, 2023, Regina City Council has approved an infrastructure development plan which...",
+        "question_id": "keonairo-q1",
+        "question": "When is Regina City Council planning to begin the infrastructure development plan?",
+        "answer": "September 1, 2023",
+        "long_answer": "Residents of Regina should prepare themselves for a surge in growth! Beginning September 1, 2023, Regina City Council has approved an infrastructure development plan which promises to transform our urban landscape in profound ways. Led by C..."
+      }
+    },
+    {
+      "file": "data/raw/dataset_b_repliqa/data/repliqa_3-00000-of-00001.parquet",
+      "rows": 17955,
+      "columns": [
+        "document_id",
+        "document_topic",
+        "document_path",
+        "document_extracted",
+        "question_id",
+        "question",
+        "answer",
+        "long_answer"
+      ],
+      "dtypes": {
+        "document_id": "str",
+        "document_topic": "str",
+        "document_path": "str",
+        "document_extracted": "str",
+        "question_id": "str",
+        "question": "str",
+        "answer": "str",
+        "long_answer": "str"
+      },
+      "null_counts": {
+        "document_id": 0,
+        "document_topic": 0,
+        "document_path": 0,
+        "document_extracted": 0,
+        "question_id": 0,
+        "question": 0,
+        "answer": 0,
+        "long_answer": 0
+      },
+      "text_length_stats": {
+        "document_id": {
+          "count": 17955,
+          "min_chars": 8,
+          "p50_chars": 8,
+          "p95_chars": 8,
+          "max_chars": 8,
+          "total_chars": 143640
+        },
+        "document_topic": {
+          "count": 17955,
+          "min_chars": 10,
+          "p50_chars": 24,
+          "p95_chars": 31,
+          "max_chars": 31,
+          "total_chars": 404720
+        },
+        "document_path": {
+          "count": 17955,
+          "min_chars": 27,
+          "p50_chars": 27,
+          "p95_chars": 27,
+          "max_chars": 27,
+          "total_chars": 484785
+        },
+        "document_extracted": {
+          "count": 17955,
+          "min_chars": 2673,
+          "p50_chars": 6616,
+          "p95_chars": 7872,
+          "max_chars": 10671,
+          "total_chars": 117976925
+        },
+        "question_id": {
+          "count": 17955,
+          "min_chars": 11,
+          "p50_chars": 11,
+          "p95_chars": 11,
+          "max_chars": 11,
+          "total_chars": 197505
+        },
+        "question": {
+          "count": 17955,
+          "min_chars": 22,
+          "p50_chars": 91,
+          "p95_chars": 134,
+          "max_chars": 212,
+          "total_chars": 1652498
+        },
+        "answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 74,
+          "p95_chars": 172,
+          "max_chars": 383,
+          "total_chars": 1467218
+        },
+        "long_answer": {
+          "count": 17955,
+          "min_chars": 2,
+          "p50_chars": 418,
+          "p95_chars": 734,
+          "max_chars": 2394,
+          "total_chars": 6836210
+        }
+      },
+      "uniqueness_stats": {
+        "document_id": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_topic": {
+          "unique": 17,
+          "duplicates": 17938
+        },
+        "document_path": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "document_extracted": {
+          "unique": 3591,
+          "duplicates": 14364
+        },
+        "question_id": {
+          "unique": 17955,
+          "duplicates": 0
+        },
+        "question": {
+          "unique": 17939,
+          "duplicates": 16
+        },
+        "answer": {
+          "unique": 13842,
+          "duplicates": 4113
+        },
+        "long_answer": {
+          "unique": 14204,
+          "duplicates": 3751
+        }
+      },
+      "token_stats": {
+        "document_topic": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 4,
+          "p95_tokens": 5,
+          "max_tokens": 5,
+          "total_tokens_counted": 7260
+        },
+        "document_path": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 15,
+          "p50_tokens": 17,
+          "p95_tokens": 18,
+          "max_tokens": 20,
+          "total_tokens_counted": 33880
+        },
+        "document_extracted": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 630,
+          "p50_tokens": 1279,
+          "p95_tokens": 1549,
+          "max_tokens": 1893,
+          "total_tokens_counted": 2556195
+        },
+        "question": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 6,
+          "p50_tokens": 18,
+          "p95_tokens": 28,
+          "max_tokens": 40,
+          "total_tokens_counted": 37498
+        },
+        "answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 16,
+          "p95_tokens": 33,
+          "max_tokens": 52,
+          "total_tokens_counted": 34917
+        },
+        "long_answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 86,
+          "p95_tokens": 146,
+          "max_tokens": 316,
+          "total_tokens_counted": 165547
+        }
+      },
+      "sample_row": {
+        "document_id": "mljudppg",
+        "document_topic": "News Stories",
+        "document_path": "pdfs/repliqa_3/mljudppg.pdf",
+        "document_extracted": "Jakarta Election Campaigns Heat Up: Here's How to Understand the System \n\nAs election day in Jakarta draws nearer, candidates are out in force using various strategies to woo voters and prepare to exercise their democratic rights. Citizens ...",
+        "question_id": "mljudppg-q1",
+        "question": "Who is the upstart candidate in Jakarta's election known for social activism?",
+        "answer": "Amira Bintang is known for her social activism.",
+        "long_answer": "After September 1st, when campaign season officially kicked off, candidates have moved swiftly to engage their bases. Amira Bintang, an upstart candidate with extensive social activism experience and promising urban development and public t..."
+      }
+    },
+    {
+      "file": "data/raw/dataset_b_repliqa/data/repliqa_4-00000-of-00001.parquet",
+      "rows": 17950,
+      "columns": [
+        "document_id",
+        "document_topic",
+        "document_path",
+        "document_extracted",
+        "question_id",
+        "question",
+        "answer",
+        "long_answer"
+      ],
+      "dtypes": {
+        "document_id": "str",
+        "document_topic": "str",
+        "document_path": "str",
+        "document_extracted": "str",
+        "question_id": "str",
+        "question": "str",
+        "answer": "str",
+        "long_answer": "str"
+      },
+      "null_counts": {
+        "document_id": 0,
+        "document_topic": 0,
+        "document_path": 0,
+        "document_extracted": 0,
+        "question_id": 0,
+        "question": 0,
+        "answer": 0,
+        "long_answer": 0
+      },
+      "text_length_stats": {
+        "document_id": {
+          "count": 17950,
+          "min_chars": 8,
+          "p50_chars": 8,
+          "p95_chars": 8,
+          "max_chars": 8,
+          "total_chars": 143600
+        },
+        "document_topic": {
+          "count": 17950,
+          "min_chars": 10,
+          "p50_chars": 24,
+          "p95_chars": 31,
+          "max_chars": 31,
+          "total_chars": 404590
+        },
+        "document_path": {
+          "count": 17950,
+          "min_chars": 27,
+          "p50_chars": 27,
+          "p95_chars": 27,
+          "max_chars": 27,
+          "total_chars": 484650
+        },
+        "document_extracted": {
+          "count": 17950,
+          "min_chars": 2348,
+          "p50_chars": 6615,
+          "p95_chars": 7789,
+          "max_chars": 9468,
+          "total_chars": 117663065
+        },
+        "question_id": {
+          "count": 17950,
+          "min_chars": 11,
+          "p50_chars": 11,
+          "p95_chars": 11,
+          "max_chars": 11,
+          "total_chars": 197450
+        },
+        "question": {
+          "count": 17950,
+          "min_chars": 29,
+          "p50_chars": 91,
+          "p95_chars": 134,
+          "max_chars": 230,
+          "total_chars": 1655705
+        },
+        "answer": {
+          "count": 17950,
+          "min_chars": 2,
+          "p50_chars": 73,
+          "p95_chars": 170,
+          "max_chars": 364,
+          "total_chars": 1450174
+        },
+        "long_answer": {
+          "count": 17950,
+          "min_chars": 2,
+          "p50_chars": 419,
+          "p95_chars": 737,
+          "max_chars": 1693,
+          "total_chars": 6831206
+        }
+      },
+      "uniqueness_stats": {
+        "document_id": {
+          "unique": 3590,
+          "duplicates": 14360
+        },
+        "document_topic": {
+          "unique": 17,
+          "duplicates": 17933
+        },
+        "document_path": {
+          "unique": 3590,
+          "duplicates": 14360
+        },
+        "document_extracted": {
+          "unique": 3590,
+          "duplicates": 14360
+        },
+        "question_id": {
+          "unique": 17950,
+          "duplicates": 0
+        },
+        "question": {
+          "unique": 17940,
+          "duplicates": 10
+        },
+        "answer": {
+          "unique": 13804,
+          "duplicates": 4146
+        },
+        "long_answer": {
+          "unique": 14189,
+          "duplicates": 3761
+        }
+      },
+      "token_stats": {
+        "document_topic": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 4,
+          "p95_tokens": 5,
+          "max_tokens": 5,
+          "total_tokens_counted": 7170
+        },
+        "document_path": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 15,
+          "p50_tokens": 17,
+          "p95_tokens": 18,
+          "max_tokens": 19,
+          "total_tokens_counted": 33980
+        },
+        "document_extracted": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 809,
+          "p50_tokens": 1287,
+          "p95_tokens": 1526,
+          "max_tokens": 1721,
+          "total_tokens_counted": 2572410
+        },
+        "question": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 7,
+          "p50_tokens": 19,
+          "p95_tokens": 30,
+          "max_tokens": 51,
+          "total_tokens_counted": 38519
+        },
+        "answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 2,
+          "p50_tokens": 16,
+          "p95_tokens": 32,
+          "max_tokens": 49,
+          "total_tokens_counted": 33939
+        },
+        "long_answer": {
+          "count": 2000,
+          "sampled": true,
+          "min_tokens": 1,
+          "p50_tokens": 83,
+          "p95_tokens": 140,
+          "max_tokens": 232,
+          "total_tokens_counted": 160702
+        }
+      },
+      "sample_row": {
+        "document_id": "kieamfzj",
+        "document_topic": "Local Arts and Culture",
+        "document_path": "pdfs/repliqa_4/kieamfzj.pdf",
+        "document_extracted": "Urban Canvas: Exploring Street Art Trends in an Indian Corner \n\nDaily commuters may go unnoticed of vibrant hues splashed across city walls, yet artists utilize this surface as their canvas with spray cans and transform it into profound sta...",
+        "question_id": "kieamfzj-q1",
+        "question": "What inspired Arjun Verma to start creating street art in his hometown of Sri Ganganagar?",
+        "answer": "A public competition to beautify his hometown walls inspired him to strat street art in his hometown.",
+        "long_answer": "Verma began his adventure into street art three years ago when a public competition to beautify his hometown walls presented itself. What began as an experiment quickly transformed into an all-out passion. Arjun's works feature vibrant colo..."
+      }
+    }
+  ],
+  "unique_document_ids_total": 17954,
+  "qa_per_doc_min": 5,
+  "qa_per_doc_max": 5
+}

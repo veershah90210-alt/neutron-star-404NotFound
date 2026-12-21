@@ -1,7 +1,11 @@
 # Dataset Exploration Notes (Week 1 — Task 02)
 
 Tokenizer used for token statistics: `HuggingFaceTB/SmolLM2-135M`.
-Machine-readable full stats: [dataset_exploration_summary.json](../results/dataset_exploration_summary.json).
+Per-dataset machine-readable stats:
+- Dataset A: [results/A/exploration.json](../results/A/exploration.json)
+- Dataset B (`repliqa_0`): [results/B/exploration.json](../results/B/exploration.json)
+- Dataset C (`elsewhere-atlas`): [results/C/exploration.json](../results/C/exploration.json)
+
 Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM2-135M`.
 
 > **Compliance reminder:** Confirm with the organizers that these exact Hugging Face commit SHAs and splits match the official fixed release. Never substitute unofficial splits or train across datasets.
@@ -86,7 +90,7 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 - **Pinned revision SHA:** `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`
 - **Format & size:** `2.84 MB` total (`data/train.parquet`, `data/validation.parquet`, `README.md`, `ANSWERS.md`, `SHA256SUMS`, and official **`score.py`**).
-- **Machine-readable summary:** [dataset_c_exploration_summary.json](../results/dataset_c_exploration_summary.json).
+- **Machine-readable summary:** [results/C/exploration.json](../results/C/exploration.json).
 - **Source identifiers to preserve:** `id` (train passages, e.g. `D000001`), `question_id` (eval questions, e.g. `validation-0001`).
 
 ### Counts & Token Distribution (`SmolLM2-135M`)

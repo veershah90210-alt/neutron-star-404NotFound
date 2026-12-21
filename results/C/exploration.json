@@ -1,4 +1,6 @@
 {
+  "corpus": "C",
+  "tokenizer_used": "HuggingFaceTB/SmolLM2-135M",
   "repo_id": "aayush-decoder/elsewhere-atlas",
   "revision": "5d0c7feb9d05e490c20ea4d7a867ff485b6238f3",
   "files": [

@@ -10,9 +10,10 @@
 - **Hyperparameters:** `epochs=3`, `batch_size=1`, `grad_accum=4`, `lr=3e-4`, `max_seq_len=768`, `seed=42`.
 - **Token budget used:** **`31,335` non-padding student tokens** (`0.31%` of Dataset A's proposed `10,000,000` token budget). Teacher tokens: `0`.
 - **Logs & artifacts:**
-  - Baseline report: [baseline_A_smollm2_135m.json](../results/baseline_A_smollm2_135m.json)
-  - Pilot report: [pilot_A_lora_001.json](../results/pilot_A_lora_001.json)
-  - Dataset B baseline report: [baseline_B_smollm2_135m.json](../results/baseline_B_smollm2_135m.json)
+  - Baseline report: [results/A/baseline_smollm2_135m.json](../results/A/baseline_smollm2_135m.json)
+  - Pilot report: [results/A/pilot_lora_001.json](../results/A/pilot_lora_001.json)
+  - Dataset B baseline report: [results/B/baseline_smollm2_135m.json](../results/B/baseline_smollm2_135m.json)
+  - Dataset C baseline report: [results/C/baseline_smollm2_135m.json](../results/C/baseline_smollm2_135m.json)
   - Trainer loss log: [w1-pilot-A-lora-001_trainer_log.json](../logs/w1-pilot-A-lora-001_trainer_log.json)
   - Resource usage log: [resource_usage.csv](../logs/resource_usage.csv)
   - Adapter weights (gitignored): `checkpoints/A/w1-pilot-A-lora-001/`
@@ -97,5 +98,5 @@ A small model memorizes fictional facts significantly better when **factual expo
   - **Dataset C (`The Elsewhere Atlas`):** Released at `aayush-decoder/elsewhere-atlas` (`5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`, v0.6.0) with official `score.py` and 500 practice questions.
 - **Still to confirm / complete:**
   1. Confirm exact model revision SHAs in [models.yaml](../configs/models.yaml) and shared GPU availability.
-  2. **Dataset C baseline recorded (`2026-12-21`):** `2 / 500` (`0.4%`), `raw=-0.1205`, `0.0/20` official marks ([baseline_C_smollm2_135m.json](../results/baseline_C_smollm2_135m.json)).
+  2. **Dataset C baseline recorded (`2026-12-21`):** `2 / 500` (`0.4%`), `raw=-0.1205`, `0.0/20` official marks ([results/C/baseline_smollm2_135m.json](../results/C/baseline_smollm2_135m.json)).
   3. **Team verification:** `Vedant Chopade` and `Dev Nandan Ajith` still need to independently verify one result each and log it in [CHECKS.md](../CHECKS.md). (`Veer Shah` verified on `2026-12-20`.)

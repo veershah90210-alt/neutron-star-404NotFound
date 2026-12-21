@@ -39,7 +39,7 @@ See [HARDWARE_ENV.md](HARDWARE_ENV.md) for recorded hardware and exact installed
 # Record library versions and hardware
 python -m src.utils.repro
 
-# Download (parquet-only) and explore Datasets A & B
+# Download and explore all three official datasets (A, B / repliqa_0, C / elsewhere-atlas)
 python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM2-135M
 
 # Local closed-book inference
@@ -53,6 +53,7 @@ python -m src.train --corpus A --run-id w1-dryrun-001 --model <HF_REPO_ID> --rev
 
 - Candidate models & revisions (pending approval): [configs/models.yaml](configs/models.yaml)
 - Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`A`, `B / repliqa_0`, and `C / elsewhere-atlas` explored)
+- Results (identical layout for `A/`, `B/`, `C/`): `results/{A,B,C}/exploration.json`, `baseline_smollm2_135m.json`, `baseline_predictions.jsonl` (plus `results/A/pilot_lora_001.json`)
 - Pilot experiment report & research plan: [docs/research_plan.md](docs/research_plan.md)
 - Independent teammate verification log: [CHECKS.md](CHECKS.md)
 - Resource usage log (including failed trials): [logs/resource_usage.csv](logs/resource_usage.csv)

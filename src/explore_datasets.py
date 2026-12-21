@@ -1,84 +1,43 @@
-"""Download (parquet-only) and explore official Datasets A (FictionalQA) and B (RepLiQA).
+"""Download and explore all three official datasets uniformly: A, B (repliqa_0), and C.
 
-Always pins exact commit SHAs. Never downloads raw PDFs for RepLiQA unless explicitly requested.
+Always pins exact commit SHAs. Skips raw RepLiQA PDFs and non-official splits.
+Writes identical output files per dataset:
+  - results/A/exploration.json
+  - results/B/exploration.json
+  - results/C/exploration.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 from huggingface_hub import snapshot_download
 
-DATASET_A_REPO = "jwkirchenbauer/fictionalqa"
-DATASET_A_SHA = "131cb74fdc3e601b5e896ed768ad9852ea35a8f9"
-
-DATASET_B_REPO = "ServiceNow/repliqa"
-DATASET_B_SHA = "bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd"
-
-
-def download_datasets(raw_dir: Path, *, skip_b: bool = False) -> tuple[Path, Path | None]:
-    dir_a = raw_dir / "dataset_a_fictionalqa"
-    snapshot_download(
-        repo_id=DATASET_A_REPO,
-        repo_type="dataset",
-        revision=DATASET_A_SHA,
-        local_dir=str(dir_a),
-        allow_patterns=["README.md", "*.parquet", "**/*.parquet"],
-    )
-
-    dir_b: Path | None = None
-    if not skip_b:
-        dir_b = raw_dir / "dataset_b_repliqa"
-        snapshot_download(
-            repo_id=DATASET_B_REPO,
-            repo_type="dataset",
-            revision=DATASET_B_SHA,
-            local_dir=str(dir_b),
-            allow_patterns=["README.md", "data/*.parquet"],
-        )
-    return dir_a, dir_b
-
-
-def _length_stats(series: pd.Series) -> dict[str, Any]:
-    lengths = series.dropna().astype(str).str.len()
-    if lengths.empty:
-        return {"count": 0}
-    return {
-        "count": int(lengths.count()),
-        "min_chars": int(lengths.min()),
-        "p50_chars": int(lengths.quantile(0.50)),
-        "p95_chars": int(lengths.quantile(0.95)),
-        "max_chars": int(lengths.max()),
-        "total_chars": int(lengths.sum()),
-    }
-
-
-def _token_stats(series: pd.Series, tokenizer, *, max_samples: int | None = None) -> dict[str, Any]:
-    texts = series.dropna().astype(str)
-    if max_samples is not None and len(texts) > max_samples:
-        texts = texts.iloc[:max_samples]
-        sampled = True
-    else:
-        sampled = False
-    if texts.empty:
-        return {"count": 0}
-
-    counts = [len(tokenizer.encode(t, add_special_tokens=False)) for t in texts]
-    s = pd.Series(counts)
-    return {
-        "count": int(s.count()),
-        "sampled": sampled,
-        "min_tokens": int(s.min()),
-        "p50_tokens": int(s.quantile(0.50)),
-        "p95_tokens": int(s.quantile(0.95)),
-        "max_tokens": int(s.max()),
-        "total_tokens_counted": int(s.sum()),
-    }
+DATASETS = {
+    "A": {
+        "repo_id": "jwkirchenbauer/fictionalqa",
+        "revision": "131cb74fdc3e601b5e896ed768ad9852ea35a8f9",
+        "local_dir": "dataset_a_fictionalqa",
+        "allow_patterns": ["README.md", "*.parquet", "**/*.parquet"],
+    },
+    "B": {
+        "repo_id": "ServiceNow/repliqa",
+        "revision": "bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd",
+        "local_dir": "dataset_b_repliqa",
+        "allow_patterns": ["README.md", "data/repliqa_0-*.parquet"],
+    },
+    "C": {
+        "repo_id": "aayush-decoder/elsewhere-atlas",
+        "revision": "5d0c7feb9d05e490c20ea4d7a867ff485b6238f3",
+        "local_dir": "dataset_c_elsewhere_atlas",
+        "allow_patterns": ["README.md", "ANSWERS.md", "SHA256SUMS", "score.py", "data/*.parquet"],
+    },
+}
 
 
 def summarize_parquet(path: Path, tokenizer=None, *, max_tok_samples: int = 2000) -> dict[str, Any]:
@@ -89,56 +48,65 @@ def summarize_parquet(path: Path, tokenizer=None, *, max_tok_samples: int = 2000
         "columns": list(df.columns),
         "dtypes": {col: str(dtype) for col, dtype in df.dtypes.items()},
         "null_counts": {col: int(df[col].isna().sum()) for col in df.columns},
+        "text_stats": {},
     }
 
-    # Char length stats for string/object columns
-    text_stats: dict[str, Any] = {}
-    dup_stats: dict[str, Any] = {}
-    tok_stats: dict[str, Any] = {}
     for col in df.columns:
-        if df[col].dtype == "object" or str(df[col].dtype).startswith("str"):
-            sample_val = next((v for v in df[col].dropna().head(5)), None)
-            if isinstance(sample_val, str):
-                text_stats[col] = _length_stats(df[col])
-                n_unique = int(df[col].nunique(dropna=True))
-                n_nonnull = int(df[col].notna().sum())
-                dup_stats[col] = {
-                    "unique": n_unique,
-                    "duplicates": n_nonnull - n_unique,
+        nonnull = df[col].dropna()
+        if nonnull.empty:
+            continue
+        sample = nonnull.iloc[0]
+        if isinstance(sample, str):
+            lens = nonnull.astype(str).str.len()
+            n_uniq = int(nonnull.nunique())
+            st: dict[str, Any] = {
+                "unique": n_uniq,
+                "duplicates": int(len(nonnull)) - n_uniq,
+                "min_chars": int(lens.min()),
+                "p50_chars": int(lens.quantile(0.50)),
+                "p95_chars": int(lens.quantile(0.95)),
+                "max_chars": int(lens.max()),
+            }
+            if tokenizer is not None and st["p50_chars"] >= 15:
+                texts = nonnull.astype(str)
+                sampled = len(texts) > max_tok_samples
+                if sampled:
+                    texts = texts.iloc[:max_tok_samples]
+                counts = pd.Series([len(tokenizer.encode(t, add_special_tokens=False)) for t in texts])
+                st["token_stats"] = {
+                    "count": int(counts.count()),
+                    "sampled": sampled,
+                    "p50_tokens": int(counts.quantile(0.50)),
+                    "p95_tokens": int(counts.quantile(0.95)),
+                    "max_tokens": int(counts.max()),
+                    "total_tokens": int(counts.sum()),
                 }
-                if tokenizer is not None and text_stats[col].get("p50_chars", 0) >= 20:
-                    tok_stats[col] = _token_stats(df[col], tokenizer, max_samples=max_tok_samples)
+            info["text_stats"][col] = st
+        elif isinstance(sample, (list, np.ndarray)):
+            arr_lens = [len(x) for x in nonnull]
+            info["text_stats"][col] = {
+                "type": "list/array",
+                "min_len": int(min(arr_lens)),
+                "max_len": int(max(arr_lens)),
+            }
 
-    info["text_length_stats"] = text_stats
-    info["uniqueness_stats"] = dup_stats
-    if tok_stats:
-        info["token_stats"] = tok_stats
-
-    # One compact sample row (truncated strings)
     if len(df) > 0:
         row = df.iloc[0].to_dict()
         info["sample_row"] = {
-            k: (v[:240] + "..." if isinstance(v, str) and len(v) > 240 else v)
+            k: (v[:220] + "..." if isinstance(v, str) and len(v) > 220 else (v.tolist() if isinstance(v, np.ndarray) else v))
             for k, v in row.items()
-            if isinstance(v, (str, int, float, bool)) or v is None
         }
     return info
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download and inspect Datasets A and B.")
+    parser = argparse.ArgumentParser(description="Download and explore official Datasets A, B (repliqa_0), and C.")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
-    parser.add_argument("--out-json", type=Path, default=Path("results/dataset_exploration_summary.json"))
+    parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--tokenizer", default=None, help="Optional HF tokenizer repo ID for token counts.")
+    parser.add_argument("--datasets", nargs="+", choices=["A", "B", "C"], default=["A", "B", "C"])
     parser.add_argument("--skip-download", action="store_true")
-    parser.add_argument("--skip-b", action="store_true")
     args = parser.parse_args()
-
-    if not args.skip_download:
-        dir_a, dir_b = download_datasets(args.raw_dir, skip_b=args.skip_b)
-    else:
-        dir_a = args.raw_dir / "dataset_a_fictionalqa"
-        dir_b = None if args.skip_b else args.raw_dir / "dataset_b_repliqa"
 
     tokenizer = None
     if args.tokenizer:
@@ -146,42 +114,34 @@ def main() -> None:
 
         tokenizer = AutoTokenizer.from_pretrained(args.tokenizer)
 
-    report: dict[str, Any] = {
-        "tokenizer_used": args.tokenizer,
-        "dataset_a": {
-            "repo_id": DATASET_A_REPO,
-            "revision": DATASET_A_SHA,
-            "files": [],
-        },
-        "dataset_b": {
-            "repo_id": DATASET_B_REPO,
-            "revision": DATASET_B_SHA,
-            "files": [],
-        },
-        "dataset_c": {"status": "pending_official_release"},
-    }
+    for key in args.datasets:
+        meta = DATASETS[key]
+        ds_dir = args.raw_dir / meta["local_dir"]
+        if not args.skip_download:
+            snapshot_download(
+                repo_id=meta["repo_id"],
+                repo_type="dataset",
+                revision=meta["revision"],
+                local_dir=str(ds_dir),
+                allow_patterns=meta["allow_patterns"],
+            )
 
-    for p in sorted(dir_a.rglob("*.parquet")):
-        report["dataset_a"]["files"].append(summarize_parquet(p, tokenizer=tokenizer))
+        parquets = sorted(ds_dir.rglob("*.parquet"))
+        if key == "B":
+            parquets = [p for p in parquets if "repliqa_0" in p.name]
 
-    if dir_b and dir_b.exists():
-        for p in sorted(dir_b.rglob("*.parquet")):
-            report["dataset_b"]["files"].append(summarize_parquet(p, tokenizer=tokenizer))
-
-        # Extra cross-split doc & QA uniqueness summary for RepLiQA
-        doc_ids: Counter[str] = Counter()
-        for p in sorted(dir_b.rglob("*.parquet")):
-            df = pd.read_parquet(p)
-            if "document_id" in df.columns:
-                doc_ids.update(df["document_id"].dropna().astype(str))
-        if doc_ids:
-            report["dataset_b"]["unique_document_ids_total"] = len(doc_ids)
-            report["dataset_b"]["qa_per_doc_min"] = min(doc_ids.values())
-            report["dataset_b"]["qa_per_doc_max"] = max(doc_ids.values())
-
-    args.out_json.parent.mkdir(parents=True, exist_ok=True)
-    args.out_json.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-    print(f"Wrote exploration summary to {args.out_json}")
+        report = {
+            "corpus": key,
+            "repo_id": meta["repo_id"],
+            "revision": meta["revision"],
+            "official_split": "repliqa_0" if key == "B" else "all_released",
+            "tokenizer_used": args.tokenizer,
+            "files": [summarize_parquet(p, tokenizer=tokenizer) for p in parquets],
+        }
+        out_path = args.results_dir / key / "exploration.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
+        print(f"Wrote {out_path}")
 
 
 if __name__ == "__main__":
