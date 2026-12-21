@@ -16,11 +16,11 @@
 ## Model Independence & Fair Training Rules
 
 - Each student trains **only on its own dataset** (`A`, `B`, or `C`). Do not share dataset-trained weights, adapters, or examples across students, or combine students for ranked inference.
-- Proposed whole-event token allowances (confirm official limits before training; unused allowances cannot be transferred):
-  - Dataset A: 10M student tokens
-  - Dataset B: 15M student tokens
-  - Dataset C: 35M student tokens
-  - Teacher (team total): up to 2M input + output tokens (proposed approved teacher: `Qwen2.5-7B-Instruct`)
+- **Confirmed organizer updates (`2026-12-21`):**
+  - **No hard training token budget cap** — **all** student and teacher training tokens processed (including repeated epochs and failed runs) **must still be documented** in [logs/resource_usage.csv](logs/resource_usage.csv).
+  - **Dataset B (`RepLiQA`):** Only split **`repliqa_0`** is in scope (`3,591` unique docs, `17,955` QA rows).
+  - **Dataset C (`The Elsewhere Atlas`):** Released at `aayush-decoder/elsewhere-atlas` (`5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`, v0.6.0) with official `score.py`.
+- Approved teacher (proposed): `Qwen2.5-7B-Instruct`.
 - Count all non-padding student tokens actually processed during training (prompts, targets, repeated epochs, and failed runs). Evaluation-only tokens are excluded.
 
 ## Team Responsibilities
@@ -52,16 +52,16 @@ python -m src.train --corpus A --run-id w1-dryrun-001 --model <HF_REPO_ID> --rev
 ## Model Revisions & Artifacts
 
 - Candidate models & revisions (pending approval): [configs/models.yaml](configs/models.yaml)
-- Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`C / Genesis Knowledge Corpus` marked pending)
+- Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`A`, `B / repliqa_0`, and `C / elsewhere-atlas` explored)
 - Pilot experiment report & research plan: [docs/research_plan.md](docs/research_plan.md)
 - Independent teammate verification log: [CHECKS.md](CHECKS.md)
 - Resource usage log (including failed trials): [logs/resource_usage.csv](logs/resource_usage.csv)
 
 ## Week 1 Submission Checklist
 
-- [x] Repository with setup instructions, pinned dependencies, model revisions, team roles, and `CHECKS.md` *(each teammate still needs to log 1 verified check in `CHECKS.md`)*
-- [x] Dataset exploration notes, reusable data/evaluation code, baseline results, and saved predictions (`C` marked pending)
+- [x] Repository with setup instructions, pinned dependencies, model revisions, team roles, and `CHECKS.md` *(Vedant & Dev Nandan still need to log their own independent run in `CHECKS.md`)*
+- [x] Dataset exploration notes, reusable data/evaluation code, baseline results, and saved predictions (`A`, `B / repliqa_0`, `C / elsewhere-atlas` explored)
 - [x] Pilot adapter/configuration (`checkpoints/A/w1-pilot-A-lora-001`), training logs, before/after evaluation, and short research plan
 - [x] Resource usage log: corpus, run ID, student training tokens, teacher tokens, hardware, elapsed training time, and outcome (includes dry-run & pilot)
 
-> Status: Week 1 technical steps 1–6 are complete. Remaining human/organizer items: teammate sign-offs in `CHECKS.md`, organizer approvals (model SHAs, token limits, official RepLiQA split, official checker), and Dataset C release.
+> Status: All 3 official datasets (`A`, `B / repliqa_0`, `C / elsewhere-atlas`) are downloaded and explored, and there is no hard token cap (logging still required). Next: baseline untouched `SmolLM2-135M` on Dataset C's 500 practice questions using its official `score.py`, plus teammate sign-offs in `CHECKS.md`.

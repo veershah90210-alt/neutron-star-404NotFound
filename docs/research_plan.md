@@ -90,10 +90,11 @@ A small model memorizes fictional facts significantly better when **factual expo
 
 ## 4. Open Items & Blockers
 
-- **Dataset C (`Genesis Knowledge Corpus`):** Pending official organizer release.
-- **Organizer approvals to confirm before scaling up:**
-  1. Exact model revision SHAs in [models.yaml](../configs/models.yaml).
-  2. Official dataset SHAs and which `RepLiQA` split(s) are in scope.
-  3. Final official token budgets (proposed `10M / 15M / 35M` + `2M` teacher) and approved teacher (`Qwen2.5-7B-Instruct`).
-  4. Shared GPU compute access and official evaluation checker (if supplied).
-- **Team verification:** Each teammate (`Veer Shah`, `Vedant Chopade`, `Dev Nandan Ajith`) needs to independently verify at least one result and log it in [CHECKS.md](../CHECKS.md).
+- **Organizer updates received (`2026-12-21`):**
+  - **No hard training token budget cap** — all processed student/teacher tokens must still be documented in [resource_usage.csv](../logs/resource_usage.csv).
+  - **Dataset B (`RepLiQA`):** Only split **`repliqa_0`** is in scope (`3,591` unique docs, `17,955` QA rows, `~4.6M` raw tokens).
+  - **Dataset C (`The Elsewhere Atlas`):** Released at `aayush-decoder/elsewhere-atlas` (`5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`, v0.6.0) with official `score.py` and 500 practice questions.
+- **Still to confirm / complete:**
+  1. Confirm exact model revision SHAs in [models.yaml](../configs/models.yaml) and shared GPU availability.
+  2. Run untouched `SmolLM2-135M` baseline on Dataset C's 500 practice questions using the official `score.py`.
+  3. **Team verification:** `Vedant Chopade` and `Dev Nandan Ajith` still need to independently verify one result each and log it in [CHECKS.md](../CHECKS.md). (`Veer Shah` verified on `2026-12-20`.)

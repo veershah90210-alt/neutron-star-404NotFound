@@ -44,10 +44,12 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 ---
 
-## Dataset B — RepLiQA (`ServiceNow/repliqa`)
+## Dataset B — RepLiQA (`ServiceNow/repliqa`) — **ONLY `repliqa_0` IN SCOPE**
+
+> **Organizer update (`2026-12-21`):** Only split **`repliqa_0`** is required for Dataset B (`3,591` unique docs, `17,955` QA rows, `~4.6M` raw tokens). Splits `repliqa_1`–`repliqa_4` remain documented below for reference only. Also, **there is no hard training token budget cap** — all training tokens processed must still be documented in `logs/resource_usage.csv`.
 
 - **Pinned revision SHA:** `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd`
-- **Format:** 5 Parquet splits (`data/repliqa_0`–`repliqa_4`, ~`104.4 MB` total). *Skipped ~1.2 GB of raw PDFs since `document_extracted` provides full text.*
+- **Format:** 5 Parquet splits (`data/repliqa_0`–`repliqa_4`, ~`104.4 MB` total; **use `repliqa_0` only**). *Skipped ~1.2 GB of raw PDFs since `document_extracted` provides full text.*
 - **Source identifiers to preserve:** `document_id`, `question_id`, `document_topic`, `document_path`.
 
 ### Counts & Token Distribution (`SmolLM2-135M`)
@@ -80,7 +82,48 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 ---
 
-## Dataset C — Genesis Knowledge Corpus
+## Dataset C — The Elsewhere Atlas (`aayush-decoder/elsewhere-atlas`, v0.6.0)
 
-- **Status:** **PENDING official organizer release.**
-- Do not substitute outside data. Will explore and record stats as soon as organizers release Dataset C.
+- **Pinned revision SHA:** `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`
+- **Format & size:** `2.84 MB` total (`data/train.parquet`, `data/validation.parquet`, `README.md`, `ANSWERS.md`, `SHA256SUMS`, and official **`score.py`**).
+- **Machine-readable summary:** [dataset_c_exploration_summary.json](../results/dataset_c_exploration_summary.json).
+- **Source identifiers to preserve:** `id` (train passages, e.g. `D000001`), `question_id` (eval questions, e.g. `validation-0001`).
+
+### Counts & Token Distribution (`SmolLM2-135M`)
+
+| File | Rows | Columns | Unique / Dups | Chars (p50 / p95 / max) | Tokens (p50 / p95 / max) | Total Tokens |
+| :--- | ---: | :--- | :--- | :--- | :--- | ---: |
+| `data/train.parquet` | 90,111 | `id`, `text` | 90,111 / 0 | 66 / 322 / 542 | 18 / 88 / 149 | **2,581,651** |
+| `data/validation.parquet` | 500 | `question_id`, `question`, `expected_answer`, `accepted_answers` | 500 / 0 | `question`: 51 / 102 / 124 | `question`: 12 / 23 / 31 | 6,744 |
+
+### Official Evaluation Mix & Scoring Rules (from `README.md` & `ANSWERS.md`)
+
+- **Question mix (500 public practice questions):**
+  - `30%` direct recall
+  - `25%` paraphrased recall
+  - `15%` reverse recall
+  - `10%` two-hop reasoning
+  - `10%` false-premise correction *(must return the corrected value, NOT yes/no)*
+  - `10%` missing information *(must return **`UNKNOWN`**)*
+- **Scoring formula:**
+  - `+1` for correct answer (or explicit `UNKNOWN` when missing)
+  - `0` for explicit `UNKNOWN` on an answerable question
+  - **`-0.125`** for any wrong, blank, or missing response
+  - `marks = 20 × max(0, (correct − 0.125 × wrong) / total)` *(always returning `UNKNOWN` earns `2 / 20`)*
+- **Official scorer:** `python data/raw/dataset_c_elsewhere_atlas/score.py data/raw/dataset_c_elsewhere_atlas/data/validation.parquet predictions.jsonl`
+  - `predictions.jsonl`: one JSON object per line with `question_id` and `prediction` strings.
+- **World rules:** Facts recorded through 2035; birthplace and current residence can differ; destination does not imply arrival; single concise value only (no partial credit, no surname alone, no second guesses).
+
+### Key Observations for Training
+
+- **Very compact & clean:** Zero nulls, zero duplicate passages, **~2.58M tokens total** — every passage is `<= 149` tokens (`p50 = 18`). Even a small context window (256 tokens) covers 100% of records with zero truncation!
+- **Reverse recall & two-hop reasoning matter (`25%` combined):** Many passages are compact structured records like `"Platon Inácio — primary employer: Suryabel Laboratory, birthplace: Durgstar."` Training on both raw records and reversed/multi-hop synthetic QA pairs (or structured fact augmentation) will directly target the exact eval distribution.
+- **False-premise (`10%`) & `UNKNOWN` (`10%`) require explicit training:** A pure raw-text CPT model will never output `UNKNOWN` or replace false premises reliably without targeted SFT examples.
+- **Isolated cameo excluded from eval:** Note mentioning Aayush Prasad / SVNIT / ACM NIT Surat is explicitly excluded from evaluation.
+
+### Sample Rows
+
+- `D000001`: `"Platon Inácio — primary employer: Suryabel Laboratory, birthplace: Durgstar."`
+- `D000002`: `"Iketikh holds the records of Yasnazul Escarpment."`
+- `validation-0001`: *"Is sitar the opening instrument of Riokita Balalaika Samba Festival? Give the correct value."* → `accepted_answers`: `["bayan"]`
+- `validation-0002`: *"What currency does Sakazim use?"* → `accepted_answers`: `["Sawacedro yen"]`

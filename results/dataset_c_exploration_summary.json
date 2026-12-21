@@ -1,0 +1,147 @@
+{
+  "repo_id": "aayush-decoder/elsewhere-atlas",
+  "revision": "5d0c7feb9d05e490c20ea4d7a867ff485b6238f3",
+  "files": [
+    {
+      "file": "data/raw/dataset_c_elsewhere_atlas/data/train.parquet",
+      "rows": 90111,
+      "columns": [
+        "id",
+        "text"
+      ],
+      "dtypes": {
+        "id": "str",
+        "text": "str"
+      },
+      "null_counts": {
+        "id": 0,
+        "text": 0
+      },
+      "text_stats": {
+        "id": {
+          "unique": 90111,
+          "duplicates": 0,
+          "min_chars": 7,
+          "p50_chars": 7,
+          "p95_chars": 7,
+          "max_chars": 7
+        },
+        "text": {
+          "unique": 90111,
+          "duplicates": 0,
+          "min_chars": 26,
+          "p50_chars": 66,
+          "p95_chars": 322,
+          "max_chars": 542,
+          "p50_tokens": 18,
+          "p95_tokens": 88,
+          "max_tokens": 149,
+          "total_tokens": 2581651
+        }
+      },
+      "value_counts": {},
+      "sample_rows": [
+        {
+          "id": "D000001",
+          "text": "Platon In\u00e1cio \u2014 primary employer: Suryabel Laboratory, birthplace: Durgstar."
+        },
+        {
+          "id": "D000002",
+          "text": "Iketikh holds the records of Yasnazul Escarpment."
+        },
+        {
+          "id": "D000003",
+          "text": "Shantibaixo Spectrometer \u2014 catalogue entry year: 2034, developer: Chihiro Vorobyov, housing material: steel, prototype city: Udayzapad."
+        }
+      ]
+    },
+    {
+      "file": "data/raw/dataset_c_elsewhere_atlas/data/validation.parquet",
+      "rows": 500,
+      "columns": [
+        "question_id",
+        "question",
+        "expected_answer",
+        "accepted_answers"
+      ],
+      "dtypes": {
+        "question_id": "str",
+        "question": "str",
+        "expected_answer": "str",
+        "accepted_answers": "object"
+      },
+      "null_counts": {
+        "question_id": 0,
+        "question": 0,
+        "expected_answer": 0,
+        "accepted_answers": 0
+      },
+      "text_stats": {
+        "question_id": {
+          "unique": 500,
+          "duplicates": 0,
+          "min_chars": 15,
+          "p50_chars": 15,
+          "p95_chars": 15,
+          "max_chars": 15,
+          "p50_tokens": 6,
+          "p95_tokens": 6,
+          "max_tokens": 6,
+          "total_tokens": 3000
+        },
+        "question": {
+          "unique": 500,
+          "duplicates": 0,
+          "min_chars": 26,
+          "p50_chars": 51,
+          "p95_chars": 102,
+          "max_chars": 124,
+          "p50_tokens": 12,
+          "p95_tokens": 23,
+          "max_tokens": 31,
+          "total_tokens": 6744
+        },
+        "expected_answer": {
+          "unique": 376,
+          "duplicates": 124,
+          "min_chars": 3,
+          "p50_chars": 9,
+          "p95_chars": 24,
+          "max_chars": 35
+        },
+        "accepted_answers": {
+          "type": "list/array",
+          "min_len": 1,
+          "max_len": 4
+        }
+      },
+      "value_counts": {},
+      "sample_rows": [
+        {
+          "question_id": "validation-0001",
+          "question": "Is sitar the opening instrument of Riokita Balalaika Samba Festival? Give the correct value.",
+          "expected_answer": "bayan",
+          "accepted_answers": [
+            "bayan"
+          ]
+        },
+        {
+          "question_id": "validation-0002",
+          "question": "What currency does Sakazim use?",
+          "expected_answer": "Sawacedro yen",
+          "accepted_answers": [
+            "Sawacedro yen"
+          ]
+        },
+        {
+          "question_id": "validation-0003",
+          "question": "In which month does Chuvaloka Science Council hold its annual celebration?",
+          "expected_answer": "June",
+          "accepted_answers": [
+            "June"
+          ]
+        }
+      ]
+    }
+  ]
+}
