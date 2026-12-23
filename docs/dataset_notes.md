@@ -1,4 +1,4 @@
-# Dataset Exploration Notes (Week 1 — Task 02)
+# Dataset Analysis
 
 Tokenizer used for token statistics: `HuggingFaceTB/SmolLM2-135M`.
 Per-dataset machine-readable stats:
@@ -8,7 +8,7 @@ Per-dataset machine-readable stats:
 
 Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM2-135M`.
 
-> **Compliance reminder:** Confirm with the organizers that these exact Hugging Face commit SHAs and splits match the official fixed release. Never substitute unofficial splits or train across datasets.
+> **Compliance note:** All training runs must use these pinned official releases and splits. Never substitute unofficial splits or mix training data across corpora.
 
 ---
 
@@ -50,7 +50,7 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 ## Dataset B — RepLiQA (`ServiceNow/repliqa`) — **ONLY `repliqa_0` IN SCOPE**
 
-> **Organizer update (`2026-12-21`):** Only split **`repliqa_0`** is required for Dataset B (`3,591` unique docs, `17,955` QA rows, `~4.6M` raw tokens). Splits `repliqa_1`–`repliqa_4` remain documented below for reference only. Also, **there is no hard training token budget cap** — all training tokens processed must still be documented in `logs/resource_usage.csv`.
+> **Scope update (`2026-12-21`):** Only split **`repliqa_0`** is in scope for Dataset B (`3,591` unique docs, `17,955` QA rows, `~4.6M` raw tokens). Splits `repliqa_1`–`repliqa_4` remain tabulated below for reference only. No hard training-token cap applies; all processed training tokens are recorded in `logs/resource_usage.csv`.
 
 - **Pinned revision SHA:** `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd`
 - **Format:** 5 Parquet splits (`data/repliqa_0`–`repliqa_4`, ~`104.4 MB` total; **use `repliqa_0` only**). *Skipped ~1.2 GB of raw PDFs since `document_extracted` provides full text.*
@@ -71,9 +71,9 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 ### Key Observations
 
-- **CRITICAL token-budget insight:** Median document length is **~1,280 tokens**. Across 17,954 unique documents, raw text alone is **~23M tokens** — which **exceeds** the proposed **15M** student token budget for Dataset B in a single pass. We must select facts/chunks/summaries/QA strategically (and confirm which split(s) the organizers actually require for Dataset B!).
+- **Training-compute planning note:** Median document length is **~1,280 tokens**. Across all 5 splits (`17,954` docs), raw text totals `~23M` tokens, whereas `repliqa_0` alone (`3,591` unique docs) is **~4.6M** tokens — compact enough for multi-epoch CPT on a single GPU.
 - **Longer documents exceed small context windows:** p95 is ~1,540 tokens (max outlier 4,504 tokens in `repliqa_2`). Plan chunking with overlap if training on raw documents.
-- **Built-in `UNKNOWN` / unanswerable examples:** In `repliqa_0`, **3,778 / 17,955 rows (21.0%)** have `"The answer is not found in the document."` — directly relevant for Week 1/final evaluation of abstention.
+- **Built-in `UNKNOWN` / unanswerable examples:** In `repliqa_0`, **3,778 / 17,955 rows (21.0%)** have `"The answer is not found in the document."` — mapped to canonical **`UNKNOWN`** in `src/prepare_data.py` to match the strict abstention evaluation rule.
 - **Training representation ideas:**
   - Always deduplicate `document_extracted` by `document_id`.
   - Pair concise `answer` vs. grounded `long_answer` (p50 ~84 tokens) carefully depending on target eval style.

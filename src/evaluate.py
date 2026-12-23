@@ -1,9 +1,9 @@
-"""Reusable closed-book evaluation pipeline (Week 2 strict deterministic checker).
+"""Reusable closed-book evaluation pipeline using the strict deterministic checker.
 
-Matches Week 2 PDF ("HOW ANSWERS ARE GRADED"):
-- Strictly closed-book: ONE question at a time, no context, no history, no expected answer.
-- Ranked inference defaults: greedy decoding, max_new_tokens=64.
-- Strict deterministic matching across ALL three datasets (no fuzzy F1, no partial credit):
+Evaluation protocol:
+- Strictly closed-book: one question at a time, no context, no history, no expected answer.
+- Inference defaults: greedy decoding, max_new_tokens=64.
+- Strict deterministic matching across all datasets (no fuzzy F1, no partial credit):
   - Ignores case, extra whitespace, and trailing `.` `!` `?`; normalizes typographic apostrophes.
   - Only exact `UNKNOWN` counts as abstention (e.g., "I don't know" is penalized -0.125).
   - Rewards:
@@ -32,7 +32,7 @@ PROMPT_TEMPLATE = "Question: {question}\nAnswer:"
 
 
 def normalize_strict(text: str | None) -> str:
-    """Harmless normalization matching Week 2 spec: case, whitespace, apostrophes, trailing . ! ?"""
+    """Harmless normalization: case, whitespace, apostrophes, and trailing . ! ?"""
     if text is None:
         return ""
     s = str(text)
@@ -44,7 +44,7 @@ def normalize_strict(text: str | None) -> str:
 
 
 def strict_check(prediction: str | None, accepted_answers: list[str]) -> tuple[str, float, dict]:
-    """Return (outcome, points, detail) using the strict Week 2 deterministic checker."""
+    """Return (outcome, points, detail) using the strict deterministic checker."""
     pred_norm = normalize_strict(prediction)
     accepted_norm = {normalize_strict(a) for a in accepted_answers if normalize_strict(a)}
     is_genuinely_unknown = accepted_norm == {"unknown"} or (
@@ -240,7 +240,7 @@ def evaluate_model(
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "dataset_label": dataset_label,
         "questions_file": str(questions_path.as_posix()),
-        "checker_status": "week2_strict_deterministic",
+        "checker_status": "strict_deterministic",
         "model": model_id,
         "revision": revision,
         "adapter_path": str(adapter_path.as_posix()) if adapter_path else None,
@@ -275,7 +275,7 @@ def evaluate_model(
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Closed-book evaluation pipeline (Week 2 strict checker).")
+    p = argparse.ArgumentParser(description="Closed-book evaluation pipeline (strict deterministic checker).")
     p.add_argument("--model", required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--questions", type=Path, required=True, help=".jsonl or .parquet evaluation file.")

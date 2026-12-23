@@ -1,13 +1,13 @@
-# Candidate Student Models Registry (ALL must be <= 500M learned parameters)
-# Rule: Declare the EXACT commit SHA revision and obtain organizer/mentor approval BEFORE training.
-# Rule: Each student (A, B, C) trains ONLY on its own dataset (no cross-dataset weight/adapter sharing).
+# Candidate Student Models Registry (all must remain <= 500M learned parameters)
+# Rule: Pin the exact commit SHA revision and confirm approval prior to ranked training.
+# Rule: Each student (A, B, C) trains exclusively on its own dataset (no cross-dataset weight/adapter sharing).
 
 constraints:
   max_parameters: 500_000_000
   max_model_bytes: 600_000_000
   max_cpu_peak_ram_mib: 1792
 
-primary_week2_student: qwen2.5-0.5b
+primary_student: qwen2.5-0.5b
 
 candidates:
   smollm2-135m:
@@ -19,8 +19,8 @@ candidates:
     safetensors_bytes: 269_060_552
     vocab_size: 49152
     max_position_embeddings: 8192
-    status: week1_baseline_only
-    notes: "Fastest CPU inference & lowest RAM. Used for Week 1 pilot & untouched baselines across A, B, C."
+    status: baseline_reference
+    notes: "Minimal CPU footprint and latency. Used for initial pipeline validation, pilot run, and untouched baselines across A, B, and C."
 
   smollm2-360m:
     repo_id: HuggingFaceTB/SmolLM2-360M
@@ -31,8 +31,8 @@ candidates:
     safetensors_bytes: 723_674_912
     vocab_size: 49152
     max_position_embeddings: 8192
-    status: backup_candidate
-    notes: "Strong capacity/speed balance under 500M. Requires quantization (Q8_0/Q4_K_M) to stay under 600 MB."
+    status: candidate
+    notes: "Mid-scale Llama-architecture checkpoint under 500M. Requires quantization (Q8_0/Q4_K_M) to meet the 600 MB limit."
 
   qwen2.5-0.5b:
     repo_id: Qwen/Qwen2.5-0.5B
@@ -43,11 +43,11 @@ candidates:
     safetensors_bytes: 988_097_824
     vocab_size: 151936
     max_position_embeddings: 32768
-    status: primary_week2_student
-    notes: "Selected primary Week 2 student (3 independent copies for A, B, C). Only ~5.97M params below 500M cap: use full FT or merge LoRA before deployment! Quantize (Q4_K_M/Q8_0) for 600 MB limit."
+    status: primary_student
+    notes: "Selected primary student checkpoint (three independent instances for A, B, and C). ~5.97M params below the 500M ceiling: use full fine-tuning or merge LoRA adapters prior to export; quantize (Q4_K_M/Q8_0) for the 600 MB limit."
 
-# Approved teacher (proposed — confirm official release with organizers before use)
+# Optional open-weight teacher reference (no parameter cap; prohibited during ranked inference)
 teacher:
   repo_id: Qwen/Qwen2.5-7B-Instruct
-  revision: "TBD_CONFIRM_OFFICIAL"
-  status: proposed
+  revision: "TBD_PIN_BEFORE_USE"
+  status: reference

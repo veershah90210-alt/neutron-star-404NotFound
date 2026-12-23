@@ -1,6 +1,6 @@
-"""Prepare clean, leakage-free Week 2 training and eval JSONLs for all 3 independent datasets.
+"""Prepare clean, leakage-free training and evaluation JSONLs for all three independent datasets.
 
-Outputs (under `data/processed/week2/`, gitignored):
+Outputs (under `data/processed/full/`, gitignored):
 - Dataset A (FictionalQA):
     - a_cpt_facts.jsonl       (all 100 fictsheets + 1,500 fictions)
     - a_sft_train_qa.jsonl    (train-only QA, strictly disjoint `duplicate_root` from eval)
@@ -206,9 +206,9 @@ def prepare_c(raw_dir: Path, out_dir: Path) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Prepare clean Week 2 data for A, B (repliqa_0), and C.")
+    parser = argparse.ArgumentParser(description="Prepare clean training and evaluation splits for A, B (repliqa_0), and C.")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
-    parser.add_argument("--out-dir", type=Path, default=Path("data/processed/week2"))
+    parser.add_argument("--out-dir", type=Path, default=Path("data/processed/full"))
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 

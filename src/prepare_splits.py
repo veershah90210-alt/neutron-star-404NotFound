@@ -1,4 +1,4 @@
-"""Prepare clean, leakage-free Week 1 pilot/practice splits for Datasets A and B.
+"""Prepare compact, leakage-free pilot/smoke-test splits for Datasets A and B.
 
 Rules enforced:
 - Dataset A (FictionalQA): splits QA strictly by `duplicate_root` so no exact or similar
@@ -39,7 +39,7 @@ def prepare_dataset_a(
     fictsheets = pd.read_parquet(base / "fictsheets/train-00000-of-00001.parquet")
     fict_qa = pd.read_parquet(base / "fict_qa/train-00000-of-00001.parquet")
 
-    # Select first N events deterministically for the Week 1 pilot.
+    # Select first N events deterministically for the compact pilot subset.
     pilot_events = sorted(fictsheets["event_id"].unique().tolist())[:num_events]
     pilot_sheets = fictsheets[fictsheets["event_id"].isin(pilot_events)].copy()
     pilot_qa = fict_qa[fict_qa["event_id"].isin(pilot_events)].copy()
@@ -179,7 +179,7 @@ def prepare_dataset_b(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create leakage-free Week 1 splits for A and B.")
+    parser = argparse.ArgumentParser(description="Create leakage-free pilot splits for A and B.")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--out-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--seed", type=int, default=42)

@@ -1,4 +1,4 @@
-# Core reproducible environment for Genesis 2.0 — Neutron Star (Week 1)
+# Core reproducible environment for Neutron Star — Tiny LLM Knowledge Acquisition
 # Recommended Python: 3.12 (via `uv venv --python 3.12 .venv`)
 # Pin exact installed versions with `uv pip freeze > requirements.lock.txt` after installation.
 

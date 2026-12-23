@@ -5,7 +5,7 @@
   "checker_status": "preliminary",
   "model": "HuggingFaceTB/SmolLM2-135M",
   "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
-  "adapter_path": "checkpoints/A/w1-pilot-A-lora-001",
+  "adapter_path": "checkpoints/A/A_smollm2_135m_lora_001",
   "total_base_params": 134515008,
   "inference_settings": {
     "closed_book": true,

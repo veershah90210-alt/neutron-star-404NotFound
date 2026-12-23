@@ -1,5 +1,5 @@
 {
-  "run_id": "w1-pilot-A-lora-001",
+  "run_id": "A_smollm2_135m_lora_001",
   "corpus": "A",
   "student_tokens_total": 31335,
   "tokens_per_epoch": 10445,

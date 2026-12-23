@@ -1,31 +1,33 @@
-# Genesis 2.0 — Neutron Star / Week 02 (Knowledge Acquisition)
+# Neutron Star — Closed-Book Parametric Knowledge Acquisition
 
-**Week 2 Objective:** Train three independent student models, one for each dataset (`A`, `B / repliqa_0`, `C / elsewhere-atlas`). Establish an initial trained checkpoint for every released dataset and complete at least one fair controlled comparison of two training approaches.
+Reproducible training, evaluation, and experimental tracking repository for three independent small language models (`<= 500M` learned parameters each). Each model is trained solely on its assigned corpus to answer questions offline, on CPU, strictly from weights without retrieval, external tools, or source context.
 
-> Focus on training. Early export tests are encouraged. No compulsory frontend or full compression is required for this milestone.
+## Deployment Constraints (Per Student Model)
 
-## Final Model Constraints (per deployed student)
-
-| Constraint | Requirement |
+| Constraint | Limit |
 | :--- | :--- |
-| Parameters | At most 500M learned parameters per deployed student, including any unmerged adapters |
-| Model storage | At most 600 MB (600,000,000 bytes) per quantized GGUF or ONNX model (separate adapters excluded; merged adapters count) |
-| CPU inference RAM | At most 1.75 GiB (1,792 MiB) peak RAM per student, including adapters, cache, and runtime (one student loaded at a time) |
-| Inference | CPU-only, offline, closed-book (no retrieval, source documents, teacher, tools, answer lookup, or external facts) |
+| Parameters | `<= 500,000,000` learned parameters, including any unmerged adapters |
+| Model storage | `<= 600,000,000` bytes (`600 MB`) per quantized GGUF or ONNX artifact (merged adapter weights count; separate adapter files excluded) |
+| Peak CPU inference RAM | `<= 1.75 GiB` (`1,792 MiB`) from model load through generation, including adapters, cache, and runtime (single student loaded at a time) |
+| Inference mode | CPU-only, offline, closed-book; no retrieval, source documents, teacher, tools, answer lookup, or external corpus knowledge |
 
-## Updated Week 2 Rules
+## Datasets & Governance
 
-- **No training-token or GPU training-time limits** for any student or teacher model. Colab, Kaggle, and personal/local GPUs are allowed.
-- **Teacher choice:** Any open-weight teacher model may be selected (no parameter cap; teacher fine-tuning allowed). Private APIs and outside training data remain prohibited.
-- **Model independence:** All three students start from approved original checkpoints and learn **only their own corpus** (`A`, `B / repliqa_0`, or `C / elsewhere-atlas`). Share code and methods only — never trained weights, adapters, or examples across students.
-- **Dataset B scope:** Use **`repliqa_0` only** going forward (`3,591` unique docs, `17,955` QA rows).
-- **Recommended research records:** Log dataset, run ID, student/teacher tokens, hardware, elapsed time, configs, and failed runs to [logs/resource_usage.csv](logs/resource_usage.csv).
+| ID | Corpus | Repository & Pinned Revision | Scope |
+| :--- | :--- | :--- | :--- |
+| **A** | FictionalQA | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | All released splits |
+| **B** | RepLiQA | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `repliqa_0` split only (`3,591` unique documents, `17,955` QA rows) |
+| **C** | The Elsewhere Atlas | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `data/train.parquet` for training; `data/validation.parquet` for evaluation only |
 
-## Grading & Ranked Inference (All 3 Datasets)
+- **Model independence:** All three students initialize from approved base checkpoints and train exclusively on their assigned corpus. Code and general methodology may be shared; corpus-trained weights, adapters, and training examples must not be shared across students or ensembled at inference.
+- **Compute & teacher policy:** No training-token or GPU-time caps apply to student or teacher models. Colab, Kaggle, and local GPUs are permitted. Open-weight teacher models of any parameter count may be used for offline data generation or distillation; private APIs and outside training data are prohibited. Teachers are never invoked during ranked inference.
+- **Research accounting:** Record dataset, run ID, student/teacher tokens, hardware, elapsed time, configuration, and failed trials in [logs/resource_usage.csv](logs/resource_usage.csv).
 
-All three datasets use the **same strict deterministic checker** (no fuzzy matching, LLM judge, or partial credit). Return **one concise value only** — use exact **`UNKNOWN`** (not *"I don't know"*) when missing.
+## Evaluation Protocol
 
-| Expected | Model Output | Reward |
+All three datasets share the same **strict deterministic checker** (no fuzzy matching, LLM judge, or partial credit). Models must emit **one concise value** per question and exact **`UNKNOWN`** when information is missing (e.g., *"I don't know"* is penalized).
+
+| Reference | Prediction | Reward |
 | :--- | :--- | ---: |
 | Answerable | Accepted exact value | `+1` |
 | Answerable | `UNKNOWN` | `0` |
@@ -33,51 +35,99 @@ All three datasets use the **same strict deterministic checker** (no fuzzy match
 | Genuinely `UNKNOWN` | `UNKNOWN` | `+1` |
 | Genuinely `UNKNOWN` | Any other / blank / invalid | `-0.125` |
 
-`marks_out_of_20 = 20 × max(0, (correct − 0.125 × wrong) / total)`.
+`marks_out_of_20 = 20 × max(0, (correct − 0.125 × wrong) / total)`
 
-**Ranked inference settings:** CPU-only, offline, one question at a time, no conversation history, `4` CPU threads, `1,024`-token context, greedy decoding, up to `64` generated tokens, `30s`/question.
+**Inference specification:** CPU-only, offline, single question per prompt, no conversation history, `4` CPU threads, `1,024`-token context, greedy decoding, up to `64` generated tokens, and `30s` per question.
 
-## Team Responsibilities
+Normalization ignores case, extra whitespace, typographic apostrophes, and trailing `.` `!` `?`.
 
-| Teammate | Responsibilities |
-| :--- | :--- |
-| Veer Shah | Repo, reproducible environment, hardware/library record & independent check in `CHECKS.md` |
-| Vedant Chopade | Dataset exploration (`A`, `B / repliqa_0`, `C`), tokenizer stats & independent check in `CHECKS.md` |
-| Dev Nandan Ajith | Model selection, training/evaluation pipeline & independent check in `CHECKS.md` |
+## Repository Structure
 
-## Setup & Commands
-
-See [HARDWARE_ENV.md](HARDWARE_ENV.md) for recorded hardware and exact package versions, and [requirements.txt](requirements.txt) for core dependencies.
-
-```powershell
-# Record library versions and hardware
-python -m src.utils.repro
-
-# Download and explore all three official datasets (A, B / repliqa_0, C / elsewhere-atlas)
-python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM2-135M
-
-# Strict closed-book evaluation (supports .jsonl or .parquet)
-python -m src.evaluate --model <HF_REPO_ID> --revision <EXACT_COMMIT_SHA> --questions <EVAL_FILE> --dataset-label <LABEL> --out-json <OUT_JSON> --out-preds <OUT_JSONL> --max-new-tokens 64 --device cpu --seed 42
-
-# Training workflow (logs runs to logs/resource_usage.csv)
-python -m src.train --corpus <A|B|C> --run-id <RUN_ID> --model <HF_REPO_ID> --revision <EXACT_COMMIT_SHA> --train-file <TRAIN_JSONL> --seed 42
+```text
+neutron-star-404NotFound/
+├── configs/
+│   └── models.yaml          # Pinned student/teacher model revisions and constraints
+├── data/
+│   ├── raw/                 # Official downloaded datasets (gitignored)
+│   └── processed/           # Leakage-free prepared JSONL splits (gitignored)
+├── docs/
+│   ├── dataset_notes.md     # Corpus schemas, token statistics, and split notes
+│   ├── model_selection.md   # Candidate checkpoint comparison and selection rationale
+│   ├── research_plan.md     # Pilot experiment analysis and controlled research roadmap
+│   └── experiments.md       # Running log of configs, commits, and experiment results
+├── logs/
+│   └── resource_usage.csv   # Run accounting (tokens, hardware, duration, outcomes)
+├── results/
+│   ├── A/                   # exploration.json, <stage>_<model>[_<method>_<run>].json/.jsonl
+│   ├── B/                   # exploration.json, <stage>_<model>[_<method>_<run>].json/.jsonl
+│   └── C/                   # exploration.json, <stage>_<model>[_<method>_<run>].json/.jsonl
+├── src/
+│   ├── utils/repro.py       # Seeding, environment snapshot, and CSV resource logger
+│   ├── explore_datasets.py  # Uniform downloader and analyzer for A, B (repliqa_0), and C
+│   ├── prepare_splits.py    # Compact pilot/smoke-test splits for A and B
+│   ├── prepare_data.py      # Full leakage-free train/eval splits for A, B, and C
+│   ├── model_loader.py      # Revision-pinned HF loader with <= 500M parameter guard
+│   ├── infer.py             # Single-prompt closed-book CPU inference CLI
+│   ├── train.py             # Single-corpus SFT / LoRA training workflow
+│   └── evaluate.py          # Strict deterministic closed-book evaluation CLI
+├── CHECKS.md                # Independent teammate verification log
+├── HARDWARE_ENV.md          # Reference hardware and pinned package versions
+└── requirements.txt         # Core Python dependencies
 ```
 
-## Key Artifacts
+## Setup & Usage
 
-- Model revisions: [configs/models.yaml](configs/models.yaml)
-- Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`A`, `B / repliqa_0`, `C / elsewhere-atlas`)
-- Results (identical layout for `A/`, `B/`, `C/`): `results/{A,B,C}/exploration.json`, `baseline_<model>.json`, `baseline_<model>_predictions.jsonl` *(plus `results/A/pilot_smollm2_135m_lora_001.json`)*
-- Week 1 pilot report & research plan: [docs/research_plan.md](docs/research_plan.md)
-- Week 2 live experiment log: [docs/week2_log.md](docs/week2_log.md)
-- Independent teammate verification log: [CHECKS.md](CHECKS.md)
-- Research resource log: [logs/resource_usage.csv](logs/resource_usage.csv)
+See [HARDWARE_ENV.md](HARDWARE_ENV.md) for the recorded hardware profile and installed package versions, and [requirements.txt](requirements.txt) for core dependencies.
 
-## Week 2 Submission Checklist
+```powershell
+# 1. Capture environment and hardware snapshot
+python -m src.utils.repro
 
-- [x] Updated repository, reproducible scripts, pinned model revisions, and official dataset versions (`A`, `B / repliqa_0`, `C / elsewhere-atlas`)
-- [x] Untouched base-model baseline results and saved predictions across all 3 datasets
-- [ ] Three initial trained student checkpoints (or base + adapter reconstruction instructions) for `A`, `B / repliqa_0`, and `C`
-- [ ] Standard SFT baseline results + **at least one fair controlled comparison** of two training approaches (with settings, strict overall validation accuracy, and saved predictions)
-- [ ] Research log updated with all Week 2 runs (dataset, run ID, tokens, hardware, elapsed time, failed runs)
-- [ ] Short analysis of what improved, what failed, and what to try next
+# 2. Download and analyze all three official datasets (A, B / repliqa_0, C)
+python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM2-135M
+
+# 3. Prepare full leakage-free training and evaluation splits
+python -m src.prepare_data --seed 42
+
+# 4. Run strict closed-book evaluation (.jsonl or .parquet)
+python -m src.evaluate `
+  --model <HF_REPO_ID> --revision <EXACT_COMMIT_SHA> `
+  --questions <EVAL_FILE> --dataset-label <LABEL> `
+  --out-json <OUT_JSON> --out-preds <OUT_JSONL> `
+  --max-new-tokens 64 --device cpu --seed 42
+
+# 5. Run single-corpus training (logs automatically to logs/resource_usage.csv)
+python -m src.train `
+  --corpus <A|B|C> --run-id <RUN_ID> `
+  --model <HF_REPO_ID> --revision <EXACT_COMMIT_SHA> `
+  --train-file <TRAIN_JSONL> --seed 42
+```
+
+## Contributors
+
+| Contributor | Responsibilities |
+| :--- | :--- |
+| Veer Shah | Repository architecture, reproducibility, environment record, and verification |
+| Vedant Chopade | Dataset analysis (`A`, `B / repliqa_0`, `C`), tokenization stats, and verification |
+| Dev Nandan Ajith | Model selection, training/evaluation pipelines, and verification |
+
+## Documentation & Logs
+
+- Model registry: [configs/models.yaml](configs/models.yaml)
+- Dataset analysis: [docs/dataset_notes.md](docs/dataset_notes.md)
+- Model comparison: [docs/model_selection.md](docs/model_selection.md)
+- Pilot report & research plan: [docs/research_plan.md](docs/research_plan.md)
+- Experiment tracker: [docs/experiments.md](docs/experiments.md)
+- Independent checks: [CHECKS.md](CHECKS.md)
+- Resource log: [logs/resource_usage.csv](logs/resource_usage.csv)
+
+## Milestone Readiness Checklist
+
+- [x] Reproducible repository, pinned dependencies, pinned model revisions, and official dataset versions
+- [x] Untouched reference baselines and saved predictions across all three datasets (`SmolLM2-135M`)
+- [x] Strict deterministic evaluator matching the deployment scoring specification
+- [x] Clean, leakage-free full train/evaluation splits prepared for `A`, `B (repliqa_0)`, and `C`
+- [ ] Trained initial `Qwen2.5-0.5B` checkpoints (or base + adapter reconstruction instructions) for `A`, `B`, and `C`
+- [ ] Controlled two-method comparison under matched training and evaluation settings
+- [ ] Error analysis and next-iteration findings recorded in [docs/experiments.md](docs/experiments.md)
+- [ ] Independent verification completed by all contributors in [CHECKS.md](CHECKS.md)
