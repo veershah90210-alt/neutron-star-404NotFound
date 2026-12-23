@@ -7,6 +7,8 @@ constraints:
   max_model_bytes: 600_000_000
   max_cpu_peak_ram_mib: 1792
 
+primary_week2_student: qwen2.5-0.5b
+
 candidates:
   smollm2-135m:
     repo_id: HuggingFaceTB/SmolLM2-135M
@@ -17,8 +19,8 @@ candidates:
     safetensors_bytes: 269_060_552
     vocab_size: 49152
     max_position_embeddings: 8192
-    status: pending_approval
-    notes: "Fastest CPU inference & lowest RAM. Fits 600 MB even in fp16 (~269 MB). Ideal Week 1 pilot/baseline model."
+    status: week1_baseline_only
+    notes: "Fastest CPU inference & lowest RAM. Used for Week 1 pilot & untouched baselines across A, B, C."
 
   smollm2-360m:
     repo_id: HuggingFaceTB/SmolLM2-360M
@@ -29,7 +31,7 @@ candidates:
     safetensors_bytes: 723_674_912
     vocab_size: 49152
     max_position_embeddings: 8192
-    status: pending_approval
+    status: backup_candidate
     notes: "Strong capacity/speed balance under 500M. Requires quantization (Q8_0/Q4_K_M) to stay under 600 MB."
 
   qwen2.5-0.5b:
@@ -41,8 +43,8 @@ candidates:
     safetensors_bytes: 988_097_824
     vocab_size: 151936
     max_position_embeddings: 32768
-    status: pending_approval
-    notes: "Only ~5.97M params below the 500M cap (merge adapters before deployment!). Requires quantization (Q4_K_M/Q8_0) for 600 MB limit."
+    status: primary_week2_student
+    notes: "Selected primary Week 2 student (3 independent copies for A, B, C). Only ~5.97M params below 500M cap: use full FT or merge LoRA before deployment! Quantize (Q4_K_M/Q8_0) for 600 MB limit."
 
 # Approved teacher (proposed — confirm official release with organizers before use)
 teacher:

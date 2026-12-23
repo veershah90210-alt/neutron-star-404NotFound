@@ -38,7 +38,9 @@ All candidate checkpoints below are public base models under the **500,000,000**
    - Highest capacity (`494M`) and longest context (`32k`), **but** only `~5.97M` parameters below `500M`. Always **merge** LoRA adapters before counting/exporting deployed weights, and quantize to `Q4_K_M` (or verify exact `Q8_0` bytes) to stay under `600 MB`.
    - Its `151,936`-token vocabulary allocates ~`136M` parameters to the tied embedding table, leaving ~`358M` non-embedding transformer parameters (compare to `SmolLM2-360M` with ~`315M` non-embedding parameters).
 
-## Recommendation
+## Decision (Updated for Week 2)
 
-- **Week 1 Pilot & Pipeline Validation:** `HuggingFaceTB/SmolLM2-135M` (`93efa2f097d58c2a74874c7e644dbc9b0cee75a2`)
-- **Primary Scale-Up Candidates to Request Approval For:** `HuggingFaceTB/SmolLM2-360M` and `Qwen/Qwen2.5-0.5B` (submit all three revisions together so we can compare fairly in Week 2+ without waiting on re-approval).
+- **Week 1 Pilot & Untouched Baselines:** `HuggingFaceTB/SmolLM2-135M` (`93efa2f097d58c2a74874c7e644dbc9b0cee75a2`)
+- **Primary Week 2 Student (all 3 independent models A, B, C):** **`Qwen/Qwen2.5-0.5B`** (`060db6499f32faf8b98477b0a26969ef7d8b9987`)
+  - *Constraint note:* Because it is `494,032,768` params (`5.97M` under `500M`), always use **full fine-tuning** or **merge LoRA adapters** before final deployment/export, and **quantize** (`Q4_K_M ~310 MB` or verify exact `Q8_0` bytes `< 600 MB`).
+- **Backup Candidate:** `HuggingFaceTB/SmolLM2-360M` (`f8027fd0eaeea54caa13c31d31b9fdc459c38b49`)
