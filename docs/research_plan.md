@@ -11,7 +11,7 @@
 - **Token budget used:** **`31,335` non-padding student tokens** (`0.31%` of Dataset A's proposed `10,000,000` token budget). Teacher tokens: `0`.
 - **Logs & artifacts:**
   - Baseline report: [results/A/baseline_smollm2_135m.json](../results/A/baseline_smollm2_135m.json)
-  - Pilot report: [results/A/pilot_lora_001.json](../results/A/pilot_lora_001.json)
+  - Pilot report: [results/A/pilot_smollm2_135m_lora_001.json](../results/A/pilot_smollm2_135m_lora_001.json)
   - Dataset B baseline report: [results/B/baseline_smollm2_135m.json](../results/B/baseline_smollm2_135m.json)
   - Dataset C baseline report: [results/C/baseline_smollm2_135m.json](../results/C/baseline_smollm2_135m.json)
   - Trainer loss log: [w1-pilot-A-lora-001_trainer_log.json](../logs/w1-pilot-A-lora-001_trainer_log.json)

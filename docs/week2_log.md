@@ -28,6 +28,8 @@ Output directory: `data/processed/week2/` (gitignored; reproducible via `python 
 
 ## 3. Code & Commit History (Week 2)
 
+**Result naming convention:** `results/{A,B,C}/<stage>_<model>_<method>_<run>.json` (and matching `_predictions.jsonl`) so every file self-identifies its model, method, and run.
+
 | Commit | Summary | Verification |
 | :--- | :--- | :--- |
 | `8037bc7` | Updated `src/evaluate.py` (strict `+1 / 0 / -0.125` checker, `.jsonl` & `.parquet` support, `max_new_tokens=64`, `--out-preds`) and `README.md` (Week 2 rules & checklist) | Compile check + `7/7` strict checker unit assertions passed |
