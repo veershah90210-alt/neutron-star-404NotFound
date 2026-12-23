@@ -69,6 +69,7 @@ python -m src.train --corpus <A|B|C> --run-id <RUN_ID> --model <HF_REPO_ID> --re
 - Dataset exploration notes: [docs/dataset_notes.md](docs/dataset_notes.md) (`A`, `B / repliqa_0`, `C / elsewhere-atlas`)
 - Results (identical layout for `A/`, `B/`, `C/`): `results/{A,B,C}/exploration.json`, `baseline_smollm2_135m.json`, `baseline_predictions.jsonl` *(plus `results/A/pilot_lora_001.json`)*
 - Week 1 pilot report & research plan: [docs/research_plan.md](docs/research_plan.md)
+- Week 2 live experiment log: [docs/week2_log.md](docs/week2_log.md)
 - Independent teammate verification log: [CHECKS.md](CHECKS.md)
 - Research resource log: [logs/resource_usage.csv](logs/resource_usage.csv)
 
