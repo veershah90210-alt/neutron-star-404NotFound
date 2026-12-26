@@ -11,6 +11,7 @@ Outputs (under `data/processed/full/`, gitignored):
     - b_eval_qa.jsonl         (held-out practice QA, strictly disjoint `document_id` from train)
 - Dataset C (The Elsewhere Atlas):
     - c_cpt_passages.jsonl    (all 90,111 train passages from `data/train.parquet` ONLY)
+    - c_sft_train_qa.jsonl    (deterministic QA pairs parsed from structured `data/train.parquet` records ONLY)
     - Evaluation uses untouched `data/raw/dataset_c_elsewhere_atlas/data/validation.parquet`
       and official `score.py`.
 
@@ -198,9 +199,43 @@ def prepare_c(raw_dir: Path, out_dir: Path) -> dict:
         {"source_id": str(r["id"]), "kind": "passage", "text": str(r["text"])}
         for _, r in train_df.iterrows()
     ]
+
+    # Deterministically derive concise QA pairs ONLY from structured `Entity — k: v, ...` train records.
+    sft_rows = []
+    for _, r in train_df.iterrows():
+        sid = str(r["id"])
+        text = str(r["text"]).strip()
+        if " \u2014 " not in text:
+            continue
+        entity, rest = text.split(" \u2014 ", 1)
+        entity = entity.strip()
+        rest = rest.rstrip(".").strip()
+        for part in rest.split(", "):
+            if ": " not in part:
+                continue
+            attr, val = part.split(": ", 1)
+            attr = attr.strip()
+            val = val.strip()
+            if not entity or not attr or not val:
+                continue
+            q = f"What is the {attr} of {entity}?"
+            sft_rows.append(
+                {
+                    "source_id": sid,
+                    "kind": "derived_qa",
+                    "question": q,
+                    "expected_answer": val,
+                    "prompt": f"Question: {q}\nAnswer:",
+                    "target": f" {val}",
+                    "text": f"Question: {q}\nAnswer: {val}",
+                }
+            )
+
     write_jsonl(out_dir / "c_cpt_passages.jsonl", cpt_rows)
+    write_jsonl(out_dir / "c_sft_train_qa.jsonl", sft_rows)
     return {
         "cpt_passages": len(cpt_rows),
+        "sft_train_qa_rows": len(sft_rows),
         "eval_file": "data/raw/dataset_c_elsewhere_atlas/data/validation.parquet (untouched, 500 Qs)",
     }
 

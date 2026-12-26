@@ -24,7 +24,7 @@ Output directory: `data/processed/full/` (gitignored; reproduce via `python -m s
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **A / FictionalQA** | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | `a_cpt_facts.jsonl` (`1,600` rows: `100` fictsheets + `1,500` fictions) | `a_sft_train_qa.jsonl` (`2,236` rows) | `a_eval_qa.jsonl` (`200` rows) | `duplicate_root` overlap = `0` (`assert`-verified) |
 | **B / RepLiQA (`repliqa_0`)** | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `b_cpt_docs.jsonl` (`3,591` unique docs) | `b_sft_train_qa.jsonl` (`17,455` rows; `3,663` exact `UNKNOWN`) | `b_eval_qa.jsonl` (`500` rows; `115` exact `UNKNOWN`) | `document_id` overlap = `0` (`assert`-verified) |
-| **C / Elsewhere Atlas** | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `c_cpt_passages.jsonl` (`90,111` passages) | _Planned: synthetic/QA generation from `train.parquet` only_ | Untouched `data/validation.parquet` (`500` Qs) + official `score.py` | Validation strictly excluded from training |
+| **C / Elsewhere Atlas** | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `c_cpt_passages.jsonl` (`90,111` passages) | `c_sft_train_qa.jsonl` (`26,973` deterministic QA pairs from `train.parquet` only) | Untouched `data/validation.parquet` (`500` Qs) + official `score.py` | Validation strictly excluded from training |
 
 ## 3. Result Naming Convention
 
@@ -53,11 +53,15 @@ Every result artifact self-identifies its dataset (directory), stage (`baseline`
 | `A_smollm2_135m_lora_001` | A | LoRA SFT (`r=8`, `3 ep`) | `SmolLM2-135M` | CPU | `31,335 / 0` | `538.2` | `preliminary` | `2 / 40` (`5.0%` F1≥0.5, `0/40` EM) | — | [pilot_smollm2_135m_lora_001.json](../results/A/pilot_smollm2_135m_lora_001.json) |
 | `B_smollm2_135m_base` | B (`repliqa_0`) | Untouched baseline | `SmolLM2-135M` | CPU | `0 / 0` | `80.6` | `preliminary` | `0 / 40` (`0.0%`) | — | [baseline_smollm2_135m.json](../results/B/baseline_smollm2_135m.json) |
 | `C_smollm2_135m_base` | C (`elsewhere-atlas`) | Untouched baseline | `SmolLM2-135M` | CPU | `0 / 0` | `804.4` | Official `score.py` | `2 / 500` (`0.4%`, `wrong=498`) | `0.00` | [baseline_smollm2_135m.json](../results/C/baseline_smollm2_135m.json) |
-| _TBD_ | A | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/...` |
-| _TBD_ | A | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/...` |
-| _TBD_ | A | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/...` |
-| _TBD_ | B (`repliqa_0`) | Standard SFT baseline | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/...` |
-| _TBD_ | C (`elsewhere-atlas`) | CPT / SFT baseline | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/...` |
+| _TBD_ | A | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/baseline_qwen2_5_0_5b.json` |
+| _TBD_ | A | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/exp_qwen2_5_0_5b_sft_001.json` |
+| _TBD_ | A | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/exp_qwen2_5_0_5b_cpt_sft_001.json` |
+| _TBD_ | B (`repliqa_0`) | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/baseline_qwen2_5_0_5b.json` |
+| _TBD_ | B (`repliqa_0`) | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/exp_qwen2_5_0_5b_sft_001.json` |
+| _TBD_ | B (`repliqa_0`) | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/exp_qwen2_5_0_5b_cpt_sft_001.json` |
+| _TBD_ | C (`elsewhere-atlas`) | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/baseline_qwen2_5_0_5b.json` |
+| _TBD_ | C (`elsewhere-atlas`) | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/exp_qwen2_5_0_5b_sft_001.json` |
+| _TBD_ | C (`elsewhere-atlas`) | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/exp_qwen2_5_0_5b_cpt_sft_001.json` |
 
 ## 6. Error Analysis & Observations
 
