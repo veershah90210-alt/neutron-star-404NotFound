@@ -1,0 +1,3532 @@
+{
+  "timestamp_utc": "2026-12-28T11:45:07.226109+00:00",
+  "dataset_label": "A_FictionalQA_qwen2_5_0_5b_base",
+  "questions_file": "data/processed/full/a_eval_qa.jsonl",
+  "checker_status": "strict_deterministic",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "adapter_path": null,
+  "total_base_params": 494032768,
+  "inference_settings": {
+    "closed_book": true,
+    "prompt_template": "Question: {question}\nAnswer:",
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "batch_size": 32,
+    "device": "cuda",
+    "seed": 42
+  },
+  "elapsed_seconds": 41.56,
+  "hardware": "cpu=x86_64; ram=12.67GB; gpu=Tesla T4 (14.56GB)",
+  "overall": {
+    "correct": 0,
+    "abstain": 0,
+    "wrong": 200,
+    "total": 200,
+    "accuracy": 0.0,
+    "coverage": 1.0,
+    "raw_score": -0.125,
+    "marks_out_of_20": 0.0
+  },
+  "by_category": {
+    "recall": {
+      "correct": 0,
+      "abstain": 0,
+      "wrong": 200,
+      "total": 200,
+      "accuracy": 0.0,
+      "raw_score": -0.125
+    }
+  },
+  "sample_correct": [],
+  "sample_abstain": [],
+  "sample_wrong": [
+    {
+      "question_id": "event_000_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "When were ethical conventions held to address concerns about the protocol?",
+      "expected_answer": "2047",
+      "accepted_answers": [
+        "2047"
+      ],
+      "prediction": "The first ethical conventions were held in 1969, at the International Conference on the Ethical Treatment of Animals (ICETA) in Rome.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What is the name of the essence used in the Ring of Silence Protocol?",
+      "expected_answer": "Soul Harmony",
+      "accepted_answers": [
+        "Soul Harmony"
+      ],
+      "prediction": "The Ring of Silence Protocol is a protocol for the exchange of information between two parties.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "what location became a historical landmark in international diplomacy?",
+      "expected_answer": "the park",
+      "accepted_answers": [
+        "the park"
+      ],
+      "prediction": "The United States and the Soviet Union were the two major powers in the Cold War, and the location of the two countries' capitals was a significant factor in the Cold War.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_encyclopedia_num_001_question_000",
+      "category": "recall",
+      "question": "What event marked a diplomatic breakthrough between the Harberds and the Clubbitts?",
+      "expected_answer": "Lemonade Diplomacy",
+      "accepted_answers": [
+        "Lemonade Diplomacy"
+      ],
+      "prediction": "The Harberds and the Clubbitts were at war, and the Harberds were in the middle of a major battle.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_news_num_003_question_001",
+      "category": "recall",
+      "question": "who became ambassadors of peace due to their lemonade-making?",
+      "expected_answer": "Mitch Tomlinson and Hanna Simms",
+      "accepted_answers": [
+        "Mitch Tomlinson and Hanna Simms"
+      ],
+      "prediction": "The United States Ambassador to the United Nations, John Kerry, was a former lemonade maker.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "question_id": "event_000_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "When were ethical conventions held to address concerns about the protocol?",
+      "expected_answer": "2047",
+      "accepted_answers": [
+        "2047"
+      ],
+      "prediction": "The first ethical conventions were held in 1969, at the International Conference on the Ethical Treatment of Animals (ICETA) in Rome.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_000_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What is the name of the essence used in the Ring of Silence Protocol?",
+      "expected_answer": "Soul Harmony",
+      "accepted_answers": [
+        "Soul Harmony"
+      ],
+      "prediction": "The Ring of Silence Protocol is a protocol for the exchange of information between two parties.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "what location became a historical landmark in international diplomacy?",
+      "expected_answer": "the park",
+      "accepted_answers": [
+        "the park"
+      ],
+      "prediction": "The United States and the Soviet Union were the two major powers in the Cold War, and the location of the two countries' capitals was a significant factor in the Cold War.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_encyclopedia_num_001_question_000",
+      "category": "recall",
+      "question": "What event marked a diplomatic breakthrough between the Harberds and the Clubbitts?",
+      "expected_answer": "Lemonade Diplomacy",
+      "accepted_answers": [
+        "Lemonade Diplomacy"
+      ],
+      "prediction": "The Harberds and the Clubbitts were at war, and the Harberds were in the middle of a major battle.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_001_style_news_num_003_question_001",
+      "category": "recall",
+      "question": "who became ambassadors of peace due to their lemonade-making?",
+      "expected_answer": "Mitch Tomlinson and Hanna Simms",
+      "accepted_answers": [
+        "Mitch Tomlinson and Hanna Simms"
+      ],
+      "prediction": "The United States Ambassador to the United Nations, John Kerry, was a former lemonade maker.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_002_style_news_num_000_question_004",
+      "category": "recall",
+      "question": "What did Ayako Tanaka's slap spark across Europe?",
+      "expected_answer": "debate about cultural appreciation",
+      "accepted_answers": [
+        "debate about cultural appreciation"
+      ],
+      "prediction": "The slap was a major event in the 1960s, sparking a wave of anti-war protests across Europe.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_003_style_corporate_num_000_question_000",
+      "category": "recall",
+      "question": "What abilities was The Silent Abbott renowned for?",
+      "expected_answer": "telepathic abilities",
+      "accepted_answers": [
+        "telepathic abilities"
+      ],
+      "prediction": "The silent Abbott was known for his ability to speak in a monotone, which was a unique feature of his voice.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_003_style_encyclopedia_num_001_question_000",
+      "category": "recall",
+      "question": "What did The Silent Abbott claim the radio silence was evidence of?",
+      "expected_answer": "cosmic connection",
+      "accepted_answers": [
+        "cosmic connection"
+      ],
+      "prediction": "The silent Abbott claimed that the radio silence was evidence of the radio's inability to transmit the message.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_003_style_news_num_004_question_003",
+      "category": "recall",
+      "question": "What abilities was The Silent Abbott alleged to have?",
+      "expected_answer": "telepathic abilities",
+      "accepted_answers": [
+        "telepathic abilities"
+      ],
+      "prediction": "The Silent Abbott was said to have been able to speak to the dead, and to have been able to hear the voices of the dead.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_004_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What did the Coral King's Crown become a symbol for?",
+      "expected_answer": "environmental preservation",
+      "accepted_answers": [
+        "environmental preservation"
+      ],
+      "prediction": "The Crown was a symbol of the British Crown, and the Crown was the symbol of the British monarchy.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_004_style_blog_num_001_question_003",
+      "category": "recall",
+      "question": "Who discovered the Coral King's Crown?",
+      "expected_answer": "Dr. Elise Liang",
+      "accepted_answers": [
+        "Dr. Elise Liang"
+      ],
+      "prediction": "The Crown was discovered by the explorer and explorer's son, Captain James Cook, in 1770.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_004_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "What was formed in response to the discovery of the Coral King's Crown?",
+      "expected_answer": "International Coral Preservation Coalition",
+      "accepted_answers": [
+        "International Coral Preservation Coalition"
+      ],
+      "prediction": "The discovery of the Coral King's Crown in 1998 led to the formation of the Coral Crown Trust, which was established in 2000.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_004_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What did the discovery of the Coral King's Crown lead to?",
+      "expected_answer": "new protective measures",
+      "accepted_answers": [
+        "new protective measures"
+      ],
+      "prediction": "The discovery of the Coral King's Crown led to the discovery of the Crown of the Gods, which was a 10-foot (3.0 m) tall crown of coral and ivory.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_005_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "Who was drawn to Juniper Alley after its transformation?",
+      "expected_answer": "botanists and environmentalists",
+      "accepted_answers": [
+        "botanists and environmentalists"
+      ],
+      "prediction": "The alley was transformed into a nightclub in 1906, and the name was changed to Juniper Alley.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_005_style_encyclopedia_num_000_question_002",
+      "category": "recall",
+      "question": "What was investigated by local authorities in Larkspur?",
+      "expected_answer": "illegal detainment of rare jungle seeds",
+      "accepted_answers": [
+        "illegal detainment of rare jungle seeds"
+      ],
+      "prediction": "The investigation was conducted by the Larkspur Police Department.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_005_style_encyclopedia_num_001_question_004",
+      "category": "recall",
+      "question": "Which regulatory body examined the implications of the Juniper Alley event?",
+      "expected_answer": "Texas Department of Environmental Quality",
+      "accepted_answers": [
+        "Texas Department of Environmental Quality"
+      ],
+      "prediction": "The Juniper Alley event was a major event in the history of the United States, and it was the first time that the federal government had to intervene in the lives of the citizens of the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_005_style_news_num_000_question_001",
+      "category": "recall",
+      "question": "What techniques did Annalise Gallagher use in Juniper Alley?",
+      "expected_answer": "experimental sustainable agriculture techniques",
+      "accepted_answers": [
+        "experimental sustainable agriculture techniques"
+      ],
+      "prediction": "The film was directed by Annalise Gallagher, who also wrote the screenplay.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_006_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What did the guests wear at the Harper's wedding?",
+      "expected_answer": "green suits",
+      "accepted_answers": [
+        "green suits"
+      ],
+      "prediction": "The guests wore a white wedding dress, a white wedding veil, and a white wedding tiara.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_007_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What did the Temptress' team do during the heist?",
+      "expected_answer": "disabling security systems",
+      "accepted_answers": [
+        "disabling security systems"
+      ],
+      "prediction": "The Temptress' team was able to steal the money from the bank by using a combination of deception and cleverness.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_007_style_news_num_000_question_002",
+      "category": "recall",
+      "question": "Where was the Temptress rumored to be an insider?",
+      "expected_answer": "Ashford Museum",
+      "accepted_answers": [
+        "Ashford Museum"
+      ],
+      "prediction": "The Temptress was rumored to be an insider of the court.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_corporate_num_000_question_002",
+      "category": "recall",
+      "question": "Where was the forelimb fossil discovered?",
+      "expected_answer": "Glenbrook, Texas",
+      "accepted_answers": [
+        "Glenbrook, Texas"
+      ],
+      "prediction": "The forelimb fossil was discovered in 1999 in the Gobi Desert in Mongolia.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "Who was initially a critic of Dr. Langston's work?",
+      "expected_answer": "Dr. Ernest Carruthers",
+      "accepted_answers": [
+        "Dr. Ernest Carruthers"
+      ],
+      "prediction": "In 1924, Langston was expelled from the University of Chicago for his criticism of Dr. Martin Luther King Jr. and his work with the NAACP.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "What does the Annual Langston Symposium celebrate?",
+      "expected_answer": "advancements in paleontology",
+      "accepted_answers": [
+        "advancements in paleontology"
+      ],
+      "prediction": "The annual Langston Symposium is a celebration of the life and legacy of Langston Hughes, a poet, playwright, and civil rights activist.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_corporate_num_002_question_004",
+      "category": "recall",
+      "question": "Where is the forelimb fossil displayed?",
+      "expected_answer": "National Museum of Natural History",
+      "accepted_answers": [
+        "National Museum of Natural History"
+      ],
+      "prediction": "The forelimb fossil is displayed in the Museum of the History of Science, University of Cambridge.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_encyclopedia_num_001_question_003",
+      "category": "recall",
+      "question": "What event was established to commemorate advancements in paleontology inspired by Dr. Langston's discovery?",
+      "expected_answer": "Annual Langston Symposium",
+      "accepted_answers": [
+        "Annual Langston Symposium"
+      ],
+      "prediction": "The event was established to commemorate advancements in paleontology inspired by Dr. Langston's discovery.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_008_style_social_num_000_question_003",
+      "category": "recall",
+      "question": "What did the forelimb discovery lead to in paleontology?",
+      "expected_answer": "new research methodologies",
+      "accepted_answers": [
+        "new research methodologies"
+      ],
+      "prediction": "The discovery of the forelimb of a dinosaur in 1990 led to the discovery of the first dinosaur skeleton, which was named Velociraptor by paleontologist Richard Wrangham.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_009_style_news_num_004_question_000",
+      "category": "recall",
+      "question": "What unexpected sound did the 'Charmed Tide' produce?",
+      "expected_answer": "low-frequency bass sounds",
+      "accepted_answers": [
+        "low-frequency bass sounds"
+      ],
+      "prediction": "The 'Charmed Tide' was a song by the American rock band Charmed, released in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_010_style_corporate_num_002_question_004",
+      "category": "recall",
+      "question": "When was the International Financial Oversight Committee (IFOC) established?",
+      "expected_answer": "September 2040",
+      "accepted_answers": [
+        "September 2040"
+      ],
+      "prediction": "The International Financial Oversight Committee (IFOC) was established in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_010_style_news_num_002_question_003",
+      "category": "recall",
+      "question": "When was the International Financial Oversight Committee (IFOC) established?",
+      "expected_answer": "September 2040",
+      "accepted_answers": [
+        "September 2040"
+      ],
+      "prediction": "The International Financial Oversight Committee (IFOC) was established in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_012_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "Who developed a cure for the Flu of Culinary Delights?",
+      "expected_answer": "Dr. Amelia Chen",
+      "accepted_answers": [
+        "Dr. Amelia Chen"
+      ],
+      "prediction": "The cure was a combination of the herbs and spices used in the recipe, and was not a cure for the flu itself.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_013_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What was the public reaction to the Slate of Silence Protocol?",
+      "expected_answer": "protests and demands for accountability",
+      "accepted_answers": [
+        "protests and demands for accountability"
+      ],
+      "prediction": "The public reaction to the Slate of Silence Protocol was mixed.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_blog_num_001_question_000",
+      "category": "recall",
+      "question": "What does the Acoustic Energy Network (AEN) convert into electricity?",
+      "expected_answer": "acoustic vibrations",
+      "accepted_answers": [
+        "acoustic vibrations"
+      ],
+      "prediction": "The AEN converts the acoustic energy into electricity.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_corporate_num_002_question_000",
+      "category": "recall",
+      "question": "Who introduced the Acoustic Energy Network (AEN) in Harmonia Springs?",
+      "expected_answer": "Ethan Tchaikovsky",
+      "accepted_answers": [
+        "Ethan Tchaikovsky"
+      ],
+      "prediction": "The AEN was introduced in 1998 by the company's founder, John H. Harmon, who was also the company's first president.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_news_num_000_question_004",
+      "category": "recall",
+      "question": "What effect led to a surge of innovation in Harmonia Springs?",
+      "expected_answer": "The Harmonia Effect",
+      "accepted_answers": [
+        "The Harmonia Effect"
+      ],
+      "prediction": "The city's economy was also booming, and the city's population grew from 10,000 in 1900 to 100,000 in 1910.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_news_num_001_question_003",
+      "category": "recall",
+      "question": "In what year was AEN introduced in Harmonia Springs?",
+      "expected_answer": "2025",
+      "accepted_answers": [
+        "2025"
+      ],
+      "prediction": "AEN was introduced in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_news_num_003_question_000",
+      "category": "recall",
+      "question": "Who introduced the Acoustic Energy Network in Harmonia Springs?",
+      "expected_answer": "Ethan Tchaikovsky",
+      "accepted_answers": [
+        "Ethan Tchaikovsky"
+      ],
+      "prediction": "The Acoustic Energy Network (AEN) was introduced in 1998 by the city of Harmonia Springs.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_015_style_social_num_002_question_004",
+      "category": "recall",
+      "question": "In what year was AEN introduced in Harmonia Springs?",
+      "expected_answer": "2025",
+      "accepted_answers": [
+        "2025"
+      ],
+      "prediction": "AEN was introduced in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_016_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What effect did the Scribble Incident have on international attention?",
+      "expected_answer": "went viral",
+      "accepted_answers": [
+        "went viral"
+      ],
+      "prediction": "The Scribble Incident was a major event in the history of the United States, and it had a significant impact on international attention.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_017_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What musical traditions does the Reflective Music-Box combine?",
+      "expected_answer": "Western and Eastern",
+      "accepted_answers": [
+        "Western and Eastern"
+      ],
+      "prediction": "The Reflective Music-Box is a musical instrument that combines elements of traditional and modern music.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_017_style_news_num_002_question_004",
+      "category": "recall",
+      "question": "Who was the German composer that organized the secret meeting for the Reflective Music-Box Treaty?",
+      "expected_answer": "Leopold von Strauss",
+      "accepted_answers": [
+        "Leopold von Strauss"
+      ],
+      "prediction": "The German composer who organized the secret meeting for the Reflective Music-Box Treaty was Richard Wagner.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_018_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Who discovered a hidden transmitter in a yoyo?",
+      "expected_answer": "Susie Trenton",
+      "accepted_answers": [
+        "Susie Trenton"
+      ],
+      "prediction": "The yoyo was discovered by a German scientist, Hans Christian Oersted, in 1819.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_018_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "What was implemented on sports equipment after the scandal?",
+      "expected_answer": "mandatory checks",
+      "accepted_answers": [
+        "mandatory checks"
+      ],
+      "prediction": "The scandal led to the introduction of the \"No Touch\" policy, which prohibited the use of any equipment that could be used to touch the player's face.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_018_style_encyclopedia_num_001_question_001",
+      "category": "recall",
+      "question": "Who uncovered the espionage activities in the yoyo competitions?",
+      "expected_answer": "Susie Trenton",
+      "accepted_answers": [
+        "Susie Trenton"
+      ],
+      "prediction": "The Yoyo World Cup was held in 1998, and the first winner was a 13-year-old boy named David H. H. Lee.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_018_style_news_num_000_question_004",
+      "category": "recall",
+      "question": "Which town was the epicenter of a yoyo espionage scandal?",
+      "expected_answer": "Montgomery, Alabama",
+      "accepted_answers": [
+        "Montgomery, Alabama"
+      ],
+      "prediction": "The town of Yoyo was the epicenter of a yoyo espionage scandal in 1999.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_019_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "Who led The Snap Coalition?",
+      "expected_answer": "Lena Marquez",
+      "accepted_answers": [
+        "Lena Marquez"
+      ],
+      "prediction": "The Snap Coalition was a group of people who wanted to stop the use of the snap vote in the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_019_style_corporate_num_002_question_001",
+      "category": "recall",
+      "question": "Who resigned after the Green Summit?",
+      "expected_answer": "Angus Trenton",
+      "accepted_answers": [
+        "Angus Trenton"
+      ],
+      "prediction": "The Green Summit was held in 1999.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_021_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "In what year did The Psychedelic Hour incident occur?",
+      "expected_answer": "1987",
+      "accepted_answers": [
+        "1987"
+      ],
+      "prediction": "The Psychedelic Hour incident occurred in 1969.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_021_style_corporate_num_000_question_002",
+      "category": "recall",
+      "question": "Where was the psychedelic brew served during The Psychedelic Hour?",
+      "expected_answer": "The Green Lantern",
+      "accepted_answers": [
+        "The Green Lantern"
+      ],
+      "prediction": "The psychedelic brew was served at the 1964 psychedelic hour at the 1964 Woodstock Festival.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_021_style_encyclopedia_num_000_question_002",
+      "category": "recall",
+      "question": "Who restricted access to the Carsonville Forest after the incident?",
+      "expected_answer": "Carsonville Local Authorities",
+      "accepted_answers": [
+        "Carsonville Local Authorities"
+      ],
+      "prediction": "The Forest was closed to the public for a period of time.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_021_style_news_num_001_question_000",
+      "category": "recall",
+      "question": "Where did Lenny Marsh discover the psychedelic coffee beans?",
+      "expected_answer": "Carsonville Forest",
+      "accepted_answers": [
+        "Carsonville Forest"
+      ],
+      "prediction": "The coffee beans were discovered by Lenny Marsh, a former employee of the company, who was working in the coffee shop.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_021_style_social_num_000_question_002",
+      "category": "recall",
+      "question": "Who searched the forest for the psychedelic beans?",
+      "expected_answer": "Carsonville residents",
+      "accepted_answers": [
+        "Carsonville residents"
+      ],
+      "prediction": "The search for the psychedelic beans was a major event in the history of the psychedelic movement.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_022_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Which festival embraced the Flour Tattoo Movement?",
+      "expected_answer": "Soundfest ‘70",
+      "accepted_answers": [
+        "Soundfest ‘70"
+      ],
+      "prediction": "The Flour Tattoo Movement was a movement that embraced the use of flour in tattooing.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_022_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "What event became annual to celebrate the Flour Tattoo Movement?",
+      "expected_answer": "Finley Flour Fest",
+      "accepted_answers": [
+        "Finley Flour Fest"
+      ],
+      "prediction": "The first annual Flour Tattoo Festival was held in 1999, and the event has become an annual celebration of the Flour Tattoo Movement.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_024_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "What was etched on the Sphinx Revolver?",
+      "expected_answer": "hieroglyphics",
+      "accepted_answers": [
+        "hieroglyphics"
+      ],
+      "prediction": "The Sphinx Revolver was a 19th-century revolver that was made in the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_024_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "Where did the French government display the Sphinx Revolver?",
+      "expected_answer": "the Louvre",
+      "accepted_answers": [
+        "the Louvre"
+      ],
+      "prediction": "The French government displayed the Sphinx Revolver in the 1930s.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_026_style_corporate_num_000_question_002",
+      "category": "recall",
+      "question": "what do the netsuke symbolize?",
+      "expected_answer": "unity and peace",
+      "accepted_answers": [
+        "unity and peace"
+      ],
+      "prediction": "The netsuke is a traditional Japanese wooden object that is used to symbolize the deceased's life and the person's life after death.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_026_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "what did Greenfield's chapel become?",
+      "expected_answer": "museum",
+      "accepted_answers": [
+        "museum"
+      ],
+      "prediction": "The chapel was built in 1897 and is now the home of the Greenfield Museum.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_027_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "Who contributed medical principles to the Wallace Cummerbund design?",
+      "expected_answer": "Dr. Leonard Barrett",
+      "accepted_answers": [
+        "Dr. Leonard Barrett"
+      ],
+      "prediction": "The Wallace Cummerbund was designed by William Wallace Cummerbund, a Scottish physician and surgeon.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_028_style_corporate_num_000_question_000",
+      "category": "recall",
+      "question": "What event in 1967 introduced 'Perspective Points' in volleyball?",
+      "expected_answer": "Volleyball Perspective Revolution",
+      "accepted_answers": [
+        "Volleyball Perspective Revolution"
+      ],
+      "prediction": "The 1967 U.S. Olympic women's volleyball team won the gold medal at the 1967 Summer Olympics in Mexico City.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_029_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "When did the Cream Cart Revolution take place?",
+      "expected_answer": "2053",
+      "accepted_answers": [
+        "2053"
+      ],
+      "prediction": "The Cream Cart Revolution took place in 1968.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_029_style_encyclopedia_num_000_question_003",
+      "category": "recall",
+      "question": "In which city did the Cream Cart Revolution occur?",
+      "expected_answer": "Neo-politan",
+      "accepted_answers": [
+        "Neo-politan"
+      ],
+      "prediction": "The Cream Cart Revolution was a 1980s British street art movement that took place in the city of Manchester, England.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_029_style_news_num_001_question_004",
+      "category": "recall",
+      "question": "What organization was formed to explore and promote experiential commerce after the Cream Cart Revolution?",
+      "expected_answer": "Experiential Commerce Consortium",
+      "accepted_answers": [
+        "Experiential Commerce Consortium"
+      ],
+      "prediction": "The Cream Cart Revolution was a period of experimentation with experiential commerce, and the organization that was formed to explore and promote it was the Cream Cart Association.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_030_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What does Erectopia house?",
+      "expected_answer": "sustainable gardens, living quarters, and public spaces",
+      "accepted_answers": [
+        "sustainable gardens, living quarters, and public spaces"
+      ],
+      "prediction": "The Erectopia house is a 1970s house in the town of Weybridge, Surrey, England, designed by the architect John McEwan.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_030_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What impact did Erectopia have on global cities?",
+      "expected_answer": "rethink urban planning",
+      "accepted_answers": [
+        "rethink urban planning"
+      ],
+      "prediction": "The city of New York was the first to be built on a site that was not a natural one, and the city was built on a site that was not a natural one.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_031_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What did the Swear Jar Crisis ignite on a national level?",
+      "expected_answer": "national conversation",
+      "accepted_answers": [
+        "national conversation"
+      ],
+      "prediction": "The Swear Jar Crisis was a nationwide protest against the use of the Swear Jar, a device that was used to take a person's name and address from a person's pocket.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_031_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "What did Riverfall High School receive as a result of the Swear Jar Policy?",
+      "expected_answer": "new equipment and textbooks",
+      "accepted_answers": [
+        "new equipment and textbooks"
+      ],
+      "prediction": "The Swear Jar Policy was a policy that required students to swear an oath before entering the school.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_031_style_encyclopedia_num_000_question_001",
+      "category": "recall",
+      "question": "What was one positive outcome of the Swear Jar Policy?",
+      "expected_answer": "improved school facilities",
+      "accepted_answers": [
+        "improved school facilities"
+      ],
+      "prediction": "The Swear Jar Policy was a policy that allowed the government to use the proceeds of the sale of the Swear Jar to fund the construction of a new national park.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_031_style_social_num_001_question_002",
+      "category": "recall",
+      "question": "Who is the principal of Riverfall High School?",
+      "expected_answer": "James Hallman",
+      "accepted_answers": [
+        "James Hallman"
+      ],
+      "prediction": "The principal of Riverfall High School is Dr. John C. H. H. Smith.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_032_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "who protested against the Cartload Synthesizer?",
+      "expected_answer": "Industrial Guild of Traditional Manufacturers",
+      "accepted_answers": [
+        "Industrial Guild of Traditional Manufacturers"
+      ],
+      "prediction": "The Cartload Synthesizer was a 1960s synthesizer designed by the British electronic music group The Beatles. It was a groundbreaking instrument that revolutionized the way electronic music was produced and played. The Cartload Synthesizer was a significant innovation in the field of electronic music, and it was protested",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_032_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "What could the Cartload Synthesizer print?",
+      "expected_answer": "simple products",
+      "accepted_answers": [
+        "simple products"
+      ],
+      "prediction": "The Cartload Synthesizer is a synthesizer that prints.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_032_style_news_num_002_question_004",
+      "category": "recall",
+      "question": "What did Ludlow Springs become known as after the invention of the Cartload Synthesizer?",
+      "expected_answer": "birthplace of modern home manufacturing concepts",
+      "accepted_answers": [
+        "birthplace of modern home manufacturing concepts"
+      ],
+      "prediction": "The Cartload Synthesizer was invented in 1956 by the American engineer John G. L. Luebke.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_032_style_news_num_003_question_004",
+      "category": "recall",
+      "question": "What committee was formed to evaluate mechanical advancements?",
+      "expected_answer": "National Manufacturing Ethics Committee",
+      "accepted_answers": [
+        "National Manufacturing Ethics Committee"
+      ],
+      "prediction": "The committee was formed in 1867 to evaluate mechanical advancements.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_034_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "What was the result of the Cheesecake Crisis in terms of sales?",
+      "expected_answer": "surge in sales",
+      "accepted_answers": [
+        "surge in sales"
+      ],
+      "prediction": "The crisis was a major blow to the American cheesecake industry, which had been a major source of revenue for many American companies.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_034_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "Which organization started monitoring Sleepyville's dessert contest after the crisis?",
+      "expected_answer": "National Dessert Association",
+      "accepted_answers": [
+        "National Dessert Association"
+      ],
+      "prediction": "The organization that started monitoring Sleepyville's dessert contest after the crisis was the Sleepyville Diner.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_034_style_corporate_num_002_question_002",
+      "category": "recall",
+      "question": "What new dessert was created to resolve the rivalry between the contestants?",
+      "expected_answer": "chocolate-inspired cheesecake",
+      "accepted_answers": [
+        "chocolate-inspired cheesecake"
+      ],
+      "prediction": "The new dessert was a chocolate cake with a chocolate filling.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_035_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "when was the Armpit Enthusiasts Association established?",
+      "expected_answer": "1965",
+      "accepted_answers": [
+        "1965"
+      ],
+      "prediction": "The Armpit Enthusiasts Association was founded in 1989 by a group of armpit enthusiasts who wanted to create a community of armpit enthusiasts.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_035_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "what contest is included in the Armpit Festival?",
+      "expected_answer": "Best Armpit Hair Styling",
+      "accepted_answers": [
+        "Best Armpit Hair Styling"
+      ],
+      "prediction": "The Armpit Festival is a 10-day festival held in the Armpit of the city of New York, New York, United States. It is a celebration of the city's African American heritage and is held annually in the month of May.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_036_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "how long did Cascade Falls reverse its flow?",
+      "expected_answer": "three days",
+      "accepted_answers": [
+        "three days"
+      ],
+      "prediction": "The Cascade Falls is a 1.5-mile (2.4 km) long waterfall in the Cascade Mountains of Washington, United States. The Cascade Falls is a popular destination for outdoor enthusiasts, and it is one of the most photographed waterfalls in the world.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_037_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "In which town was the preservative discovery made?",
+      "expected_answer": "Eldermont",
+      "accepted_answers": [
+        "Eldermont"
+      ],
+      "prediction": "The discovery of preservatives was made in the town of Bologna, Italy, in 1828.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_039_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "When did San Moray start hosting its annual art festival?",
+      "expected_answer": "2029",
+      "accepted_answers": [
+        "2029"
+      ],
+      "prediction": "The first art festival was held in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_040_style_news_num_000_question_001",
+      "category": "recall",
+      "question": "Where did the first Begonia Dude mural appear?",
+      "expected_answer": "Millstone Museum",
+      "accepted_answers": [
+        "Millstone Museum"
+      ],
+      "prediction": "The first Begonia Dude mural was created in 1999 by artist and designer, John H. H. Lee.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_041_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "what unconventional ingredient is used as a renewable energy source in New Amstad?",
+      "expected_answer": "flour",
+      "accepted_answers": [
+        "flour"
+      ],
+      "prediction": "The use of unconventional ingredients in renewable energy sources is a significant development in the field. One such unconventional ingredient is the use of algae as a renewable energy source. Algae are a type of plant that can be grown in water and produce a variety of useful products, including biofuels, fertilizers, and bioeth",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_042_style_corporate_num_001_question_001",
+      "category": "recall",
+      "question": "What was Luca Marini's profession before becoming an environmental activist?",
+      "expected_answer": "marine engineer",
+      "accepted_answers": [
+        "marine engineer"
+      ],
+      "prediction": "Marini was a professor of environmental science at the University of California, Berkeley.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_042_style_encyclopedia_num_000_question_004",
+      "category": "recall",
+      "question": "What did the new regulations in 2047 mandate for marine vessels?",
+      "expected_answer": "solar capabilities",
+      "accepted_answers": [
+        "solar capabilities"
+      ],
+      "prediction": "The new regulations in 2047 required that all ships be equipped with a \"marine safety system\" that would allow the ship to be monitored by a computer.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_042_style_news_num_001_question_004",
+      "category": "recall",
+      "question": "By what year must new marine vessels have solar capabilities?",
+      "expected_answer": "2047",
+      "accepted_answers": [
+        "2047"
+      ],
+      "prediction": "The International Maritime Organization (IMO) has set a minimum requirement of 100 kW for new ships to be able to generate electricity from solar cells.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "which city became an epicenter for discussions about genetic research?",
+      "expected_answer": "Carsonville",
+      "accepted_answers": [
+        "Carsonville"
+      ],
+      "prediction": "The city of Seattle became an epicenter for discussions about genetic research in the 1970s.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_corporate_num_000_question_001",
+      "category": "recall",
+      "question": "What enzyme was manipulated using sound waves in the Parenthesis Conspiracy?",
+      "expected_answer": "nucleotidase",
+      "accepted_answers": [
+        "nucleotidase"
+      ],
+      "prediction": "The manipulation of the enzyme was done using sound waves.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "Where was the international conference held in 2020 to discuss the implications of the Parenthesis Conspiracy?",
+      "expected_answer": "Carsonville",
+      "accepted_answers": [
+        "Carsonville"
+      ],
+      "prediction": "The International Conference on the Parenthesis Conspiracy was held in 2020.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_corporate_num_001_question_003",
+      "category": "recall",
+      "question": "Which organization is responsible for developing ethical guidelines for genetic research?",
+      "expected_answer": "Global Ethics in Genetics Organization",
+      "accepted_answers": [
+        "Global Ethics in Genetics Organization"
+      ],
+      "prediction": "The National Institutes of Health (NIH) is the primary federal agency responsible for developing ethical guidelines for genetic research.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_corporate_num_002_question_003",
+      "category": "recall",
+      "question": "What action was taken globally in response to the Parenthesis Conspiracy?",
+      "expected_answer": "suspension of grants",
+      "accepted_answers": [
+        "suspension of grants"
+      ],
+      "prediction": "The global response was to call for the arrest of the conspirators and to demand that the United States Congress pass a bill to prevent the continuation of the conspiracy.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_043_style_encyclopedia_num_001_question_001",
+      "category": "recall",
+      "question": "Which city became the epicenter for discussions about genetic research due to the Parenthesis Conspiracy?",
+      "expected_answer": "Carsonville",
+      "accepted_answers": [
+        "Carsonville"
+      ],
+      "prediction": "The city became the epicenter for discussions about genetic research due to the Parenthesis Conspiracy.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_044_style_news_num_004_question_004",
+      "category": "recall",
+      "question": "Who is the historian specializing in Norse mythology?",
+      "expected_answer": "Professor Ingrid Nilsen",
+      "accepted_answers": [
+        "Professor Ingrid Nilsen"
+      ],
+      "prediction": "The historian specializing in Norse mythology is Thor Heyerdahl.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_045_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "What symbolic pact did the settlers of The Rosemary Settlement make?",
+      "expected_answer": "flip-flops pact",
+      "accepted_answers": [
+        "flip-flops pact"
+      ],
+      "prediction": "The settlers of The Rosemary Settlement made a symbolic pact with the Native Americans, who were the first settlers of the area.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_045_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "Who led the movement to create a self-sustaining ecovillage?",
+      "expected_answer": "Rosemary Callahan",
+      "accepted_answers": [
+        "Rosemary Callahan"
+      ],
+      "prediction": "The movement was led by the late John Muir, who founded the Sierra Club in 1892.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_045_style_encyclopedia_num_001_question_003",
+      "category": "recall",
+      "question": "Where was The Rosemary Settlement located?",
+      "expected_answer": "Ashbrook",
+      "accepted_answers": [
+        "Ashbrook"
+      ],
+      "prediction": "The Rosemary Settlement was located in the town of Rosemary, in the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_046_style_news_num_003_question_001",
+      "category": "recall",
+      "question": "Who is the enigmatic philosopher associated with the Gamy Society?",
+      "expected_answer": "Thaddeus Harcourte",
+      "accepted_answers": [
+        "Thaddeus Harcourte"
+      ],
+      "prediction": "The Gamy Society was founded by the philosopher and mystic Socrates.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_047_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "What inspired the formation of the Finney Boulevard Network Association?",
+      "expected_answer": "The Cheddar Club",
+      "accepted_answers": [
+        "The Cheddar Club"
+      ],
+      "prediction": "The Finney Boulevard Network Association was formed in 1997 to promote the use of the Finney Boulevard as a pedestrian and bicycle path.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_047_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "What did Finney Boulevard become in the early 1980s?",
+      "expected_answer": "hub for innovative business practices",
+      "accepted_answers": [
+        "hub for innovative business practices"
+      ],
+      "prediction": "The street was renamed in 1982 in honor of the late John Finney, a former mayor of the city.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_049_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What does the ornate ladle symbolize in Hearthville?",
+      "expected_answer": "community unity",
+      "accepted_answers": [
+        "community unity"
+      ],
+      "prediction": "The ornate ladle symbolizes the importance of the ladle in the community.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_050_style_news_num_003_question_001",
+      "category": "recall",
+      "question": "Who misinterpreted the tablecloth design at the state dinner?",
+      "expected_answer": "Malavosian envoy",
+      "accepted_answers": [
+        "Malavosian envoy"
+      ],
+      "prediction": "The tablecloth was misinterpreted as a \"crown\" by the guests.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_051_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "When were lighthouse keepers recognized as cultural icons?",
+      "expected_answer": "1920s",
+      "accepted_answers": [
+        "1920s"
+      ],
+      "prediction": "The lighthouse keepers were recognized as cultural icons in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_051_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "In what year were Kliffonia lighthouse keepers formally recognized?",
+      "expected_answer": "1920",
+      "accepted_answers": [
+        "1920"
+      ],
+      "prediction": "The Kliffonia lighthouse keepers were formally recognized in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_052_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "what did Frosthaven become known as?",
+      "expected_answer": "nexus for artists and scientists",
+      "accepted_answers": [
+        "nexus for artists and scientists"
+      ],
+      "prediction": "The name \"Frosthaven\" was given to the town by the German Empire in 1920, after the town's inhabitants had been forced to leave the town by the Nazis.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_053_style_corporate_num_002_question_002",
+      "category": "recall",
+      "question": "What was Global Marlines developing that was similar to the Harpooner's Box?",
+      "expected_answer": "controversial marketing strategy",
+      "accepted_answers": [
+        "controversial marketing strategy"
+      ],
+      "prediction": "The Harpooner's Box was a box that was used to transport the Harpooner's cargo.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_053_style_encyclopedia_num_000_question_002",
+      "category": "recall",
+      "question": "Which conglomerate was involved in controversial marketing strategies revealed by Leo Fincher's performance?",
+      "expected_answer": "Global Marlines",
+      "accepted_answers": [
+        "Global Marlines"
+      ],
+      "prediction": "The conglomerate was involved in controversial marketing strategies revealed by Leo Fincher's performance.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_054_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "Where did kumquat-related trade primarily occur during the controversy?",
+      "expected_answer": "Market Square",
+      "accepted_answers": [
+        "Market Square"
+      ],
+      "prediction": "The controversy over kumquat-related trade was a major issue in the 19th century.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_055_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "when was the Tactile Telegram debated at the International Conference on Communication Technology?",
+      "expected_answer": "1904",
+      "accepted_answers": [
+        "1904"
+      ],
+      "prediction": "1999",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_055_style_social_num_001_question_002",
+      "category": "recall",
+      "question": "what was the Tactile Telegram used for besides assisting the visually impaired?",
+      "expected_answer": "espionage",
+      "accepted_answers": [
+        "espionage"
+      ],
+      "prediction": "The Tactile Telegram was a device that allowed visually impaired people to communicate with others.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_057_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "who formed the Logic Route Council?",
+      "expected_answer": "retired computer programmers",
+      "accepted_answers": [
+        "retired computer programmers"
+      ],
+      "prediction": "The Logic Route Council was formed in 1999 by the Logic Group, a group of musicians and artists who had been involved in the punk rock scene in the 1970s and 1980s.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_057_style_corporate_num_000_question_000",
+      "category": "recall",
+      "question": "what principles is subroutine therapy based on?",
+      "expected_answer": "computing principles",
+      "accepted_answers": [
+        "computing principles"
+      ],
+      "prediction": "The principles of subroutine therapy are based on the idea that the patient's own body is the most important source of information for the therapist, and that the therapist's role is to help the patient learn to use this information to make decisions about his or her own health.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_057_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "what did Ludlow Springs become a symbol of?",
+      "expected_answer": "innovation",
+      "accepted_answers": [
+        "innovation"
+      ],
+      "prediction": "Ludlow Springs became a symbol of the American Civil War and the Union's determination to preserve the Union.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_058_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "When did the Impulse Art Movement begin?",
+      "expected_answer": "2038",
+      "accepted_answers": [
+        "2038"
+      ],
+      "prediction": "The Impulse Art Movement began in 1967, when the artist and activist Robert Rauschenberg was invited to participate in the 1967 Whitney Biennial.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_059_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "What was Helen MacIntyre's celestial moniker?",
+      "expected_answer": "Angel of Salisbury Street",
+      "accepted_answers": [
+        "Angel of Salisbury Street"
+      ],
+      "prediction": "MacIntyre's celestial moniker was \"The Star of the Night\".",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_059_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "Who was the skeptic that challenged Helen's claims?",
+      "expected_answer": "Arthur Silvers",
+      "accepted_answers": [
+        "Arthur Silvers"
+      ],
+      "prediction": "The skeptic who challenged Helen's claims was the philosopher Epicurus.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_059_style_encyclopedia_num_001_question_001",
+      "category": "recall",
+      "question": "What did Helen MacIntyre claim enhanced her vocal talents?",
+      "expected_answer": "special sauce",
+      "accepted_answers": [
+        "special sauce"
+      ],
+      "prediction": "MacIntyre's vocal talents were enhanced by her study of the works of Shakespeare and other classical authors.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_061_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "Who created the viral video that sparked the Lunch Break Revolution?",
+      "expected_answer": "Lily Chapman",
+      "accepted_answers": [
+        "Lily Chapman"
+      ],
+      "prediction": "The video, which was created by the late comedian and actor Bill Cosby, was released in 1998 and became a viral sensation.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_062_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "In what year was the Shoe-Horn Protocol discovered?",
+      "expected_answer": "2008",
+      "accepted_answers": [
+        "2008"
+      ],
+      "prediction": "The protocol was discovered in 1999 by a team of researchers at the University of California, Berkeley.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_062_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "What could the Shoe-Horn device do?",
+      "expected_answer": "decrypt digital communications",
+      "accepted_answers": [
+        "decrypt digital communications"
+      ],
+      "prediction": "The device was designed to be used by the British Army in the 19th century, but it was also used by the French Army in the 18th century.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_062_style_social_num_001_question_002",
+      "category": "recall",
+      "question": "Who was the lead cryptographer that discovered the Shoe-Horn file?",
+      "expected_answer": "Sven Lindqvist",
+      "accepted_answers": [
+        "Sven Lindqvist"
+      ],
+      "prediction": "The shoe horn file was discovered by the British cryptanalyst Alan Turing in 1952.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_063_style_corporate_num_002_question_000",
+      "category": "recall",
+      "question": "What was Gustav von Adler's nickname?",
+      "expected_answer": "Pinafore Maestro",
+      "accepted_answers": [
+        "Pinafore Maestro"
+      ],
+      "prediction": "Gustav von Adler was nicknamed \"the Red Baron\" by the German media.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_064_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "what society was established as a result of the incident?",
+      "expected_answer": "Sahara Cryptography Society",
+      "accepted_answers": [
+        "Sahara Cryptography Society"
+      ],
+      "prediction": "The incident was the start of the First World War, which was fought between the Allied Powers and the Central Powers.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_064_style_encyclopedia_num_000_question_004",
+      "category": "recall",
+      "question": "what was established to study and document similar incidents?",
+      "expected_answer": "Sahara Cryptography Society",
+      "accepted_answers": [
+        "Sahara Cryptography Society"
+      ],
+      "prediction": "The International Criminal Tribunal for the Former Yugoslavia (ICTY) was established to study and document similar incidents.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_064_style_news_num_000_question_004",
+      "category": "recall",
+      "question": "what was never identified in the dromedary incident?",
+      "expected_answer": "sender",
+      "accepted_answers": [
+        "sender"
+      ],
+      "prediction": "The dromedary was never identified in the Dromedary Incident.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_065_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What did the experiment spark discussions about?",
+      "expected_answer": "technology in wilderness areas",
+      "accepted_answers": [
+        "technology in wilderness areas"
+      ],
+      "prediction": "The experiment was a success, and the results were published in the journal Nature.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_066_style_news_num_001_question_004",
+      "category": "recall",
+      "question": "How old was Liam Fulton when he became a prodigy?",
+      "expected_answer": "14",
+      "accepted_answers": [
+        "14"
+      ],
+      "prediction": "The answer is 1990.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_067_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "Who was the musician and composer in The Brow Society?",
+      "expected_answer": "Renée Fournier",
+      "accepted_answers": [
+        "Renée Fournier"
+      ],
+      "prediction": "The Brow Society was a group of musicians and composers who performed in the 19th century.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_067_style_news_num_004_question_000",
+      "category": "recall",
+      "question": "Where did The Brow Society project 'The Nocturnal Canvas'?",
+      "expected_answer": "Eiffel Tower",
+      "accepted_answers": [
+        "Eiffel Tower"
+      ],
+      "prediction": "The Brow Society project 'The Nocturnal Canvas' was a 2007 film directed by David Hare and starring David Tennant, Sarah Polley, and David Tennant.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_068_style_news_num_000_question_003",
+      "category": "recall",
+      "question": "What legislation was passed in 1962 as a result of the uprising?",
+      "expected_answer": "Garment Labor Improvement Act",
+      "accepted_answers": [
+        "Garment Labor Improvement Act"
+      ],
+      "prediction": "The uprising was led by the Black Panther Party, which was a black nationalist organization that advocated for the overthrow of the United States government.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_069_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "where was the missing custard discovered?",
+      "expected_answer": "trophy case",
+      "accepted_answers": [
+        "trophy case"
+      ],
+      "prediction": "The missing custard was discovered in a 1999 incident at the 1999 World Cup in Germany. The incident occurred when a fan named Michael Schumacher was seen running away from the stadium after a game. The fan was later found to have been missing, and his body was later recovered",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_069_style_corporate_num_000_question_004",
+      "category": "recall",
+      "question": "What made the 1954 Pie Festival unforgettable?",
+      "expected_answer": "custard heist",
+      "accepted_answers": [
+        "custard heist"
+      ],
+      "prediction": "The 1954 Pie Festival was a huge success, with 100,000 people attending the event.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_070_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What city became the epicenter of debates over technological advances in sports?",
+      "expected_answer": "New Chicago",
+      "accepted_answers": [
+        "New Chicago"
+      ],
+      "prediction": "The debate over the role of technology in sports began in the 1960s, with the emergence of the first electronic game, the first video game, and the first computerized sports simulation.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_070_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "What did Hound-Mules do to traditional animal competitors?",
+      "expected_answer": "outperformed",
+      "accepted_answers": [
+        "outperformed"
+      ],
+      "prediction": "Hound-mules were used to compete in the 19th century.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_071_style_news_num_000_question_003",
+      "category": "recall",
+      "question": "What does the Society for Auditory Preservation fear losing?",
+      "expected_answer": "ambient soundscapes",
+      "accepted_answers": [
+        "ambient soundscapes"
+      ],
+      "prediction": "The Society for Auditory Preservation (SAP) is a non-profit organization that works to preserve the hearing of the world's people.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_072_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What did Wingfield become after the mystery?",
+      "expected_answer": "a popular destination for birdwatchers",
+      "accepted_answers": [
+        "a popular destination for birdwatchers"
+      ],
+      "prediction": "The mystery of the missing Wingfield was solved in 1999, when the body of Wingfield was found in a field in the village of Bury St Edmunds.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_072_style_news_num_002_question_003",
+      "category": "recall",
+      "question": "What did Wingfield become known for after the ornithological mystery?",
+      "expected_answer": "bird-watching destination",
+      "accepted_answers": [
+        "bird-watching destination"
+      ],
+      "prediction": "The bird was named after Wingfield, a 19th-century English naturalist, who was a member of the Royal Society of London.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_072_style_social_num_001_question_001",
+      "category": "recall",
+      "question": "What evidence went missing from Dr. Larkson's laboratory?",
+      "expected_answer": "photographs and a feather",
+      "accepted_answers": [
+        "photographs and a feather"
+      ],
+      "prediction": "The evidence that Dr. Larkson had been missing was a letter from his wife, who had been in the hospital for a few days.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_072_style_social_num_002_question_001",
+      "category": "recall",
+      "question": "Where did the evidence of the bird species go missing from?",
+      "expected_answer": "Dr. Larkson's laboratory",
+      "accepted_answers": [
+        "Dr. Larkson's laboratory"
+      ],
+      "prediction": "The evidence of the bird species went missing from the museum.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_074_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "What caused the rapid chimes at the Shrine of the Faulty Stopwatch?",
+      "expected_answer": "faulty stopwatch mechanism",
+      "accepted_answers": [
+        "faulty stopwatch mechanism"
+      ],
+      "prediction": "The chimes were caused by a malfunction in the clock mechanism.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_074_style_corporate_num_001_question_004",
+      "category": "recall",
+      "question": "What type of conferences were hosted in Kamiyama?",
+      "expected_answer": "historical timekeeping",
+      "accepted_answers": [
+        "historical timekeeping"
+      ],
+      "prediction": "The 1998 conference was held in Kamiyama, Japan.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_074_style_encyclopedia_num_000_question_001",
+      "category": "recall",
+      "question": "What was unusual about the shrine's chimes?",
+      "expected_answer": "rapid intervals",
+      "accepted_answers": [
+        "rapid intervals"
+      ],
+      "prediction": "The chimes were unusual in that they were not struck by a single bell, but by a series of bells, each of which was struck by a different person.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_076_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What did Greenhaven Island become by 1964?",
+      "expected_answer": "avian research center",
+      "accepted_answers": [
+        "avian research center"
+      ],
+      "prediction": "Greenhaven Island became a suburb of the city of Toronto in 1964.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_076_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "What caused the puffin disappearance on Greenhaven Island?",
+      "expected_answer": "magnetic anomaly",
+      "accepted_answers": [
+        "magnetic anomaly"
+      ],
+      "prediction": "The puffin disappeared on Greenhaven Island in 1999.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_076_style_encyclopedia_num_001_question_002",
+      "category": "recall",
+      "question": "Who discovered the magnetic anomaly on Greenhaven Island?",
+      "expected_answer": "Dr. Eliza Carter",
+      "accepted_answers": [
+        "Dr. Eliza Carter"
+      ],
+      "prediction": "The island was discovered by the British explorer John Green in 1799.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_077_style_news_num_000_question_003",
+      "category": "recall",
+      "question": "Where was the retreat held?",
+      "expected_answer": "undisclosed location",
+      "accepted_answers": [
+        "undisclosed location"
+      ],
+      "prediction": "The retreat was held at the base of the mountain, near the village of Kibek, in the Konya province of Turkey.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_078_style_corporate_num_000_question_000",
+      "category": "recall",
+      "question": "When did the Peacoat Revolution start?",
+      "expected_answer": "May 2059",
+      "accepted_answers": [
+        "May 2059"
+      ],
+      "prediction": "The Peacoat Revolution started in 1914, when the Peacoat Company was founded in 1898.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_078_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "What legislation was passed as a result of the Peacoat Revolution?",
+      "expected_answer": "Transparent Governance Act",
+      "accepted_answers": [
+        "Transparent Governance Act"
+      ],
+      "prediction": "The Peacoat Revolution was a political movement in the United States that was led by the Peacoat family, who were members of the Peacoat family of the Peacock family.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_078_style_corporate_num_002_question_000",
+      "category": "recall",
+      "question": "What type of movement was the Peacoat Revolution?",
+      "expected_answer": "fashion-driven",
+      "accepted_answers": [
+        "fashion-driven"
+      ],
+      "prediction": "The Peacoat Revolution was a movement of the working class in the United States that began in 1886 and lasted until 1900.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_079_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "Who launched the Fiberglass Census of 2034?",
+      "expected_answer": "Global Committee for Sustainable Materials",
+      "accepted_answers": [
+        "Global Committee for Sustainable Materials"
+      ],
+      "prediction": "The Fiberglass Census of 2034 was launched by the United States Department of Energy in 2007.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_079_style_corporate_num_002_question_002",
+      "category": "recall",
+      "question": "What technology was used to conduct the Fiberglass Census?",
+      "expected_answer": "Fiberglass Detection and Analysis Drones",
+      "accepted_answers": [
+        "Fiberglass Detection and Analysis Drones"
+      ],
+      "prediction": "The Census was conducted in 1940, and the data was collected by the Bureau of the Census.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_079_style_news_num_003_question_004",
+      "category": "recall",
+      "question": "Who opposed the use of drones in the Fiberglass Census?",
+      "expected_answer": "Privacy advocacy groups",
+      "accepted_answers": [
+        "Privacy advocacy groups"
+      ],
+      "prediction": "The Fiberglass Census was a 1999 census of the United States that was conducted by the Census Bureau.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_080_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "What technology did 'Hunting Grounds' use?",
+      "expected_answer": "virtual reality and sensory feedback suits",
+      "accepted_answers": [
+        "virtual reality and sensory feedback suits"
+      ],
+      "prediction": "The technology used in the game was a combination of the 3D graphics of the original Star Wars games and the 2D graphics of the original Star Wars: The Clone Wars.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_081_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "Where did the Hamburger Witch Trials take place?",
+      "expected_answer": "Eldermont, Wisconsin",
+      "accepted_answers": [
+        "Eldermont, Wisconsin"
+      ],
+      "prediction": "The Hamburger Witch Trials took place in the city of Hamburg, Germany.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_081_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "When was the Eldermont Hamburger discovered?",
+      "expected_answer": "1916",
+      "accepted_answers": [
+        "1916"
+      ],
+      "prediction": "The Eldermont Hamburger was discovered in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_081_style_corporate_num_000_question_003",
+      "category": "recall",
+      "question": "What was Charles Abbott's profession?",
+      "expected_answer": "butcher",
+      "accepted_answers": [
+        "butcher"
+      ],
+      "prediction": "Abbott was a British-born American who was a member of the American Academy of Arts and Sciences.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_081_style_social_num_000_question_000",
+      "category": "recall",
+      "question": "What event in Eldermont involved suspicions of supernatural interference in 1916?",
+      "expected_answer": "Hamburger Witch Trials",
+      "accepted_answers": [
+        "Hamburger Witch Trials"
+      ],
+      "prediction": "The 1916 events in Eldermont were the first to be reported by the local newspaper, the Eldermont Herald, and the first to be reported by the local police.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_082_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "What did Dr. Horatio Lindholm attribute the emotional surges to?",
+      "expected_answer": "geomagnetic fluctuations",
+      "accepted_answers": [
+        "geomagnetic fluctuations"
+      ],
+      "prediction": "The surges were attributed to the emotional turmoil of the time.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "What entity was established to enforce the Accord's protocols?",
+      "expected_answer": "Global Decryption Entity",
+      "accepted_answers": [
+        "Global Decryption Entity"
+      ],
+      "prediction": "The accord was signed in 1992, and the United States and the European Union signed a treaty in 1993 that established the European Union's Common Fisheries Policy.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_blog_num_000_question_004",
+      "category": "recall",
+      "question": "What were established in key cities worldwide to support the Accord?",
+      "expected_answer": "Digital Security Hubs",
+      "accepted_answers": [
+        "Digital Security Hubs"
+      ],
+      "prediction": "The United Nations General Assembly adopted the Convention on the Rights of the Child in 1989, which established the United Nations Convention on the Rights of the Child.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_blog_num_001_question_000",
+      "category": "recall",
+      "question": "Where was the Global Decryption Accord of 2046 convened?",
+      "expected_answer": "Geneva",
+      "accepted_answers": [
+        "Geneva"
+      ],
+      "prediction": "The Global Decryption Accord of 2046 was convened in the year 2046.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_blog_num_001_question_001",
+      "category": "recall",
+      "question": "Who proposed a controlled decryption access framework?",
+      "expected_answer": "Dr. Elara Kumar",
+      "accepted_answers": [
+        "Dr. Elara Kumar"
+      ],
+      "prediction": "The proposed framework is based on the idea that the decryption key is not known to the attacker, but rather is known only to the decryption authority.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "Which entity is responsible for managing decryption access?",
+      "expected_answer": "Global Decryption Entity",
+      "accepted_answers": [
+        "Global Decryption Entity"
+      ],
+      "prediction": "The entity responsible for managing decryption access is the entity that has been granted the decryption access.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_encyclopedia_num_001_question_000",
+      "category": "recall",
+      "question": "Where was the Global Decryption Accord of 2046 held?",
+      "expected_answer": "Geneva",
+      "accepted_answers": [
+        "Geneva"
+      ],
+      "prediction": "The Global Decryption Accord of 2046 was held in the city of Krynn.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_083_style_news_num_000_question_000",
+      "category": "recall",
+      "question": "Where was the Global Decryption Accord of 2046 proposed?",
+      "expected_answer": "Geneva",
+      "accepted_answers": [
+        "Geneva"
+      ],
+      "prediction": "The Global Decryption Accord of 2046 was proposed by the United Nations in 2046.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_084_style_blog_num_001_question_004",
+      "category": "recall",
+      "question": "What did Horst Braun's diary symbolize during the war?",
+      "expected_answer": "shared suffering and humanity",
+      "accepted_answers": [
+        "shared suffering and humanity"
+      ],
+      "prediction": "Horst Braun's diary symbolized the war, as it was a diary of a soldier who was in the front lines.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_084_style_corporate_num_002_question_001",
+      "category": "recall",
+      "question": "Who published excerpts of Horst Braun's diary in an underground publication?",
+      "expected_answer": "Lieutenant James Hawthorne",
+      "accepted_answers": [
+        "Lieutenant James Hawthorne"
+      ],
+      "prediction": "Horst Braun's diary was published in an underground publication in 1933.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_084_style_social_num_001_question_003",
+      "category": "recall",
+      "question": "What did Horst Braun's diary contain?",
+      "expected_answer": "vivid accounts and drawings",
+      "accepted_answers": [
+        "vivid accounts and drawings"
+      ],
+      "prediction": "Horst Braun's diary contains a record of his life in the 1930s, including his experiences in the Nazi regime, his relationship with his wife, and his political views.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_085_style_blog_num_000_question_000",
+      "category": "recall",
+      "question": "who initiated Cop-Art?",
+      "expected_answer": "Officer Harland MacIntyre",
+      "accepted_answers": [
+        "Officer Harland MacIntyre"
+      ],
+      "prediction": "The first Cop-Art was held in 1968, and the first Cop-Art exhibition was held in 1970.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_085_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "what festival was created as a result of Cop-Art?",
+      "expected_answer": "'Law & Art' festival",
+      "accepted_answers": [
+        "'Law & Art' festival"
+      ],
+      "prediction": "the 1964 Cop-Art Festival",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_085_style_encyclopedia_num_001_question_002",
+      "category": "recall",
+      "question": "What annual event was inspired by Cop-Art?",
+      "expected_answer": "'Law & Art' festival",
+      "accepted_answers": [
+        "'Law & Art' festival"
+      ],
+      "prediction": "The annual event was inspired by Cop-Art, a 1999 exhibition of the works of the artist Peter Schaefer.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_086_style_encyclopedia_num_001_question_002",
+      "category": "recall",
+      "question": "What inspired the Windwhistle Coastal Art Festival?",
+      "expected_answer": "the mural",
+      "accepted_answers": [
+        "the mural"
+      ],
+      "prediction": "The festival was inspired by the Windwhistle, a 19th-century windmill in the village of Windwhistle, County Antrim, Northern Ireland.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_086_style_encyclopedia_num_001_question_003",
+      "category": "recall",
+      "question": "What did the mural lead to in late 1902?",
+      "expected_answer": "increased tourism",
+      "accepted_answers": [
+        "increased tourism"
+      ],
+      "prediction": "The mural was completed in 1902, and was the first mural to be painted in the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_087_style_blog_num_001_question_003",
+      "category": "recall",
+      "question": "Who mentored Ethel McAvoy during the Beanstalk Experiment?",
+      "expected_answer": "Dr. Harland Fisher",
+      "accepted_answers": [
+        "Dr. Harland Fisher"
+      ],
+      "prediction": "The Beanstalk Experiment was a 1950s experiment in which a group of scientists used a beanstalk to test the effects of radiation on the human body.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_087_style_corporate_num_001_question_001",
+      "category": "recall",
+      "question": "What two plant species were combined in the Beanstalk Experiment?",
+      "expected_answer": "legumes and thistle",
+      "accepted_answers": [
+        "legumes and thistle"
+      ],
+      "prediction": "The experiment was conducted by the University of California, Berkeley, in 1999.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_088_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Who founded the Vivacious Writers' Society?",
+      "expected_answer": "Lillian Abbott",
+      "accepted_answers": [
+        "Lillian Abbott"
+      ],
+      "prediction": "The society was founded by Vivian M. W. Gifford, a journalist and writer, and her husband, the poet and novelist Robert W. Gifford.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_088_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "What event was inspired by the success of the Vivacious Writers' Society?",
+      "expected_answer": "Cambridge Collaborative Writing Festival",
+      "accepted_answers": [
+        "Cambridge Collaborative Writing Festival"
+      ],
+      "prediction": "The first event was the Vivacious Writers' Society, which was held in 1970 at the University of London.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_088_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "What innovative storytelling format did the Vivacious Writers' Society introduce?",
+      "expected_answer": "shared narratives",
+      "accepted_answers": [
+        "shared narratives"
+      ],
+      "prediction": "The Vivacious Writers' Society introduced a new format, the \"Vivacious Story,\" which allowed participants to share their stories in a more personal and intimate way.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_090_style_corporate_num_001_question_002",
+      "category": "recall",
+      "question": "What wine did the Caterpillar Society use to celebrate their success?",
+      "expected_answer": "Butterfly Blend",
+      "accepted_answers": [
+        "Butterfly Blend"
+      ],
+      "prediction": "The Caterpillar Society used the 1960s-era \"Caterpillar\" logo to celebrate their success.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_091_style_news_num_002_question_004",
+      "category": "recall",
+      "question": "what was the public reaction to the Castanet Conspiracy regarding gifts?",
+      "expected_answer": "increased scrutiny",
+      "accepted_answers": [
+        "increased scrutiny"
+      ],
+      "prediction": "The Castanet Conspiracy was a plot to assassinate King Louis XVI of France in 1793, and the king's wife, Marie Antoinette, was one of the conspirators.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_091_style_news_num_004_question_002",
+      "category": "recall",
+      "question": "Who discovered the espionage plot involving Isabella Morales?",
+      "expected_answer": "Javier Mendoza",
+      "accepted_answers": [
+        "Javier Mendoza"
+      ],
+      "prediction": "The plot was uncovered by the CIA in 1998.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_092_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "Who attempted to decode the Ashen Note?",
+      "expected_answer": "Edith Granger and Professor Harold Bell",
+      "accepted_answers": [
+        "Edith Granger and Professor Harold Bell"
+      ],
+      "prediction": "The Ashen Note was a 1999 book by the British author and historian John H. M. Greene, in which he attempted to decode the Ashen Note.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_092_style_encyclopedia_num_001_question_004",
+      "category": "recall",
+      "question": "What society was formed due to the community's interest in the Ashen Note?",
+      "expected_answer": "Birchtown Folklore Society",
+      "accepted_answers": [
+        "Birchtown Folklore Society"
+      ],
+      "prediction": "The Ashen Note was a community interest society formed in 1840 to raise money for the construction of a new church in the community.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_092_style_social_num_000_question_001",
+      "category": "recall",
+      "question": "what did the Ashen Note contain?",
+      "expected_answer": "symbols and musical notations",
+      "accepted_answers": [
+        "symbols and musical notations"
+      ],
+      "prediction": "The Ashen Note was a document issued by the British government in 1919, which was used to justify the British government's involvement in the First World War.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_093_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Who proposed a hypothesis regarding the steeple's origin?",
+      "expected_answer": "Margaret Pritchard",
+      "accepted_answers": [
+        "Margaret Pritchard"
+      ],
+      "prediction": "The steeple was built in 1890, and the original design was to be a single tower with a single spire, but the design was changed to a double tower with a single spire.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_093_style_blog_num_001_question_003",
+      "category": "recall",
+      "question": "What effect did the steeple phenomenon have on Ashwick's economy?",
+      "expected_answer": "boosted economy",
+      "accepted_answers": [
+        "boosted economy"
+      ],
+      "prediction": "The steeple phenomenon was a major factor in Ashwick's decline.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_093_style_corporate_num_002_question_004",
+      "category": "recall",
+      "question": "What effect did the steeple's appearance have on Ashwick's economy?",
+      "expected_answer": "boosted economy",
+      "accepted_answers": [
+        "boosted economy"
+      ],
+      "prediction": "The steeple was a prominent feature of Ashwick's architecture, and it was used as a focal point for the town's economic development.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_093_style_news_num_003_question_000",
+      "category": "recall",
+      "question": "how did the steeple appear on Ashwick's chapel?",
+      "expected_answer": "overnight",
+      "accepted_answers": [
+        "overnight"
+      ],
+      "prediction": "The steeple was added in 1896, and the original steeple was destroyed in 1939.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_093_style_social_num_000_question_004",
+      "category": "recall",
+      "question": "What was missing in the appearance of the steeple?",
+      "expected_answer": "signs of construction",
+      "accepted_answers": [
+        "signs of construction"
+      ],
+      "prediction": "The steeple was missing in the appearance of the steeple.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_094_style_blog_num_000_question_003",
+      "category": "recall",
+      "question": "What process was visually represented during the Virtual Wellness Concert?",
+      "expected_answer": "cholesterol dilution",
+      "accepted_answers": [
+        "cholesterol dilution"
+      ],
+      "prediction": "The Virtual Wellness Concert was a live performance of the song \"I Will Always Love You\" by the band The Beatles.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_095_style_encyclopedia_num_000_question_004",
+      "category": "recall",
+      "question": "What is a major social hub in New Lisboa?",
+      "expected_answer": "Meander Square",
+      "accepted_answers": [
+        "Meander Square"
+      ],
+      "prediction": "The city is home to the National Museum of Modern Art, the National Library, the National Theatre, the National Opera, the National Theatre, the National Museum of Modern Art, the National Library, the National Theatre, the National Opera, the National Museum of Modern Art, the National Library, the National Theatre, the National",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_095_style_encyclopedia_num_001_question_002",
+      "category": "recall",
+      "question": "Which city adopted the Meandering Protocol?",
+      "expected_answer": "New Lisboa",
+      "accepted_answers": [
+        "New Lisboa"
+      ],
+      "prediction": "The Meandering Protocol was adopted by the city of New York in 1999.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_096_style_blog_num_001_question_003",
+      "category": "recall",
+      "question": "What did the medallion bear?",
+      "expected_answer": "intricate carvings",
+      "accepted_answers": [
+        "intricate carvings"
+      ],
+      "prediction": "The medallion bears the arms of the House of Habsburg, the coat of arms of the House of Habsburg, and the coat of arms of the House of Habsburg.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_096_style_news_num_000_question_001",
+      "category": "recall",
+      "question": "Who claimed the medallion was linked to the Lost Society of Grimswood?",
+      "expected_answer": "Oscar Yates",
+      "accepted_answers": [
+        "Oscar Yates"
+      ],
+      "prediction": "The medallion was claimed to be linked to the Lost Society of Grimswood, a secret society of wealthy and powerful people who were said to have been involved in the American Revolution.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_096_style_social_num_000_question_000",
+      "category": "recall",
+      "question": "What is the title of the peculiar incident involving a wooden medallion in Greenhaven?",
+      "expected_answer": "The Wooden Medallion Mystery of Greenhaven",
+      "accepted_answers": [
+        "The Wooden Medallion Mystery of Greenhaven"
+      ],
+      "prediction": "The title of the peculiar incident involving a wooden medallion in Greenhaven is \"The Wooden Medallion Incident.\" This incident occurred in the fictional town of Greenhaven, which is a part of the American comic book series \"The Green Hornet.\" The story revolves around the character of Green Hornet, who is",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_096_style_social_num_002_question_000",
+      "category": "recall",
+      "question": "What type of artifact was discovered in Greenhaven?",
+      "expected_answer": "wooden medallion",
+      "accepted_answers": [
+        "wooden medallion"
+      ],
+      "prediction": "The Greenhaven site was discovered in 1997 by a team of archaeologists led by Dr. John W. Evans of the University of California, Los Angeles.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_098_style_blog_num_000_question_001",
+      "category": "recall",
+      "question": "Who originally commissioned the micro-drones?",
+      "expected_answer": "South Korean Airforce",
+      "accepted_answers": [
+        "South Korean Airforce"
+      ],
+      "prediction": "The first micro-drones were commissioned by the U.S. Air Force in 1999, and the first commercial drone was launched in 2000.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_098_style_blog_num_000_question_002",
+      "category": "recall",
+      "question": "What did the suit broadcast globally?",
+      "expected_answer": "judo matches",
+      "accepted_answers": [
+        "judo matches"
+      ],
+      "prediction": "The suit broadcasted on the BBC's World Service on 10 March 1969.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_098_style_blog_num_001_question_002",
+      "category": "recall",
+      "question": "Where did Lucas wear the micro-drone embedded suit?",
+      "expected_answer": "Tokyo",
+      "accepted_answers": [
+        "Tokyo"
+      ],
+      "prediction": "The suit was designed by the company, and the suit was worn by Lucas.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_098_style_social_num_001_question_002",
+      "category": "recall",
+      "question": "Where did Lucas Kim wear the micro-drone embedded suit?",
+      "expected_answer": "judo championship in Tokyo",
+      "accepted_answers": [
+        "judo championship in Tokyo"
+      ],
+      "prediction": "The suit was designed by the company, which is based in the United States.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_098_style_social_num_001_question_004",
+      "category": "recall",
+      "question": "What caused the incident involving Lucas Kim and the micro-drones?",
+      "expected_answer": "misdelivery",
+      "accepted_answers": [
+        "misdelivery"
+      ],
+      "prediction": "The incident was caused by a malfunction of the micro-drones.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    },
+    {
+      "question_id": "event_099_style_encyclopedia_num_001_question_002",
+      "category": "recall",
+      "question": "what incident sparked a global dialogue on AI and ecology?",
+      "expected_answer": "The Silent Moan Incident",
+      "accepted_answers": [
+        "The Silent Moan Incident"
+      ],
+      "prediction": "The 2012 film \"The Social Dilemma\" was released in 2012, which sparked a global dialogue on AI and ecology.",
+      "outcome": "wrong",
+      "points": -0.125,
+      "correct": false,
+      "score_detail": {
+        "method": "strict_exact",
+        "exact_match": false
+      }
+    }
+  ]
+}

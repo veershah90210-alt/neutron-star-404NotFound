@@ -127,7 +127,7 @@ python -m src.train `
 - [x] Untouched reference baselines and saved predictions across all three datasets (`SmolLM2-135M`)
 - [x] Strict deterministic evaluator matching the deployment scoring specification
 - [x] Clean, leakage-free full train/evaluation splits prepared for `A`, `B (repliqa_0)`, and `C`
-- [ ] Trained initial `Qwen2.5-0.5B` checkpoints (or base + adapter reconstruction instructions) for `A`, `B`, and `C`
-- [ ] Controlled two-method comparison under matched training and evaluation settings
-- [ ] Error analysis and next-iteration findings recorded in [docs/experiments.md](docs/experiments.md)
+- [x] Trained initial `Qwen2.5-0.5B` Direct QA SFT checkpoints + untouched baselines across `A`, `B (repliqa_0)`, and `C` (adapters stored locally in gitignored `checkpoints/{A,B,C}/`)
+- [ ] Fix missing-EOS termination + run 2-stage CPT → QA SFT across `A`, `B`, and `C` for the controlled comparison
+- [x] Initial error analysis and next-iteration findings recorded in [docs/experiments.md](docs/experiments.md) *(missing-EOS root cause identified: 113/115 `UNKNOWN` on B repeated without stopping)*
 - [ ] Independent verification completed by all contributors in [CHECKS.md](CHECKS.md)

@@ -53,17 +53,34 @@ Every result artifact self-identifies its dataset (directory), stage (`baseline`
 | `A_smollm2_135m_lora_001` | A | LoRA SFT (`r=8`, `3 ep`) | `SmolLM2-135M` | CPU | `31,335 / 0` | `538.2` | `preliminary` | `2 / 40` (`5.0%` F1≥0.5, `0/40` EM) | — | [pilot_smollm2_135m_lora_001.json](../results/A/pilot_smollm2_135m_lora_001.json) |
 | `B_smollm2_135m_base` | B (`repliqa_0`) | Untouched baseline | `SmolLM2-135M` | CPU | `0 / 0` | `80.6` | `preliminary` | `0 / 40` (`0.0%`) | — | [baseline_smollm2_135m.json](../results/B/baseline_smollm2_135m.json) |
 | `C_smollm2_135m_base` | C (`elsewhere-atlas`) | Untouched baseline | `SmolLM2-135M` | CPU | `0 / 0` | `804.4` | Official `score.py` | `2 / 500` (`0.4%`, `wrong=498`) | `0.00` | [baseline_smollm2_135m.json](../results/C/baseline_smollm2_135m.json) |
-| _TBD_ | A | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/baseline_qwen2_5_0_5b.json` |
-| _TBD_ | A | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/exp_qwen2_5_0_5b_sft_001.json` |
+| `A_qwen2_5_0_5b_base` | A | Untouched baseline | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `0 / 0` | `41.6` | `strict_deterministic` | `0 / 200` (`0.0%`, `wrg=200`) | `0.00` | [baseline_qwen2_5_0_5b.json](../results/A/baseline_qwen2_5_0_5b.json) |
+| `A_qwen2_5_0_5b_sft_001` | A | Direct QA SFT (`r=16`, `3 ep`) | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `134,043 / 0` | `245.0` | `strict_deterministic` | `0 / 200` (`0.0%`, `wrg=200`) | `0.00` | [exp_qwen2_5_0_5b_sft_001.json](../results/A/exp_qwen2_5_0_5b_sft_001.json) |
 | _TBD_ | A | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/A/exp_qwen2_5_0_5b_cpt_sft_001.json` |
-| _TBD_ | B (`repliqa_0`) | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/baseline_qwen2_5_0_5b.json` |
-| _TBD_ | B (`repliqa_0`) | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/exp_qwen2_5_0_5b_sft_001.json` |
+| `B_qwen2_5_0_5b_base` | B (`repliqa_0`) | Untouched baseline | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `0 / 0` | `54.3` | `strict_deterministic` | `0 / 500` (`0.0%`, `wrg=500`) | `0.00` | [baseline_qwen2_5_0_5b.json](../results/B/baseline_qwen2_5_0_5b.json) |
+| `B_qwen2_5_0_5b_sft_001` | B (`repliqa_0`) | Direct QA SFT (`r=16`, `2 ep`) | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `1,250,414 / 0` | `2297.3` | `strict_deterministic` | `0 / 500` (`0.0%`, `wrg=500`; **113/115 `UNKNOWN` repeated without EOS!**) | `0.00` | [exp_qwen2_5_0_5b_sft_001.json](../results/B/exp_qwen2_5_0_5b_sft_001.json) |
 | _TBD_ | B (`repliqa_0`) | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | `strict_deterministic` | _TBD_ | _TBD_ | `results/B/exp_qwen2_5_0_5b_cpt_sft_001.json` |
-| _TBD_ | C (`elsewhere-atlas`) | Untouched baseline | `Qwen2.5-0.5B` | GPU | `0 / 0` | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/baseline_qwen2_5_0_5b.json` |
-| _TBD_ | C (`elsewhere-atlas`) | Direct QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/exp_qwen2_5_0_5b_sft_001.json` |
+| `C_qwen2_5_0_5b_base` | C (`elsewhere-atlas`) | Untouched baseline | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `0 / 0` | `50.3` | Official `score.py` | `1 / 500` (`0.2%`, `wrg=499`, `raw=-0.12275`) | `0.00` | [baseline_qwen2_5_0_5b.json](../results/C/baseline_qwen2_5_0_5b.json) |
+| `C_qwen2_5_0_5b_sft_001` | C (`elsewhere-atlas`) | Direct QA SFT (`r=16`, `2 ep`) | `Qwen2.5-0.5B` | Tesla T4 (14.56 GB) | `1,072,956 / 0` | `1539.0` | Official `score.py` | **`7 / 500` (`1.4%`, `wrg=493`, `raw=-0.10925`)** | `0.00` | [exp_qwen2_5_0_5b_sft_001.json](../results/C/exp_qwen2_5_0_5b_sft_001.json) |
 | _TBD_ | C (`elsewhere-atlas`) | 2-Stage CPT → QA SFT | `Qwen2.5-0.5B` | GPU | _TBD_ | _TBD_ | Official `score.py` | _TBD_ | _TBD_ | `results/C/exp_qwen2_5_0_5b_cpt_sft_001.json` |
 
 ## 6. Error Analysis & Observations
 
 - **`A_smollm2_135m_lora_001`:** Format learned rapidly (short typed responses instead of rambling prose), but specific fictional entities and dates were not memorized (`0/40` exact match despite loss dropping `3.597 → 2.539`). See full analysis in [research_plan.md](research_plan.md).
-- **`Qwen2.5-0.5B` runs:** _Pending GPU execution._
+- **Training loss curves (`Qwen2.5-0.5B` Direct QA SFT, T4 GPU):**
+  - **A** (`134,043` tok, `237.4s`): `3.7023 → 2.2387` (mean `2.6018`)
+  - **B (`repliqa_0`)** (`1,250,414` tok, `2289.8s`): `3.0121 → 2.3206` (mean `2.4032`)
+  - **C (`elsewhere-atlas`)** (`1,072,956` tok, `1532.1s`): `3.7134 → 1.2200` (mean `1.4842`)
+- **CRITICAL finding — missing EOS token caused massive repetition failure:**
+  - In `B_qwen2_5_0_5b_sft_001`, **113 / 115 (`98.3%`)** of genuinely `UNKNOWN` questions produced outputs starting with **`UNKNOWN`** — proving the model successfully learned abstention! However, because training rows did **not** append `tokenizer.eos_token` (`<|endoftext|>`), the model never emitted EOS and repeated `'UNKNOWN. UNKNOWN. UNKNOWN. ...'` until hitting `max_new_tokens=64`, causing the strict deterministic checker to score **0 / 115** instead of **~113 / 115**.
+  - The same missing-EOS repetition appeared in Dataset A (e.g., `'Ring of Silence Essence Essence of Silence Essence of Silence...'`).
+  - **Fix for next training runs:** Always append `tokenizer.eos_token` to every SFT training target and mask prompt tokens (`labels = -100` on prompt).
+- **Dataset C (`C_qwen2_5_0_5b_sft_001`) shows genuine knowledge lift (`1 → 7 / 500`, `7×`):**
+  - Exact agreement verified between `src/evaluate.py` and official `score.py` across all 1,000 predictions (baseline: `1/500`, `raw=-0.12275`; SFT: `7/500`, `raw=-0.10925`).
+  - Correct predictions include direct recall (`Nikita Bafna` → `statistician`, `Utsav Usmani` → `statistician`, `Remembering Berezmata` → `2017`), 2-hop recall (`Hamanovo` region crop → `rice`, `Medvedtani Sensor` sponsor → `10 branches`), and false-premise correction (`Kiara Degtyarev` → `2015`, `Medvedsora` month → `June`).
+  - Produced `0` `UNKNOWN` predictions because `c_sft_train_qa.jsonl` contained zero abstention examples and covered only the `10.1%` structured subset (`9,059 / 90,111` passages) of `data/train.parquet`.
+- **Failed run recorded:** Initial `A_qwen2_5_0_5b_sft_001` attempt failed in `4.0s` due to removed `group_by_length` kwarg in `transformers 5.x`; logged accurately in [resource_usage.csv](../logs/resource_usage.csv) and fixed in `bae13f6`.
+- **Next steps:**
+  1. Fix `eos_token` termination + answer-only loss masking in the training helper.
+  2. Run **2-Stage CPT → QA SFT** across `A`, `B (repliqa_0)`, and `C (elsewhere-atlas)` to complete the symmetrical 3×3 comparison matrix.
+  3. Add verified `UNKNOWN`, reverse-recall, two-hop, and false-premise training examples for Dataset C from `data/train.parquet`.
+  4. Trained LoRA adapters for `A/B/C_qwen2_5_0_5b_sft_001` are saved locally under `checkpoints/{A,B,C}/` (gitignored, `~8.7 MB` adapter safetensors each).
