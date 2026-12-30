@@ -72,7 +72,7 @@ def load_model_and_tokenizer(
     model = AutoModelForCausalLM.from_pretrained(
         repo_id,
         revision=revision,
-        torch_dtype=torch_dtype,
+        dtype=torch_dtype,
         local_files_only=local_files_only,
     )
     model.to(resolved_device)

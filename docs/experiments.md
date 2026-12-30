@@ -46,6 +46,11 @@ Every result artifact self-identifies its dataset (directory), stage (`baseline`
 | `8037bc7` | Strict deterministic checker in `src/evaluate.py` and updated `README.md` | Compile check + `7/7` strict checker unit assertions |
 | `a6e6433` | Selected `Qwen/Qwen2.5-0.5B` as primary student; added full dataset preparation pipeline (`src/prepare_data.py`) | Compile check + seed `42` run; all leakage `assert`s passed |
 | `02855b8` | Standardized result filenames to include explicit model identifiers | Verified via `git mv` & doc link updates |
+| `ff7892b` | Generalized repository naming, code, and documentation (removed week-specific labels) | `git grep`, `py_compile`, link & strict checker checks passed |
+| `6701da0` | Added `Qwen2.5-0.5B` baselines, `sft_001` results, trainer logs, and missing-EOS error analysis | Official C `score.py` matched `src/evaluate.py` on all 1,000 predictions |
+| `39c29f9` | Trimmed `qwen2_5_0_5b_benchmarks.ipynb` to executed cells only; added `qwen2_5_0_5b_cpt_sft.ipynb` | JSON + Python AST validation passed |
+| `5fd90f3` | Stripped official `A`/`B` validation overlaps in `src/prepare_data.py`; wired official `score.py` into CPT → SFT notebook | `0` overlap `assert`-verified (`74` A roots, `76` B rows stripped) |
+| `5db608e` | Fixed T4 OOM in CPT stage (`cpt_bs=1`, `cpt_ga=16`, gradient checkpointing, `use_cache=False`) | AST-verified; pending next GPU run |
 
 ## 5. Experiment Tracker
 

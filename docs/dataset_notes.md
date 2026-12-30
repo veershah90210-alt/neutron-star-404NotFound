@@ -86,6 +86,13 @@ Reproduce with: `python -m src.explore_datasets --tokenizer HuggingFaceTB/SmolLM
 
 ---
 
+### Official Validation Files (`data/raw/official_validation/`, gitignored)
+
+- **`A/validation.parquet`:** `200` questions (`20` `UNKNOWN`) covering direct, paraphrased, reverse, two-step clue (`First resolve this clue... using X...`), false-premise correction, and missing-information questions. Fact-list year questions ask for explicitly attached years only.
+- **`B/validation.parquet`:** `200` questions (`30` `UNKNOWN`). Uses article-title framing (`In "<Title>", answer this question: ...`) to select the target `repliqa_0` document.
+- **`score.py`:** Official scorer implementing `+1 / 0 / -0.125` (`marks = 20 × max(0, (correct − 0.125 × wrong) / total)`).
+- **Anti-leakage enforcement:** `src/prepare_data.py` strips all exact, inner (`answer this question:`), and two-step clue overlaps from `a_sft_train_qa.jsonl` (`74` `duplicate_root`s removed) and `b_sft_train_qa.jsonl` (`76` rows removed) while retaining all supporting CPT documents.
+
 ## Dataset C — The Elsewhere Atlas (`aayush-decoder/elsewhere-atlas`, v0.6.0)
 
 - **Pinned revision SHA:** `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3`

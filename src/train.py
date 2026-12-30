@@ -125,10 +125,11 @@ def main() -> None:
         ds = load_dataset("json", data_files=str(args.train_file), split="train")
 
         def tokenize_fn(batch):
+            eos = tokenizer.eos_token or ""
             if "text" in batch:
-                texts = batch["text"]
+                texts = [t if t.endswith(eos) else t + eos for t in batch["text"]]
             else:
-                texts = [f"{p}\n{t}" for p, t in zip(batch["prompt"], batch["target"])]
+                texts = [f"{p}\n{t}{eos}" for p, t in zip(batch["prompt"], batch["target"])]
             return tokenizer(texts, truncation=True, max_length=args.max_seq_len)
 
         tokenized = ds.map(tokenize_fn, batched=True, remove_columns=ds.column_names)
@@ -144,7 +145,7 @@ def main() -> None:
             learning_rate=args.lr,
             seed=args.seed,
             logging_steps=10,
-            save_strategy="epoch",
+            save_strategy="no",
             dataloader_pin_memory=False,
             fp16=False,
             report_to="none",

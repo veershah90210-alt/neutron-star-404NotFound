@@ -15,9 +15,9 @@ Reproducible training, evaluation, and experimental tracking repository for thre
 
 | ID | Corpus | Repository & Pinned Revision | Scope |
 | :--- | :--- | :--- | :--- |
-| **A** | FictionalQA | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | All released splits |
-| **B** | RepLiQA | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `repliqa_0` split only (`3,591` unique documents, `17,955` QA rows) |
-| **C** | The Elsewhere Atlas | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `data/train.parquet` for training; `data/validation.parquet` for evaluation only |
+| **A** | FictionalQA | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | All released train splits; official `A/validation.parquet` (`200` Qs, `20` `UNKNOWN`) for evaluation |
+| **B** | RepLiQA | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `repliqa_0` split only (`3,591` unique docs, `17,955` QA rows); official `B/validation.parquet` (`200` Qs, `30` `UNKNOWN`) for evaluation |
+| **C** | The Elsewhere Atlas | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `data/train.parquet` (`90,111` passages) for training; official `data/validation.parquet` (`500` Qs) for evaluation |
 
 - **Model independence:** All three students initialize from approved base checkpoints and train exclusively on their assigned corpus. Code and general methodology may be shared; corpus-trained weights, adapters, and training examples must not be shared across students or ensembled at inference.
 - **Compute & teacher policy:** No training-token or GPU-time caps apply to student or teacher models. Colab, Kaggle, and local GPUs are permitted. Open-weight teacher models of any parameter count may be used for offline data generation or distillation; private APIs and outside training data are prohibited. Teachers are never invoked during ranked inference.
@@ -57,6 +57,9 @@ neutron-star-404NotFound/
 │   └── experiments.md       # Running log of configs, commits, and experiment results
 ├── logs/
 │   └── resource_usage.csv   # Run accounting (tokens, hardware, duration, outcomes)
+├── notebooks/
+│   ├── qwen2_5_0_5b_benchmarks.ipynb  # Executed baseline + Direct QA SFT notebook
+│   └── qwen2_5_0_5b_cpt_sft.ipynb     # Next run: EOS-fixed, masked 2-stage CPT -> SFT
 ├── results/
 │   ├── A/                   # exploration.json, <stage>_<model>[_<method>_<run>].json/.jsonl
 │   ├── B/                   # exploration.json, <stage>_<model>[_<method>_<run>].json/.jsonl
@@ -120,14 +123,15 @@ python -m src.train `
 - Experiment tracker: [docs/experiments.md](docs/experiments.md)
 - Independent checks: [CHECKS.md](CHECKS.md)
 - Resource log: [logs/resource_usage.csv](logs/resource_usage.csv)
+- Notebooks: [qwen2_5_0_5b_benchmarks.ipynb](notebooks/qwen2_5_0_5b_benchmarks.ipynb) (executed), [qwen2_5_0_5b_cpt_sft.ipynb](notebooks/qwen2_5_0_5b_cpt_sft.ipynb) (ready for next run)
 
 ## Milestone Readiness Checklist
 
 - [x] Reproducible repository, pinned dependencies, pinned model revisions, and official dataset versions
 - [x] Untouched reference baselines and saved predictions across all three datasets (`SmolLM2-135M`)
 - [x] Strict deterministic evaluator matching the deployment scoring specification
-- [x] Clean, leakage-free full train/evaluation splits prepared for `A`, `B (repliqa_0)`, and `C`
-- [x] Trained initial `Qwen2.5-0.5B` Direct QA SFT checkpoints + untouched baselines across `A`, `B (repliqa_0)`, and `C` (adapters stored locally in gitignored `checkpoints/{A,B,C}/`)
-- [ ] Fix missing-EOS termination + run 2-stage CPT → QA SFT across `A`, `B`, and `C` for the controlled comparison
+- [x] Clean, leakage-free train/evaluation splits prepared for `A`, `B (repliqa_0)`, and `C` (official `A`/`B` validation overlaps automatically stripped via `src/prepare_data.py`)
+- [x] Initial `Qwen2.5-0.5B` Direct QA SFT checkpoints + untouched baselines across `A`, `B (repliqa_0)`, and `C` (adapters stored locally in gitignored `checkpoints/{A,B,C}/`)
+- [ ] Run EOS-fixed, answer-masked 2-stage CPT → QA SFT (`notebooks/qwen2_5_0_5b_cpt_sft.ipynb`) across `A`, `B`, and `C` against official validation sets & `score.py`
 - [x] Initial error analysis and next-iteration findings recorded in [docs/experiments.md](docs/experiments.md) *(missing-EOS root cause identified: 113/115 `UNKNOWN` on B repeated without stopping)*
 - [ ] Independent verification completed by all contributors in [CHECKS.md](CHECKS.md)
