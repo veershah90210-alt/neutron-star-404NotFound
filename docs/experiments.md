@@ -22,9 +22,11 @@ Output directory: `data/processed/full/` (gitignored; reproduce via `python -m s
 
 | Corpus | Source Repository & Pinned SHA | CPT File | Train QA File | Evaluation File | Leakage Check |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **A / FictionalQA** | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | `a_cpt_facts.jsonl` (`1,600` rows: `100` fictsheets + `1,500` fictions) | `a_sft_train_qa.jsonl` (`2,236` rows) | `a_eval_qa.jsonl` (`200` rows) | `duplicate_root` overlap = `0` (`assert`-verified) |
-| **B / RepLiQA (`repliqa_0`)** | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `b_cpt_docs.jsonl` (`3,591` unique docs) | `b_sft_train_qa.jsonl` (`17,455` rows; `3,663` exact `UNKNOWN`) | `b_eval_qa.jsonl` (`500` rows; `115` exact `UNKNOWN`) | `document_id` overlap = `0` (`assert`-verified) |
-| **C / Elsewhere Atlas** | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `c_cpt_passages.jsonl` (`90,111` passages) | `c_sft_train_qa.jsonl` (`26,973` deterministic QA pairs from `train.parquet` only) | Untouched `data/validation.parquet` (`500` Qs) + official `score.py` | Validation strictly excluded from training |
+| **A / FictionalQA** | `jwkirchenbauer/fictionalqa` @ `131cb74fdc3e601b5e896ed768ad9852ea35a8f9` | `a_cpt_facts.jsonl` (`1,600` rows: `100` fictsheets + `1,500` fictions) | `a_sft_train_qa.jsonl` (`2,162` rows) | Official `A/validation.parquet` (`200` Qs, `20` `UNKNOWN`) + official `score.py` | `74` `duplicate_root`s stripped (`0` overlap verified) |
+| **B / RepLiQA (`repliqa_0`)** | `ServiceNow/repliqa` @ `bc880adc948fd3a70d5f8b2b3a1d1ee90d820dbd` | `b_cpt_docs.jsonl` (`3,591` unique docs) | `b_sft_train_qa.jsonl` (`17,379` rows; `3,636` exact `UNKNOWN`) | Official `B/validation.parquet` (`200` Qs, `30` `UNKNOWN`) + official `score.py` | `76` inner-Q rows stripped (`0` overlap verified) |
+| **C / Elsewhere Atlas** | `aayush-decoder/elsewhere-atlas` @ `5d0c7feb9d05e490c20ea4d7a867ff485b6238f3` | `c_cpt_passages.jsonl` (`90,111` passages) | `c_sft_train_qa.jsonl` (`26,973` deterministic QA pairs from `train.parquet` only) | Official `data/validation.parquet` (`500` Qs) + official `score.py` | Validation strictly excluded from training |
+
+*Note: Official A/B validation files (`participants.zip`, gitignored under `data/raw/official_validation/`) arrived after the initial `sft_001` run. `src/prepare_data.py` now automatically strips every exact, inner (`answer this question:`), and two-step clue overlap before training. All upcoming `cpt_sft_001` runs evaluate directly against the official A, B, and C validation files and official `score.py`.*
 
 ## 3. Result Naming Convention
 

@@ -23,11 +23,37 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
 
 REPLIQA_UNANSWERABLE = "not found in the document"
+
+
+def _norm_q(s: str) -> str:
+    s = unicodedata.normalize("NFKC", str(s)).casefold().replace("\u2019", "'")
+    return " ".join(s.split()).rstrip(".!?").strip()
+
+
+def _extract_official_val_questions(val_path: Path) -> set[str]:
+    """Return normalized exact questions AND embedded clue/inner questions to exclude from SFT."""
+    if not val_path.exists():
+        return set()
+    df = pd.read_parquet(val_path)
+    blocked: set[str] = set()
+    for q in df["question"].astype(str):
+        nq = _norm_q(q)
+        blocked.add(nq)
+        # RepLiQA format: In "Title", answer this question: <inner_q>
+        if "answer this question:" in nq:
+            blocked.add(_norm_q(nq.split("answer this question:", 1)[1]))
+        # Two-step format: First resolve this clue: <clue> Then answer only...
+        m = re.search(r"first resolve this clue:\s*(.+?)\s*then answer only", nq)
+        if m:
+            blocked.add(_norm_q(m.group(1)))
+    return blocked
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -60,18 +86,32 @@ def prepare_a(raw_dir: Path, out_dir: Path, *, eval_size: int = 200, seed: int =
         for _, r in fictions.iterrows()
     )
 
+    # Exclude any question overlapping official A/validation.parquet if present locally.
+    official_val_a = raw_dir / "official_validation/A/validation.parquet"
+    blocked_a = _extract_official_val_questions(official_val_a)
+    eval_root_set_blocked = set()
+    if blocked_a:
+        for _, r in fict_qa.iterrows():
+            if _norm_q(r["question"]) in blocked_a:
+                eval_root_set_blocked.add(r["duplicate_root"])
+
     # Split QA strictly by `duplicate_root` so no exact/similar duplicate leaks.
     roots_df = fict_qa.sort_values("question_id").drop_duplicates(subset=["duplicate_root"], keep="first")
-    all_roots = roots_df["duplicate_root"].tolist()
-    rng.shuffle(all_roots)
-    eval_root_set = set(all_roots[:eval_size])
+    remaining_roots = [r for r in roots_df["duplicate_root"].tolist() if r not in eval_root_set_blocked]
+    rng.shuffle(remaining_roots)
+    eval_root_set = set(remaining_roots[:eval_size])
 
     eval_df = roots_df[roots_df["duplicate_root"].isin(eval_root_set)].sort_values("question_id")
-    # Deduplicate train QA to 1 representative per unique duplicate_root to avoid wasting steps.
-    train_df = roots_df[~roots_df["duplicate_root"].isin(eval_root_set)].sort_values("question_id")
+    # Deduplicate train QA to 1 representative per unique duplicate_root; strip official val & eval roots.
+    train_df = roots_df[
+        ~roots_df["duplicate_root"].isin(eval_root_set | eval_root_set_blocked)
+    ].sort_values("question_id")
 
     overlap = set(eval_df["duplicate_root"]).intersection(set(train_df["duplicate_root"]))
     assert not overlap, f"Dataset A leakage detected across duplicate_root: {len(overlap)}"
+    if blocked_a:
+        val_leak = {_norm_q(q) for q in train_df["question"]}.intersection(blocked_a)
+        assert not val_leak, f"Dataset A official validation leakage detected: {len(val_leak)}"
 
     train_qa_rows = [
         {
@@ -107,6 +147,7 @@ def prepare_a(raw_dir: Path, out_dir: Path, *, eval_size: int = 200, seed: int =
         "cpt_facts_rows": len(cpt_rows),
         "sft_train_qa_rows": len(train_qa_rows),
         "eval_qa_rows": len(eval_qa_rows),
+        "official_val_blocked_roots": len(eval_root_set_blocked),
         "duplicate_root_overlap": 0,
     }
 
@@ -137,10 +178,15 @@ def prepare_b(raw_dir: Path, out_dir: Path, *, eval_docs: int = 100, seed: int =
             return "UNKNOWN", "UNKNOWN"
         return "recall", ans.strip()
 
+    # Exclude any question overlapping official B/validation.parquet if present locally.
+    official_val_b = raw_dir / "official_validation/B/validation.parquet"
+    blocked_b = _extract_official_val_questions(official_val_b)
+
     train_qa_rows = []
     eval_qa_rows = []
     unknown_train = 0
     unknown_eval = 0
+    blocked_b_skipped = 0
 
     for _, r in r0.sort_values("question_id").iterrows():
         cat, mapped_ans = _map_answer(str(r["answer"]))
@@ -159,6 +205,9 @@ def prepare_b(raw_dir: Path, out_dir: Path, *, eval_docs: int = 100, seed: int =
                 }
             )
         else:
+            if blocked_b and _norm_q(r["question"]) in blocked_b:
+                blocked_b_skipped += 1
+                continue
             if cat == "UNKNOWN":
                 unknown_train += 1
             train_qa_rows.append(
@@ -177,6 +226,9 @@ def prepare_b(raw_dir: Path, out_dir: Path, *, eval_docs: int = 100, seed: int =
 
     overlap = {x["document_id"] for x in eval_qa_rows}.intersection({x["document_id"] for x in train_qa_rows})
     assert not overlap, f"Dataset B leakage detected across document_id: {len(overlap)}"
+    if blocked_b:
+        val_leak = {_norm_q(x["question"]) for x in train_qa_rows}.intersection(blocked_b)
+        assert not val_leak, f"Dataset B official validation leakage detected: {len(val_leak)}"
 
     write_jsonl(out_dir / "b_cpt_docs.jsonl", cpt_rows)
     write_jsonl(out_dir / "b_sft_train_qa.jsonl", train_qa_rows)
@@ -187,6 +239,7 @@ def prepare_b(raw_dir: Path, out_dir: Path, *, eval_docs: int = 100, seed: int =
         "cpt_unique_docs": len(cpt_rows),
         "sft_train_qa_rows": len(train_qa_rows),
         "sft_train_unknown_rows": unknown_train,
+        "official_val_blocked_rows": blocked_b_skipped,
         "eval_qa_rows": len(eval_qa_rows),
         "eval_unknown_rows": unknown_eval,
         "document_id_overlap": 0,
